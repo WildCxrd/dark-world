@@ -1,33 +1,42 @@
 class World {
-    gameCanvasHeight = 300;
-    gameCanvasWidth = 480;
-
-    character;
-    enemies = [];
-    boss;
+    GAME_CANVAS_HEIGHT = 300;
+    GAME_CANVAS_WIDTH = 480;
 
     gameCanvas;
-    ctx;
+    context;
 
-    constructor(gameCanvas, character, enemies, boss) {
+    character = new Character(0, 100);
+    enemies = [new SkeletonWarrior(100, 100)];
+    boss;
+    backgroundObjects = [new SingleImageObject(0, 0, "assets/img/background/Battleground4/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageObject(0, 0, "assets/img/background/Battleground4/Pale/graves.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageObject(0, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageObject(0, 0, "assets/img/background/Battleground4/Pale/crypt.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageObject(0, 0, "assets/img/background/Battleground4/Pale/wall.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageObject(0, 0, "assets/img/background/Battleground4/Pale/tree.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageObject(0, 0, "assets/img/background/Battleground4/Pale/ground.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageObject(20, 100, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
+    new SingleImageObject(150, 180, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
+
+    constructor(gameCanvas) {
         this.gameCanvas = gameCanvas;
-        this.ctx = gameCanvas.getContext("2d");
-        this.character = character;
-        this.enemies = enemies;
-        this.boss = boss;
+        this.context = gameCanvas.getContext("2d");
 
-        this.gameCanvas.width = this.gameCanvasWidth;
-        this.gameCanvas.height = this.gameCanvasHeight;
+        this.gameCanvas.width = this.GAME_CANVAS_WIDTH;
+        this.gameCanvas.height = this.GAME_CANVAS_HEIGHT;
 
         this.draw();
     }
 
     draw() {
-        this.ctx.clearRect(0, 0, this.gameCanvas.width, this.gameCanvas.height);
+        this.context.clearRect(0, 0, this.gameCanvas.width, this.gameCanvas.height);
 
-        this.character.draw(this.ctx, this.character.idleSpriteSheet, this.character.IDLE_FRAMES);
+        this.backgroundObjects.forEach(backgroundObject => {
+            backgroundObject.draw(this.context);
+        });
+        this.character.draw(this.context, this.character.idleSpriteSheet, this.character.IDLE_FRAMES);
         this.enemies.forEach(enemy => {
-            enemy.draw(this.ctx, enemy.idleSpriteSheet, enemy.IDLE_FRAMES);
+            enemy.draw(this.context, enemy.idleSpriteSheet, enemy.IDLE_FRAMES);
         });
 
         requestAnimationFrame(() => this.draw());

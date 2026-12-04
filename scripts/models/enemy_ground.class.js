@@ -1,4 +1,4 @@
-class EnemyGround extends MovableObject {
+class EnemyGround extends SpriteSheetObject {
     constructor(positionX, positionY) {
         super(positionX, positionY);
     }

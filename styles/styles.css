@@ -8,7 +8,8 @@ body {
 }
 
 .game_canvas {
-    width: 720px;
-    height: 480px;
+    width: 1440px;
+    height: 900px;
     background-color: black;
+    image-rendering: pixelated;
 }

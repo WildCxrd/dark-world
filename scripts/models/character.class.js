@@ -1,4 +1,4 @@
-class Character extends MovableObject {
+class Character extends SpriteSheetObject {
     constructor(positionX, positionY) {
         super(positionX, positionY);
 

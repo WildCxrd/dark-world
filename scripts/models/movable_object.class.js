@@ -7,11 +7,11 @@ class MovableObject {
         this.positionY = positionY;
     }
 
-    moveX() {
-
+    moveLeft(value) {
+        this.positionX -= value;
     }
 
-    moveY() {
-
+    moveRight(value) {
+        this.positionX += value;
     }
 }

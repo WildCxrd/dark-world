@@ -1,6 +1,6 @@
 class Character extends SpriteSheetObject {
     constructor(positionX, positionY, walkSpeed = 1, runSpeed = walkSpeed * 2) {
-        super(positionX, positionY, walkSpeed, runSpeed);
+        super(positionX, positionY, 30, walkSpeed, runSpeed);
 
         this.IDLE_FRAMES_COUNT = 4;
         this.WALK_FRAMES_COUNT = 8;
@@ -41,7 +41,7 @@ class Character extends SpriteSheetObject {
             this.jump();
         }
 
-        if (!keyboard.RIGHT && !keyboard.LEFT) {
+        if (!keyboard.RIGHT && !keyboard.LEFT && this.currentAnimationType != this.animationTypes.IDLE) {
             this.stop();
         }
     }

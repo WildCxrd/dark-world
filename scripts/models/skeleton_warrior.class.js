@@ -1,6 +1,6 @@
-class SkeletonWarrior extends EnemyGround {
-    constructor(positionX, positionY) {
-        super(positionX, positionY);
+class SkeletonWarrior extends Enemy {
+    constructor(positionX, positionY, character, walkSpeed = 1, runSpeed = 1) {
+        super(positionX, positionY, 60, character, walkSpeed, runSpeed);
 
         this.IDLE_FRAMES_COUNT = 7;
         this.WALK_FRAMES_COUNT = 7;

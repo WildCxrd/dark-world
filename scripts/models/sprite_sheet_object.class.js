@@ -1,4 +1,6 @@
 class SpriteSheetObject extends MovableObject {
+    ATTACK_RANGE = 50;
+
     IDLE_FRAMES_COUNT;
     WALK_FRAMES_COUNT;
     RUN_FRAMES_COUNT;
@@ -35,9 +37,14 @@ class SpriteSheetObject extends MovableObject {
     walkSpeed;
     runSpeed;
 
-    constructor(positionX, positionY, walkSpeed, runSpeed) {
+    anchorX;
+
+    showSpriteSheetRectangle = true;
+
+    constructor(positionX, positionY, anchorX, walkSpeed, runSpeed) {
         super(positionX, positionY);
 
+        this.anchorX = anchorX;
         this.walkSpeed = walkSpeed;
         this.runSpeed = runSpeed;
 
@@ -115,30 +122,26 @@ class SpriteSheetObject extends MovableObject {
         const sheet = this.getSpriteSheetbyCurrentAnimationType();
         this.currentSheetFrames = this.getSpriteSheetFramesByCurrentAnimationType();
 
-        const frameWidth = 128;
-        const frameHeight = 128;
-
-        const ANCHOR_X = 30;   // Figur-Mitte, gemessen von Zellrand links
-        const ANCHOR_Y = 122;  // Fußlinie, gemessen von Zellrand oben
-
-        ctx.strokeStyle = "red";
-        ctx.strokeRect(this.positionX, this.positionY, frameWidth, frameHeight);
+        const frameWidth = sheet.width / this.currentSheetFrames;
+        const frameHeight = sheet.height;
 
         ctx.save();
         ctx.translate(this.positionX, this.positionY);
-        ctx.scale(this.currentDirection, 1);
-        ctx.drawImage(sheet,
-            this.currentFrame * 128, 0, 128, 128,
-            -ANCHOR_X, this.positionY - ANCHOR_Y, 128, 128);
-        ctx.restore();
 
-        // ctx.drawImage(
-        //     sheet,                              // Sprite Sheet
-        //     this.currentFrame * frameWidth, 0,     // x, y des Ausschnitts im Sheet
-        //     frameWidth, frameHeight,           // Größe des Ausschnitts
-        //     this.positionX, this.positionY,    // Position auf dem Canvas
-        //     frameWidth, frameHeight            // Größe auf dem Canvas
-        // );
+        ctx.scale(this.currentDirection, 1);
+        ctx.drawImage(
+            sheet,                              // Sprite Sheet
+            this.currentFrame * frameWidth, 0,  // x, y des Ausschnitts im Sheet
+            frameWidth, frameHeight,            // Größe des Ausschnitts
+            -this.anchorX, 0,                               // Position auf dem Canvas
+            frameWidth, frameHeight);           // Größe auf dem Canvas
+
+        if (this.showSpriteSheetRectangle) {
+            ctx.strokeStyle = "orange";
+            ctx.strokeRect(0, 0, frameWidth, frameHeight);
+        }
+
+        ctx.restore();
     }
 
     startCurrentFrameInterval(timeout = 150) {
@@ -148,5 +151,9 @@ class SpriteSheetObject extends MovableObject {
                 this.currentFrame = 0;
             }
         }, timeout);
+    }
+
+    toggleSpriteSheetRectangle() {
+        this.showSpriteSheetRectangle = !this.showSpriteSheetRectangle;
     }
 }

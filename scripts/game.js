@@ -50,3 +50,10 @@ function setKeyboard(keyCode, value) {
             break;
     }
 }
+
+function toggleSpriteSheetRectangles(){
+    world.character.toggleSpriteSheetRectangle();
+    world.enemies.forEach(enemy => {
+        enemy.toggleSpriteSheetRectangle();
+    });
+}

@@ -1,4 +1,4 @@
-class Character extends SpriteSheetObject {
+class PlayerCharacter extends SpriteSheetObject {
     constructor(positionX, positionY, walkSpeed = 1, runSpeed = walkSpeed * 2) {
         super(positionX, positionY, 30, walkSpeed, runSpeed);
 

@@ -8,7 +8,7 @@ class World {
     context;
     keyboard;
 
-    character = new Character(0, this.BASE_LINE_Y_OFFSET);
+    character = new PlayerCharacter(0, this.BASE_LINE_Y_OFFSET);
     enemies = [new SkeletonWarrior(100, this.BASE_LINE_Y_OFFSET, this.character)];
     boss;
     backgroundObjects = [new SingleImageObject(0, 0, "assets/img/background/Battleground4/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),

@@ -1,4 +1,4 @@
-class Enemy extends SpriteSheetObject {
+class Enemy extends SpriteSheetEntity {
     character;
     updateInterval = setInterval(() => { this.update(); }, 50);
 

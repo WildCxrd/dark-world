@@ -1,4 +1,4 @@
-class SpriteSheetObject extends MovableObject {
+class SpriteSheetEntity extends MovableObject {
     ATTACK_RANGE = 50;
 
     IDLE_FRAMES_COUNT;

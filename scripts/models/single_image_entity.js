@@ -1,4 +1,4 @@
-class SingleImageObject extends MovableObject {
+class SingleImageEntity extends MovableObject {
     image;
     width;
     height;

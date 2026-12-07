@@ -1,6 +1,7 @@
 class SkeletonWarrior extends Enemy {
     constructor(positionX, positionY, character, walkSpeed = 1, runSpeed = 1) {
-        super(positionX, positionY, 60, character, walkSpeed, runSpeed);
+        const stats = new Stats(20, 10, 5);
+        super(positionX, positionY, 60, character, stats, walkSpeed, runSpeed);
 
         this.IDLE_FRAMES_COUNT = 7;
         this.WALK_FRAMES_COUNT = 7;

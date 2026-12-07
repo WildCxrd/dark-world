@@ -1,5 +1,5 @@
 class SpriteSheetEntity extends MovableObject {
-    ATTACK_RANGE = 50;
+    setCurrentFrameInterval;
 
     IDLE_FRAMES_COUNT;
     WALK_FRAMES_COUNT;
@@ -32,7 +32,7 @@ class SpriteSheetEntity extends MovableObject {
     currentAnimationType = this.animationTypes.IDLE;
     currentDirection = this.directions.RIGHT;
     currentFrame = 0;
-    currentSheetFrames = 0;
+    currentSheetFramesCount = 0;
 
     walkSpeed;
     runSpeed;
@@ -41,14 +41,21 @@ class SpriteSheetEntity extends MovableObject {
 
     showSpriteSheetRectangle = true;
 
-    constructor(positionX, positionY, anchorX, walkSpeed, runSpeed) {
+    stats;
+
+    constructor(positionX, positionY, anchorX, walkSpeed, runSpeed, stats) {
         super(positionX, positionY);
 
         this.anchorX = anchorX;
         this.walkSpeed = walkSpeed;
         this.runSpeed = runSpeed;
+        this.stats = stats;
 
-        this.startCurrentFrameInterval();
+        this.startSetCurrentFrameInterval();
+    }
+
+    checkHasNoCurrentHealth() {
+        return this.stats.currentHealth <= 0;
     }
 
     getSpriteSheetbyCurrentAnimationType() {
@@ -68,7 +75,7 @@ class SpriteSheetEntity extends MovableObject {
         }
     }
 
-    getSpriteSheetFramesByCurrentAnimationType() {
+    getSpriteSheetFramesCountByCurrentAnimationType() {
         switch (this.currentAnimationType) {
             case this.animationTypes.IDLE:
                 return this.IDLE_FRAMES_COUNT;
@@ -118,11 +125,28 @@ class SpriteSheetEntity extends MovableObject {
 
     }
 
+    takeDamage(damageValue = 0) {
+        this.stats.currentHealth -= damageValue - this.stats.defense;
+
+        if (this.checkHasNoCurrentHealth()) {
+            this.die();
+        } else {
+            this.currentAnimationType = this.animationTypes.HURT;
+            this.currentFrame = 0;
+        }
+    }
+
+    die() {
+        this.stats.currentHealth = 0;
+        this.currentAnimationType = this.animationTypes.DEAD;
+        this.currentFrame = 0;
+    }
+
     draw(ctx) {
         const sheet = this.getSpriteSheetbyCurrentAnimationType();
-        this.currentSheetFrames = this.getSpriteSheetFramesByCurrentAnimationType();
+        this.currentSheetFramesCount = this.getSpriteSheetFramesCountByCurrentAnimationType();
 
-        const frameWidth = sheet.width / this.currentSheetFrames;
+        const frameWidth = sheet.width / this.currentSheetFramesCount;
         const frameHeight = sheet.height;
 
         ctx.save();
@@ -144,13 +168,34 @@ class SpriteSheetEntity extends MovableObject {
         ctx.restore();
     }
 
-    startCurrentFrameInterval(timeout = 150) {
-        setInterval(() => {
-            this.currentFrame++;
-            if (this.currentFrame >= this.currentSheetFrames) {
-                this.currentFrame = 0;
+    startSetCurrentFrameInterval(timeout = 150) {
+        this.setCurrentFrameInterval = setInterval(() => {
+            if (this.checkHasNoCurrentHealth()) {
+                if (this.checkIsLastFrame()) {
+                    clearInterval(this.setCurrentFrameInterval);
+                } else {
+                    this.currentFrame++;
+                }
             }
+            else if (this.currentAnimationType == this.animationTypes.HURT) {
+                if (this.checkIsLastFrame()) {
+                    this.currentAnimationType = this.animationTypes.IDLE;
+                } else {
+                    this.currentFrame++;
+                }
+            }
+            else {
+                this.currentFrame++;
+                if (this.checkIsLastFrame()) {
+                    this.currentFrame = 0;
+                }
+            }
+
         }, timeout);
+    }
+
+    checkIsLastFrame() {
+        return this.currentFrame === this.currentSheetFramesCount - 1;
     }
 
     toggleSpriteSheetRectangle() {

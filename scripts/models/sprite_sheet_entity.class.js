@@ -1,43 +1,10 @@
 class SpriteSheetEntity extends MovableObject {
-    setCurrentFrameInterval;
-
-    IDLE_FRAMES_COUNT;
-    WALK_FRAMES_COUNT;
-    RUN_FRAMES_COUNT;
-    ATTACK_FRAMES_COUNT;
-    HURT_FRAMES_COUNT;
-    DEAD_FRAMES_COUNT;
-
-    idleSpriteSheet = new Image();
-    walkSpriteSheet = new Image();
-    runSpriteSheet = new Image();
-    attackSpriteSheet = new Image();
-    hurtSpriteSheet = new Image();
-    deadSpriteSheet = new Image();
-
-    animationTypes = {
-        IDLE: 0,
-        WALK: 1,
-        RUN: 2,
-        ATTACK: 3,
-        HURT: 4,
-        DEAD: 5
-    };
-
-    directions = {
-        LEFT: -1,
-        RIGHT: 1
-    };
-
-    currentAnimationType = this.animationTypes.IDLE;
-    currentDirection = this.directions.RIGHT;
-    currentFrame = 0;
-    currentSheetFramesCount = 0;
+    animationPool = [];
+    animationQueue = new AnimationQueue();
+    currentDirection = DIRECTIONS.RIGHT;
 
     walkSpeed;
     runSpeed;
-
-    anchorX;
 
     hitbox = new Hitbox();
 
@@ -45,82 +12,44 @@ class SpriteSheetEntity extends MovableObject {
 
     stats;
 
-    constructor(positionX, positionY, anchorX, walkSpeed, runSpeed, stats) {
+    constructor(positionX, positionY, walkSpeed, runSpeed, stats) {
         super(positionX, positionY);
 
-        this.anchorX = anchorX;
         this.walkSpeed = walkSpeed;
         this.runSpeed = runSpeed;
         this.stats = stats;
-
-        this.startSetCurrentFrameInterval();
     }
 
     checkHasNoCurrentHealth() {
         return this.stats.currentHealth <= 0;
     }
 
-    getSpriteSheetbyCurrentAnimationType() {
-        switch (this.currentAnimationType) {
-            case this.animationTypes.IDLE:
-                return this.idleSpriteSheet;
-            case this.animationTypes.WALK:
-                return this.walkSpriteSheet;
-            case this.animationTypes.RUN:
-                return this.runSpriteSheet;
-            case this.animationTypes.ATTACK:
-                return this.attackSpriteSheet;
-            case this.animationTypes.HURT:
-                return this.hurtSpriteSheet;
-            case this.animationTypes.DEAD:
-                return this.deadSpriteSheet;
-        }
-    }
-
-    getSpriteSheetFramesCountByCurrentAnimationType() {
-        switch (this.currentAnimationType) {
-            case this.animationTypes.IDLE:
-                return this.IDLE_FRAMES_COUNT;
-            case this.animationTypes.WALK:
-                return this.WALK_FRAMES_COUNT;
-            case this.animationTypes.RUN:
-                return this.RUN_FRAMES_COUNT;
-            case this.animationTypes.ATTACK:
-                return this.ATTACK_FRAMES_COUNT;
-            case this.animationTypes.HURT:
-                return this.HURT_FRAMES_COUNT;
-            case this.animationTypes.DEAD:
-                return this.DEAD_FRAMES_COUNT;
-        }
-    }
-
     walkLeft() {
-        this.currentAnimationType = this.animationTypes.WALK;
-        this.currentDirection = this.directions.LEFT;
+        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.WALK));
+        this.currentDirection = DIRECTIONS.LEFT;
         super.moveLeft(this.walkSpeed);
     }
 
     walkRight() {
-        this.currentAnimationType = this.animationTypes.WALK;
-        this.currentDirection = this.directions.RIGHT;
+        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.WALK));
+        this.currentDirection = DIRECTIONS.RIGHT;
         super.moveRight(this.walkSpeed);
     }
 
     runLeft() {
-        this.currentAnimationType = this.animationTypes.RUN;
-        this.currentDirection = this.directions.LEFT;
+        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.RUN));
+        this.currentDirection = DIRECTIONS.LEFT;
         super.moveLeft(this.runSpeed);
     }
 
     runRight() {
-        this.currentAnimationType = this.animationTypes.RUN;
-        this.currentDirection = this.directions.RIGHT;
+        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.RUN));
+        this.currentDirection = DIRECTIONS.RIGHT;
         super.moveRight(this.runSpeed);
     }
 
-    stop() {
-        this.currentAnimationType = this.animationTypes.IDLE;
-        this.currentFrame = 0;
+    idle() {
+        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.IDLE));
     }
 
     jump() {
@@ -128,9 +57,7 @@ class SpriteSheetEntity extends MovableObject {
     }
 
     attack(entity) {
-        this.currentAnimationType = this.animationTypes.ATTACK;
-        this.currentFrame = 0;
-
+        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.ATTACK));
         entity.takeDamage(this.stats.attack);
     }
 
@@ -147,32 +74,37 @@ class SpriteSheetEntity extends MovableObject {
 
     die() {
         this.stats.currentHealth = 0;
-        this.currentAnimationType = this.animationTypes.DEAD;
-        this.currentFrame = 0;
+        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.DEAD));
     }
 
     draw(ctx) {
-        const sheet = this.getSpriteSheetbyCurrentAnimationType();
-        this.currentSheetFramesCount = this.getSpriteSheetFramesCountByCurrentAnimationType();
+        const currentAnimation = this.animationQueue.getAnimationToPlay();
+        if (currentAnimation != null) {
+            if (!currentAnimation.isRunning) {
+                currentAnimation.start();
+            }
 
-        const frameWidth = sheet.width / this.currentSheetFramesCount;
-        const frameHeight = sheet.height;
+            const frameWidth = currentAnimation.getFrameWidth();
+            const frameHeight = currentAnimation.getFrameHeight();
 
-        ctx.save();
-        ctx.translate(this.positionX, this.positionY);
-        this.calculateHitbox(ctx, 64, 70, frameHeight);
+            ctx.save();
+            ctx.translate(this.positionX, this.positionY);
+            this.calculateHitbox(ctx, 64, 70, frameHeight);
 
-        ctx.scale(this.currentDirection, 1);
-        ctx.drawImage(
-            sheet,                              // Sprite Sheet
-            this.currentFrame * frameWidth, 0,  // x, y des Ausschnitts im Sheet
-            frameWidth, frameHeight,            // Größe des Ausschnitts
-            -this.anchorX, 0,                               // Position auf dem Canvas
-            frameWidth, frameHeight);           // Größe auf dem Canvas
+            ctx.scale(this.currentDirection, 1);
+            ctx.drawImage(
+                currentAnimation.spriteSheet,                   // Sprite Sheet
+                currentAnimation.calculateCurrentFrameX(), 0,   // x, y des Ausschnitts im Sheet
+                frameWidth, frameHeight,                        // Größe des Ausschnitts
+                -currentAnimation.anchorX, 0,                   // Position auf dem Canvas
+                frameWidth, frameHeight);                       // Größe auf dem Canvas
 
-        if (this.showSpriteSheetRectangle) {
-            ctx.strokeStyle = "orange";
-            ctx.strokeRect(0, 0, frameWidth, frameHeight);
+            if (this.showSpriteSheetRectangle) {
+                ctx.strokeStyle = "orange";
+                ctx.strokeRect(0, 0, frameWidth, frameHeight);
+            }
+
+            ctx.restore();
         }
 
         ctx.restore();
@@ -193,38 +125,12 @@ class SpriteSheetEntity extends MovableObject {
         }
     }
 
-    startSetCurrentFrameInterval(timeout = 150) {
-        this.setCurrentFrameInterval = setInterval(() => {
-            if (this.checkHasNoCurrentHealth()) {
-                if (this.checkIsLastFrame()) {
-                    clearInterval(this.setCurrentFrameInterval);
-                } else {
-                    this.currentFrame++;
-                }
-            }
-            else if (this.currentAnimationType == this.animationTypes.HURT) {
-                if (this.checkIsLastFrame()) {
-                    this.currentAnimationType = this.animationTypes.IDLE;
-                } else {
-                    this.currentFrame++;
-                }
-            }
-            else {
-                this.currentFrame++;
-                if (this.checkIsLastFrame()) {
-                    this.currentFrame = 0;
-                }
-            }
-
-        }, timeout);
-    }
-
     collidesWith(entity) {
-        return this.positionX
+
     }
 
-    checkIsLastFrame() {
-        return this.currentFrame === this.currentSheetFramesCount - 1;
+    getAnimationFromPool(animationType) {
+        return this.animationPool.find(a => a.type == animationType);
     }
 
     toggleSpriteSheetRectangle() {

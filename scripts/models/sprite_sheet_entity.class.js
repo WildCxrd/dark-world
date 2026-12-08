@@ -64,6 +64,10 @@ class SpriteSheetEntity extends MovableObject {
         this.setNewAnimation(ANIMATION_TYPES.ATTACK);
     }
 
+    runAttack(entity) {
+        this.setNewAnimation(ANIMATION_TYPES.RUN_ATTACK);
+    }
+
     takeDamage(damageValue = 0) {
         this.stats.currentHealth -= damageValue - this.stats.defense;
 

@@ -7,6 +7,7 @@ class PlayerCharacter extends SpriteSheetEntity {
             new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/character/knight/walk.png", 8, 30, true),
             new SpriteSheetAnimation(ANIMATION_TYPES.RUN, "assets/img/character/knight/run.png", 7, 30, true),
             new SpriteSheetAnimation(ANIMATION_TYPES.ATTACK, "assets/img/character/knight/attack_1.png", 5, 50, false, 80),
+            new SpriteSheetAnimation(ANIMATION_TYPES.RUN_ATTACK, "assets/img/character/knight/run_attack.png", 6, 30, false, 80),
             new SpriteSheetAnimation(ANIMATION_TYPES.HURT, "assets/img/character/knight/hurt.png", 2, 30),
             new SpriteSheetAnimation(ANIMATION_TYPES.DEAD, "assets/img/character/knight/dead.png", 6, 30, false, 100));
     }
@@ -21,27 +22,36 @@ class PlayerCharacter extends SpriteSheetEntity {
             if (keyboard.checkNoInput()) {
                 this.idle();
             }
-            
-            if (keyboard.RIGHT) {
-                if (keyboard.SHIFT_LEFT) {
-                    this.runRight();
-                } else {
-                    this.walkRight();
-                }
-            } else if (keyboard.LEFT) {
-                if (keyboard.SHIFT_LEFT) {
-                    this.runLeft();
-                } else {
-                    this.walkLeft();
-                }
-            }
+            else {
+                let isRunning = false;
 
-            if (keyboard.UP) {
-                this.jump();
-            }
+                if (keyboard.RIGHT) {
+                    if (keyboard.SHIFT_LEFT) {
+                        this.runRight();
+                        isRunning = true;
+                    } else {
+                        this.walkRight();
+                    }
+                } else if (keyboard.LEFT) {
+                    if (keyboard.SHIFT_LEFT) {
+                        this.runLeft();
+                        isRunning = true;
+                    } else {
+                        this.walkLeft();
+                    }
+                }
 
-            if (keyboard.SPACE) {
-                this.attack();
+                if (keyboard.UP) {
+                    this.jump();
+                }
+
+                if (keyboard.SPACE) {
+                    if (isRunning) {
+                        this.runAttack();
+                    } else {
+                        this.attack();
+                    }
+                }
             }
         }
     }

@@ -39,6 +39,8 @@ class SpriteSheetEntity extends MovableObject {
 
     anchorX;
 
+    hitbox = new Hitbox();
+
     showSpriteSheetRectangle = true;
 
     stats;
@@ -125,6 +127,13 @@ class SpriteSheetEntity extends MovableObject {
 
     }
 
+    attack(entity) {
+        this.currentAnimationType = this.animationTypes.ATTACK;
+        this.currentFrame = 0;
+
+        entity.takeDamage(this.stats.attack);
+    }
+
     takeDamage(damageValue = 0) {
         this.stats.currentHealth -= damageValue - this.stats.defense;
 
@@ -151,6 +160,7 @@ class SpriteSheetEntity extends MovableObject {
 
         ctx.save();
         ctx.translate(this.positionX, this.positionY);
+        this.calculateHitbox(ctx, 64, 70, frameHeight);
 
         ctx.scale(this.currentDirection, 1);
         ctx.drawImage(
@@ -166,6 +176,21 @@ class SpriteSheetEntity extends MovableObject {
         }
 
         ctx.restore();
+    }
+
+    calculateHitbox(ctx, width, height, frameHeight) {
+        this.hitbox.upperLeftPoint = new Point(- width / 2, frameHeight - height);
+        this.hitbox.upperRightPoint = new Point(width / 2, frameHeight - height);
+        this.hitbox.bottomLeftPoint = new Point(- width / 2, height);
+        this.hitbox.bottomRightPoint = new Point(width / 2, height);
+
+        if (this.showSpriteSheetRectangle) {
+            ctx.strokeStyle = "red";
+            ctx.strokeRect(this.hitbox.upperLeftPoint.x,
+                this.hitbox.upperLeftPoint.y,
+                width,
+                height);
+        }
     }
 
     startSetCurrentFrameInterval(timeout = 150) {
@@ -192,6 +217,10 @@ class SpriteSheetEntity extends MovableObject {
             }
 
         }, timeout);
+    }
+
+    collidesWith(entity) {
+        return this.positionX
     }
 
     checkIsLastFrame() {

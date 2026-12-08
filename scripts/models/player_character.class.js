@@ -40,8 +40,12 @@ class PlayerCharacter extends SpriteSheetEntity {
                 }
             }
 
-            if (keyboard.SPACE) {
+            if (keyboard.UP) {
                 this.jump();
+            }
+
+            if (keyboard.SPACE) {
+                this.attack();
             }
 
             if (!keyboard.RIGHT && !keyboard.LEFT &&

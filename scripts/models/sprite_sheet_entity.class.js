@@ -1,6 +1,6 @@
 class SpriteSheetEntity extends MovableObject {
     animationPool = [];
-    animationQueue = new AnimationQueue();
+    currentAnimation;
     currentDirection = DIRECTIONS.RIGHT;
 
     walkSpeed;
@@ -25,31 +25,31 @@ class SpriteSheetEntity extends MovableObject {
     }
 
     walkLeft() {
-        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.WALK));
+        this.setNewAnimation(ANIMATION_TYPES.WALK);
         this.currentDirection = DIRECTIONS.LEFT;
         super.moveLeft(this.walkSpeed);
     }
 
     walkRight() {
-        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.WALK));
+        this.setNewAnimation(ANIMATION_TYPES.WALK);
         this.currentDirection = DIRECTIONS.RIGHT;
         super.moveRight(this.walkSpeed);
     }
 
     runLeft() {
-        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.RUN));
+        this.setNewAnimation(ANIMATION_TYPES.RUN);
         this.currentDirection = DIRECTIONS.LEFT;
         super.moveLeft(this.runSpeed);
     }
 
     runRight() {
-        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.RUN));
+        this.setNewAnimation(ANIMATION_TYPES.RUN);
         this.currentDirection = DIRECTIONS.RIGHT;
         super.moveRight(this.runSpeed);
     }
 
     idle() {
-        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.IDLE));
+        this.setNewAnimation(ANIMATION_TYPES.IDLE);
     }
 
     jump() {
@@ -57,8 +57,7 @@ class SpriteSheetEntity extends MovableObject {
     }
 
     attack(entity) {
-        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.ATTACK));
-        entity.takeDamage(this.stats.attack);
+        this.setNewAnimation(ANIMATION_TYPES.ATTACK);
     }
 
     takeDamage(damageValue = 0) {
@@ -67,25 +66,33 @@ class SpriteSheetEntity extends MovableObject {
         if (this.checkHasNoCurrentHealth()) {
             this.die();
         } else {
-            this.currentAnimationType = this.animationTypes.HURT;
-            this.currentFrame = 0;
+            this.setNewAnimation(ANIMATION_TYPES.HURT);
         }
     }
 
     die() {
         this.stats.currentHealth = 0;
-        this.animationQueue.add(this.getAnimationFromPool(ANIMATION_TYPES.DEAD));
+        this.setNewAnimation(ANIMATION_TYPES.DEAD);
+    }
+
+    setNewAnimation(newAnimationType) {
+        const newAnimation = this.getAnimationFromPool(newAnimationType);
+
+        if (this.currentAnimation == null || this.currentAnimation?.hasFinished) {
+            this.currentAnimation = newAnimation;
+            this.currentAnimation.start();
+        }
+        else if (this.currentAnimation.loop && newAnimation.type != this.currentAnimation.type) {
+            this.currentAnimation.stop();
+            this.currentAnimation = newAnimation;
+            this.currentAnimation.start();
+        }
     }
 
     draw(ctx) {
-        const currentAnimation = this.animationQueue.getAnimationToPlay();
-        if (currentAnimation != null) {
-            if (!currentAnimation.isRunning) {
-                currentAnimation.start();
-            }
-
-            const frameWidth = currentAnimation.getFrameWidth();
-            const frameHeight = currentAnimation.getFrameHeight();
+        if (this.currentAnimation != null) {
+            const frameWidth = this.currentAnimation.getFrameWidth();
+            const frameHeight = this.currentAnimation.getFrameHeight();
 
             ctx.save();
             ctx.translate(this.positionX, this.positionY);
@@ -93,11 +100,11 @@ class SpriteSheetEntity extends MovableObject {
 
             ctx.scale(this.currentDirection, 1);
             ctx.drawImage(
-                currentAnimation.spriteSheet,                   // Sprite Sheet
-                currentAnimation.calculateCurrentFrameX(), 0,   // x, y des Ausschnitts im Sheet
-                frameWidth, frameHeight,                        // Größe des Ausschnitts
-                -currentAnimation.anchorX, 0,                   // Position auf dem Canvas
-                frameWidth, frameHeight);                       // Größe auf dem Canvas
+                this.currentAnimation.spriteSheet,                  // Sprite Sheet
+                this.currentAnimation.calculateCurrentFrameX(), 0,  // x, y des Ausschnitts im Sheet
+                frameWidth, frameHeight,                            // Größe des Ausschnitts
+                -this.currentAnimation.anchorX, 0,                  // Position auf dem Canvas
+                frameWidth, frameHeight);                           // Größe auf dem Canvas
 
             if (this.showSpriteSheetRectangle) {
                 ctx.strokeStyle = "orange";
@@ -106,8 +113,6 @@ class SpriteSheetEntity extends MovableObject {
 
             ctx.restore();
         }
-
-        ctx.restore();
     }
 
     calculateHitbox(ctx, width, height, frameHeight) {

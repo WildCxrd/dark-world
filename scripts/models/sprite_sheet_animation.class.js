@@ -3,7 +3,7 @@ class SpriteSheetAnimation {
     spriteSheet = new Image();
     framesCount = 0;
     anchorX = 0;
-    isCancelable;
+    loop;
     timeout;
 
     animationInterval;
@@ -12,23 +12,30 @@ class SpriteSheetAnimation {
     isRunning = false;
     hasFinished = false;
 
-    constructor(animationType, spriteSheetImgSrc, framesCount, anchorX, isCancelable = true, timeout = 150) {
+    constructor(animationType, spriteSheetImgSrc, framesCount, anchorX, loop = false, timeout = 150) {
         this.type = animationType;
         this.spriteSheet.src = spriteSheetImgSrc;
         this.framesCount = framesCount;
         this.anchorX = anchorX;
-        this.isCancelable = isCancelable;
+        this.loop = loop;
         this.timeout = timeout;
     }
 
     start() {
-        if (this.animationInterval == null ||
-            (this.animationInterval != null && this.isCancelable)) {
+        if (!this.isRunning) {
             this.currentFrame = 0;
+            this.hasFinished = false;
+
             this.animationInterval = setInterval(() => {
                 this.currentFrame++;
-                if (this.checkReachedLastFrame()) {
-                    this.currentFrame = 0;
+                if (this.checkHasReachedLastFrame()) {
+                    if (this.loop) {
+                        this.currentFrame = 0;
+                    } else {
+                        this.currentFrame--;
+                        this.stop();
+                        this.hasFinished = true;
+                    }
                 }
             }, this.timeout);
 
@@ -38,23 +45,22 @@ class SpriteSheetAnimation {
 
     stop() {
         clearInterval(this.animationInterval);
-        this.hasFinished = true;
         this.isRunning = false;
     }
 
-    checkReachedLastFrame() {
+    checkHasReachedLastFrame() {
         return this.currentFrame === this.framesCount;
     }
 
-    getFrameWidth(){
+    getFrameWidth() {
         return this.spriteSheet.width / this.framesCount;
     }
 
-    getFrameHeight(){
+    getFrameHeight() {
         return this.spriteSheet.height;
     }
 
-    calculateCurrentFrameX(){
+    calculateCurrentFrameX() {
         return this.currentFrame * this.getFrameWidth();
     }
 }

@@ -43,7 +43,7 @@ function setKeyboard(keyCode, value) {
         case "ShiftLeft":
             KEYBOARD.SHIFT_LEFT = value;
             break;
-        case "SPACE":
+        case "Space":
             KEYBOARD.SPACE = value;
             break;
         default:

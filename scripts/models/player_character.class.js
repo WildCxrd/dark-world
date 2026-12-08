@@ -3,12 +3,12 @@ class PlayerCharacter extends SpriteSheetEntity {
         const stats = new Stats(100, 10, 10);
         super(positionX, positionY, walkSpeed, runSpeed, stats);
 
-        this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/character/knight/idle.png", 4, 30),
-            new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/character/knight/walk.png", 8, 30),
-            new SpriteSheetAnimation(ANIMATION_TYPES.RUN, "assets/img/character/knight/run.png", 7, 30),
-            new SpriteSheetAnimation(ANIMATION_TYPES.ATTACK, "assets/img/character/knight/attack_1.png", 5, 30, false),
-            new SpriteSheetAnimation(ANIMATION_TYPES.HURT, "assets/img/character/knight/hurt.png", 2, 30, false),
-            new SpriteSheetAnimation(ANIMATION_TYPES.DEAD, "assets/img/character/knight/dead.png", 6, 30, false));
+        this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/character/knight/idle.png", 4, 30, true, 400),
+            new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/character/knight/walk.png", 8, 30, true),
+            new SpriteSheetAnimation(ANIMATION_TYPES.RUN, "assets/img/character/knight/run.png", 7, 30, true),
+            new SpriteSheetAnimation(ANIMATION_TYPES.ATTACK, "assets/img/character/knight/attack_1.png", 5, 50, false, 80),
+            new SpriteSheetAnimation(ANIMATION_TYPES.HURT, "assets/img/character/knight/hurt.png", 2, 30),
+            new SpriteSheetAnimation(ANIMATION_TYPES.DEAD, "assets/img/character/knight/dead.png", 6, 30, false, 100));
     }
 
     draw(ctx, keyboard) {
@@ -18,6 +18,10 @@ class PlayerCharacter extends SpriteSheetEntity {
 
     update(keyboard) {
         if (!this.checkHasNoCurrentHealth()) { // Can't move/update animation while being hurt or dead
+            if (keyboard.checkNoInput()) {
+                this.idle();
+            }
+            
             if (keyboard.RIGHT) {
                 if (keyboard.SHIFT_LEFT) {
                     this.runRight();
@@ -38,10 +42,6 @@ class PlayerCharacter extends SpriteSheetEntity {
 
             if (keyboard.SPACE) {
                 this.attack();
-            }
-
-            if (!keyboard.RIGHT && !keyboard.LEFT) {
-                this.idle();
             }
         }
     }

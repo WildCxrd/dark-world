@@ -1,7 +1,7 @@
 class PlayerCharacter extends SpriteSheetEntity {
-    constructor(positionX, positionY, walkSpeed = 1, runSpeed = walkSpeed * 2) {
+    constructor(positionX, positionY, entityHeight, entityWidth, walkSpeed = 1, runSpeed = walkSpeed * 2) {
         const stats = new Stats(100, 10, 10);
-        super(positionX, positionY, walkSpeed, runSpeed, stats);
+        super(positionX, positionY, entityHeight, entityWidth, walkSpeed, runSpeed, stats);
 
         this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/character/knight/idle.png", 4, 30, true, 400),
             new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/character/knight/walk.png", 8, 30, true),

@@ -3,6 +3,8 @@ class SpriteSheetEntity extends MovableObject {
     currentAnimation;
     currentDirection = DIRECTIONS.RIGHT;
 
+    entityHeight;
+    entityWidth;
     walkSpeed;
     runSpeed;
 
@@ -12,9 +14,11 @@ class SpriteSheetEntity extends MovableObject {
 
     stats;
 
-    constructor(positionX, positionY, walkSpeed, runSpeed, stats) {
+    constructor(positionX, positionY, entityHeight, entityWidth, walkSpeed, runSpeed, stats) {
         super(positionX, positionY);
 
+        this.entityHeight = entityHeight;
+        this.entityWidth = entityWidth;
         this.walkSpeed = walkSpeed;
         this.runSpeed = runSpeed;
         this.stats = stats;
@@ -96,7 +100,7 @@ class SpriteSheetEntity extends MovableObject {
 
             ctx.save();
             ctx.translate(this.positionX, this.positionY);
-            this.calculateHitbox(ctx, 64, 70, frameHeight);
+            this.calculateHitbox(ctx, this.entityWidth, this.entityHeight, frameHeight);
 
             ctx.scale(this.currentDirection, 1);
             ctx.drawImage(

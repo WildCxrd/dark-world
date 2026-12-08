@@ -69,12 +69,17 @@ class SpriteSheetEntity extends MovableObject {
     }
 
     takeDamage(damageValue = 0) {
-        this.stats.currentHealth -= damageValue - this.stats.defense;
+        if (damageValue > this.stats.defense) {
+            this.stats.currentHealth -= damageValue - this.stats.defense;
 
-        if (this.checkHasNoCurrentHealth()) {
-            this.die();
-        } else {
-            this.setNewAnimation(ANIMATION_TYPES.HURT);
+            if (this.checkHasNoCurrentHealth()) {
+                this.die();
+            } else {
+                this.setNewAnimation(ANIMATION_TYPES.HURT);
+            }
+        }
+        else {
+            this.setNewAnimation(ANIMATION_TYPES.BLOCK);
         }
     }
 

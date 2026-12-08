@@ -4,6 +4,7 @@
         RUN: 2,
         ATTACK: 3,
         RUN_ATTACK: 4,
-        HURT: 5,
-        DEAD: 6
+        BLOCK: 5,
+        HURT: 6,
+        DEAD: 7
     };

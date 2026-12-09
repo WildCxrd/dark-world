@@ -54,14 +54,18 @@ class World {
             const enemyCanTakeDamage = enemy.checkCanTakeDamage();
 
             if (enemyIsAlive) {
-                if (this.character.checkIsAttacking() && enemyCanTakeDamage && this.character.checkMeleeAttackHits(enemy)) {
-                    enemy.takeDamage(this.character.stats.attack);
-                }
-
-                if (enemy.checkIsAttacking() && this.character.checkCanTakeDamage() && enemy.checkMeleeAttackHits(this.character)) {
-                    this.character.takeDamage(enemy.stats.attack);
-                }
+                this.handleAttack(this.character, enemy);
+                this.handleAttack(enemy, this.character);
             }
         });
+    }
+
+    handleAttack(attacker, opponent) {
+        if (attacker.checkIsAttacking() && !attacker.currentAttackHandled) {
+            if (opponent.checkCanTakeDamage() && attacker.checkMeleeAttackHits(opponent)) {
+                opponent.takeDamage(attacker.stats.attack);
+            }
+            attacker.currentAttackHandled = true;
+        }
     }
 }

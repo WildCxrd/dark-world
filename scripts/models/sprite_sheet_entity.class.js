@@ -17,6 +17,7 @@ class SpriteSheetEntity extends MovableObject {
     showSpriteSheetRectangle = true;
 
     attackCooldownTimeout;
+    currentAttackHandled = false;
 
     constructor(name, positionX, positionY, height, width, walkSpeed, runSpeed, stats) {
         super(positionX, positionY);
@@ -112,29 +113,24 @@ class SpriteSheetEntity extends MovableObject {
     setNewAnimation(newAnimationType) {
         const newAnimation = this.getAnimationFromPool(newAnimationType);
 
-        if (newAnimationType === ANIMATION_TYPES.DEAD) {
+        if (this.currentAnimation == null) {
+            this.currentAnimation = newAnimation;
+            this.currentAnimation.start();
+        } else if (newAnimationType === ANIMATION_TYPES.DEAD ||
+            this.currentAnimation.hasFinished ||
+            this.currentAnimation.loop && newAnimation.type != this.currentAnimation.type) {
+            if (this.currentAnimation.type == ANIMATION_TYPES.ATTACK || this.currentAnimation.type == ANIMATION_TYPES.RUN_ATTACK) {
+                this.currentAttackHandled = false;
+            }
+
             this.currentAnimation.stop();
             this.currentAnimation = newAnimation;
             this.currentAnimation.start();
-        } else {
-            if (this.currentAnimation == null || this.currentAnimation?.hasFinished) {
-                this.currentAnimation = newAnimation;
-                this.currentAnimation.start();
-            }
-            else if (this.currentAnimation.loop && newAnimation.type != this.currentAnimation.type) {
-                this.currentAnimation.stop();
-                this.currentAnimation = newAnimation;
-                this.currentAnimation.start();
-            }
         }
     }
 
     draw(ctx) {
         if (this.currentAnimation != null) {
-            // if (!this.checkHasNoCurrentHealth() && !this.currentAnimation.loop && this.currentAnimation.hasFinished && this.currentAnimation.type != ANIMATION_TYPES.IDLE) {
-            //     this.idle();
-            // }
-
             const frameWidth = this.currentAnimation.getFrameWidth();
             const frameHeight = this.currentAnimation.getFrameHeight();
 

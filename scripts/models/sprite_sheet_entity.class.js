@@ -83,6 +83,10 @@ class SpriteSheetEntity extends MovableObject {
         }, this.ATTACK_COOLDOWN_MILLISECONDS);
     }
 
+    block() {
+        this.setNewAnimation(ANIMATION_TYPES.BLOCK);
+    }
+
     takeDamage(damageValue = 0) {
         if (damageValue > this.stats.defense) {
             const damageToTake = damageValue - this.stats.defense;
@@ -94,10 +98,6 @@ class SpriteSheetEntity extends MovableObject {
                 this.setNewAnimation(ANIMATION_TYPES.HURT);
                 console.log(`${this.name} took ${damageToTake} damage.`);
             }
-        }
-        else {
-            this.setNewAnimation(ANIMATION_TYPES.BLOCK);
-            console.log(`${this.name} blocked.`);
         }
     }
 

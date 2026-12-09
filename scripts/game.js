@@ -44,12 +44,15 @@ function setKeyboard(keyCode, value) {
         case "Space":
             KEYBOARD.SPACE = value;
             break;
+        case "KeyQ":
+            KEYBOARD.Q = value;
+            break;
         default:
             break;
     }
 }
 
-function toggleSpriteSheetRectangles(){
+function toggleSpriteSheetRectangles() {
     world.character.toggleSpriteSheetRectangle();
     world.enemies.forEach(enemy => {
         enemy.toggleSpriteSheetRectangle();

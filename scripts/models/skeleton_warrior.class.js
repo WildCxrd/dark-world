@@ -16,9 +16,9 @@ class SkeletonWarrior extends Enemy {
 
     update() {
         if (!this.checkHasNoCurrentHealth()) { // Can't move/update animation while being hurt or dead
-            if (this.checkPlayerCharacterisLeftFromMeleeAttackRange()) {
+            if (this.checkPlayerCharacterIsLeftFromMeleeAttackRange()) {
                 this.walkLeft();
-            } else if (this.checkPlayerCharacterisRightFromMeleeAttackRange()) {
+            } else if (this.checkPlayerCharacterIsRightFromMeleeAttackRange()) {
                 this.walkRight();
             }
             else if (this.checkCanAttack()) {

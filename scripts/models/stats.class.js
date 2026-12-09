@@ -1,5 +1,5 @@
 class Stats {
-        ATTACK_RANGE = 50;
+        MELEE_ATTACK_RANGE = 20;
 
         currentHealth;
         maxHealth

@@ -2,26 +2,27 @@ class Enemy extends SpriteSheetEntity {
     character;
     updateInterval = setInterval(() => { this.update(); }, 50);
 
-    constructor(positionX, positionY, entityHeight, entityWidth, character, stats, walkSpeed = 1, runSpeed = walkSpeed * 2) {
-        super(positionX, positionY, entityHeight, entityWidth, walkSpeed, runSpeed, stats);
+    constructor(name, positionX, positionY, height, width, character, stats, walkSpeed = 1, runSpeed = walkSpeed * 2) {
+        super(name, positionX, positionY, height, width, walkSpeed, runSpeed, stats);
 
         this.character = character;
     }
 
-    update() {
-        if (!this.checkHasNoCurrentHealth()) { // Can't move/update animation while being hurt or dead
-            this.moveIntoAttackRange();
+    checkPlayerCharacterisLeftFromMeleeAttackRange() {
+        if (this.hitbox != null && this.character.hitbox != null) {
+            return this.hitbox.bottomLeftPoint.x - this.stats.MELEE_ATTACK_RANGE > this.character.hitbox.bottomRightPoint.x;
+        }
+        else {
+            return false;
         }
     }
 
-    moveIntoAttackRange() {
-        if (this.positionX > this.character.positionX + this.stats.ATTACK_RANGE) {
-            this.walkLeft();
-        } else if (this.positionX < this.character.positionX - this.stats.ATTACK_RANGE) {
-            this.walkRight();
+    checkPlayerCharacterisRightFromMeleeAttackRange() {
+        if (this.hitbox != null && this.character.hitbox != null) {
+            return this.hitbox.bottomRightPoint.x + this.stats.MELEE_ATTACK_RANGE < this.character.hitbox.bottomLeftPoint.x;
         }
         else {
-            this.idle();
+            return false;
         }
     }
 }

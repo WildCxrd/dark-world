@@ -8,8 +8,8 @@ class World {
     context;
     keyboard;
 
-    character = new PlayerCharacter(0, this.BASE_LINE_Y_OFFSET, 65, 30);
-    enemies = [new SkeletonWarrior(100, this.BASE_LINE_Y_OFFSET, this.character)];
+    character = new PlayerCharacter("Sir Wylhem", 0, this.BASE_LINE_Y_OFFSET, 65, 30);
+    enemies = [new SkeletonWarrior("Skeleton warrior", 100, this.BASE_LINE_Y_OFFSET, this.character)];
     boss;
     backgroundObjects = [new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
     new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/graves.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
@@ -43,6 +43,25 @@ class World {
             enemy.draw(this.context);
         });
 
+        this.checkCollision();
+
         requestAnimationFrame(() => this.draw());
+    }
+
+    checkCollision() {
+        this.enemies.forEach(enemy => {
+            const enemyIsAlive = !enemy.checkHasNoCurrentHealth();
+            const enemyCanTakeDamage = enemy.checkCanTakeDamage();
+
+            if (enemyIsAlive) {
+                if (this.character.checkIsAttacking() && enemyCanTakeDamage && this.character.checkMeleeAttackHits(enemy)) {
+                    enemy.takeDamage(this.character.stats.attack);
+                }
+
+                if (enemy.checkIsAttacking() && this.character.checkCanTakeDamage() && enemy.checkMeleeAttackHits(this.character)) {
+                    this.character.takeDamage(enemy.stats.attack);
+                }
+            }
+        });
     }
 }

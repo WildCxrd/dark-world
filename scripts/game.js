@@ -11,12 +11,10 @@ function init() {
 }
 
 window.addEventListener("keydown", (event) => {
-    console.log(`keydown: ${event.code}`);
     setKeyboard(event.code, true);
 });
 
 window.addEventListener("keyup", (event) => {
-    console.log(`keyup: ${event.code}`);
     setKeyboard(event.code, false);
 });
 

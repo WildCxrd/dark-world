@@ -1,9 +1,8 @@
 class Enemy extends SpriteSheetEntity {
     character;
-    updateInterval = setInterval(() => { this.update(); }, 50);
 
-    constructor(name, positionX, positionY, height, width, character, stats, walkSpeed = 1, runSpeed = walkSpeed * 2) {
-        super(name, positionX, positionY, height, width, walkSpeed, runSpeed, stats);
+    constructor(name, positionX, positionY, height, width, character, stats, walkSpeedInPixelsPerSecond, runSpeedInPixelsPerSecond = walkSpeedInPixelsPerSecond * 2) {
+        super(name, positionX, positionY, height, width, walkSpeedInPixelsPerSecond, runSpeedInPixelsPerSecond, stats);
 
         this.character = character;
     }

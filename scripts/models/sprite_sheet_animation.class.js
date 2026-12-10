@@ -4,48 +4,79 @@ class SpriteSheetAnimation {
     framesCount = 0;
     anchorX = 0;
     loop;
-    timeout;
+    duration;
+    hitFrames; // { from:, to: } or null
 
-    animationInterval;
+    callbackFunction; // only for effects, like sound or particles
+    executeCallbackFunctionStartFrame; // only for effects, like sound or particles
+
     currentFrame = 0;
+    elapsedMillisecondsInAnimation = 0;
 
     isRunning = false;
     hasFinished = false;
 
-    constructor(animationType, spriteSheetImgSrc, framesCount, anchorX, loop = false, timeout = 150) {
+    constructor(animationType, spriteSheetImgSrc, framesCount, anchorX,
+        loop = false, duration = 1000,
+        hitFrames = null,
+        callbackFunction = null, executeCallbackFunctionStartFrame = 0) {
         this.type = animationType;
         this.spriteSheet.src = spriteSheetImgSrc;
         this.framesCount = framesCount;
         this.anchorX = anchorX;
         this.loop = loop;
-        this.timeout = timeout;
+        this.duration = duration;
+        this.hitFrames = hitFrames;
+        this.callbackFunction = callbackFunction;
+        this.executeCallbackFunctionStartFrame = executeCallbackFunctionStartFrame;
     }
 
     start() {
-        if (!this.isRunning) {
-            this.currentFrame = 0;
-            this.hasFinished = false;
-
-            this.animationInterval = setInterval(() => {
-                this.currentFrame++;
-                if (this.checkHasReachedLastFrame()) {
-                    if (this.loop) {
-                        this.currentFrame = 0;
-                    } else {
-                        this.currentFrame--;
-                        this.stop();
-                        this.hasFinished = true;
-                    }
-                }
-            }, this.timeout);
-
-            this.isRunning = true;
-        }
+        this.currentFrame = 0;
+        this.elapsedInAnimation = 0;
+        this.hasFinished = false;
+        this.isRunning = true;
     }
 
     stop() {
-        clearInterval(this.animationInterval);
         this.isRunning = false;
+    }
+
+    update(elapsedMilliseconds) {
+        if (!this.isRunning || this.hasFinished)
+            return;
+
+        this.elapsedInAnimation += elapsedMilliseconds;
+
+        const frameDuration = this.duration / this.framesCount;
+        while (this.elapsedInAnimation >= frameDuration) {
+            this.elapsedInAnimation -= frameDuration;
+            this.advanceFrame();
+        }
+    }
+
+    advanceFrame() {
+        this.currentFrame++;
+
+        if (this.callbackFunction != null && this.currentFrame == this.executeCallbackFunctionStartFrame) {
+            this.callbackFunction();
+        }
+
+        if (this.checkHasReachedLastFrame()) {
+            if (this.loop) {
+                this.currentFrame = 0;
+            } else {
+                this.currentFrame--;
+                this.stop();
+                this.hasFinished = true;
+            }
+        }
+    }
+
+    checkIsInHitFrames() {
+        return this.hitFrames != null &&
+            this.currentFrame >= this.hitFrames.from &&
+            this.currentFrame <= this.hitFrames.to;
     }
 
     checkHasReachedLastFrame() {

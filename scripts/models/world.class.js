@@ -68,7 +68,7 @@ class World {
 
     checkCollision() {
         this.enemies.forEach(enemy => {
-            const enemyIsAlive = !enemy.checkHasNoCurrentHealth();
+            const enemyIsAlive = !enemy.checkIsDead();
             if (enemyIsAlive) {
                 this.handleAttack(this.character, enemy);
                 this.handleAttack(enemy, this.character);

@@ -25,10 +25,6 @@ class SpriteSheetEntity extends MovableObject {
         this.stats = stats;
     }
 
-    checkHasNoCurrentHealth() {
-        return this.stats.currentHealth <= 0;
-    }
-
     walkLeft(elapsedMilliseconds) {
         this.setNewAnimation(ANIMATION_TYPES.WALK);
         this.currentDirection = DIRECTIONS.LEFT;
@@ -84,7 +80,7 @@ class SpriteSheetEntity extends MovableObject {
             const damageToTake = damageValue - this.stats.defense;
             this.stats.currentHealth -= damageToTake;
 
-            if (this.checkHasNoCurrentHealth()) {
+            if (this.checkIsDead()) {
                 this.die();
             } else {
                 this.setNewAnimation(ANIMATION_TYPES.HURT);
@@ -208,7 +204,7 @@ class SpriteSheetEntity extends MovableObject {
 
     checkCanTakeDamage() {
         if (this.currentAnimation != null) {
-            return !this.checkHasNoCurrentHealth() &&
+            return !this.checkIsDead() &&
                 this.currentAnimation.type != ANIMATION_TYPES.HURT &&
                 this.currentAnimation.type != ANIMATION_TYPES.DEAD;
         }
@@ -222,7 +218,7 @@ class SpriteSheetEntity extends MovableObject {
         if (this.currentAnimation == null) {
             return false;
         }
-        return !this.checkHasNoCurrentHealth() &&
+        return !this.checkIsDead() &&
             (this.currentAnimation.type == ANIMATION_TYPES.IDLE ||
                 this.currentAnimation.type == ANIMATION_TYPES.WALK ||
                 this.currentAnimation.type == ANIMATION_TYPES.RUN);
@@ -261,6 +257,10 @@ class SpriteSheetEntity extends MovableObject {
 
     checkBlocks() {
         return this.currentAnimation?.type == ANIMATION_TYPES.BLOCK;
+    }
+
+    checkIsDead() {
+        return this.stats.currentHealth <= 0;
     }
 
     getAnimationFromPool(animationType) {

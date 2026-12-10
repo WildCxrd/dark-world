@@ -21,7 +21,7 @@ class PlayerCharacter extends SpriteSheetEntity {
     update(elapsedMilliseconds, keyboard) {
         super.update(elapsedMilliseconds);
 
-        if (!this.checkHasNoCurrentHealth()) { // Can't move/update animation while being hurt or dead
+        if (!this.checkIsDead()) { // Can't move/update animation while being hurt or dead
             if (keyboard.Q) {
                 this.block();
             } else {

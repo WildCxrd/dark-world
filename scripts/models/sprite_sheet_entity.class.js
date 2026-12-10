@@ -8,8 +8,6 @@ class SpriteSheetEntity extends MovableObject {
     name;
     height;
     width;
-    walkSpeedInPixelsPerSecond;
-    runSpeedInPixelsPerSecond;
     stats;
 
     hitbox;
@@ -18,14 +16,12 @@ class SpriteSheetEntity extends MovableObject {
 
     showDebugBoxes = true;
 
-    constructor(name, positionX, positionY, height, width, walkSpeedInPixelsPerSecond, runSpeedInPixelsPerSecond, stats) {
+    constructor(name, positionX, positionY, height, width, stats) {
         super(positionX, positionY);
 
         this.name = name;
         this.height = height;
         this.width = width;
-        this.walkSpeedInPixelsPerSecond = walkSpeedInPixelsPerSecond;
-        this.runSpeedInPixelsPerSecond = runSpeedInPixelsPerSecond;
         this.stats = stats;
     }
 
@@ -36,25 +32,25 @@ class SpriteSheetEntity extends MovableObject {
     walkLeft(elapsedMilliseconds) {
         this.setNewAnimation(ANIMATION_TYPES.WALK);
         this.currentDirection = DIRECTIONS.LEFT;
-        super.moveLeft(this.walkSpeedInPixelsPerSecond * elapsedMilliseconds / 1000);
+        super.moveLeft(this.stats.walkSpeedInPixelsPerSecond * elapsedMilliseconds / 1000);
     }
 
     walkRight(elapsedMilliseconds) {
         this.setNewAnimation(ANIMATION_TYPES.WALK);
         this.currentDirection = DIRECTIONS.RIGHT;
-        super.moveRight(this.walkSpeedInPixelsPerSecond * elapsedMilliseconds / 1000);
+        super.moveRight(this.stats.walkSpeedInPixelsPerSecond * elapsedMilliseconds / 1000);
     }
 
     runLeft(elapsedMilliseconds) {
         this.setNewAnimation(ANIMATION_TYPES.RUN);
         this.currentDirection = DIRECTIONS.LEFT;
-        super.moveLeft(this.runSpeedInPixelsPerSecond * elapsedMilliseconds / 1000);
+        super.moveLeft(this.stats.runSpeedInPixelsPerSecond * elapsedMilliseconds / 1000);
     }
 
     runRight(elapsedMilliseconds) {
         this.setNewAnimation(ANIMATION_TYPES.RUN);
         this.currentDirection = DIRECTIONS.RIGHT;
-        super.moveRight(this.runSpeedInPixelsPerSecond * elapsedMilliseconds / 1000);
+        super.moveRight(this.stats.runSpeedInPixelsPerSecond * elapsedMilliseconds / 1000);
     }
 
     idle() {
@@ -184,13 +180,13 @@ class SpriteSheetEntity extends MovableObject {
 
         ctx.strokeStyle = "green";
         if (this.currentDirection == DIRECTIONS.LEFT) {
-            ctx.strokeRect(this.hitbox.upperLeftPoint.x - this.stats.MELEE_ATTACK_RANGE,
+            ctx.strokeRect(this.hitbox.upperLeftPoint.x - this.stats.meleeAttackRange,
                 this.hitbox.upperLeftPoint.y,
-                this.width + this.stats.MELEE_ATTACK_RANGE, this.height);
+                this.width + this.stats.meleeAttackRange, this.height);
         } else {
             ctx.strokeRect(this.hitbox.upperLeftPoint.x,
                 this.hitbox.upperLeftPoint.y,
-                this.width + this.stats.MELEE_ATTACK_RANGE, this.height);
+                this.width + this.stats.meleeAttackRange, this.height);
         }
     }
 
@@ -244,9 +240,9 @@ class SpriteSheetEntity extends MovableObject {
             let meleeAttackPositionX;
 
             if (this.currentDirection == DIRECTIONS.LEFT) {
-                meleeAttackPositionX = this.hitbox.bottomLeftPoint.x - this.stats.MELEE_ATTACK_RANGE;
+                meleeAttackPositionX = this.hitbox.bottomLeftPoint.x - this.stats.meleeAttackRange;
             } else {
-                meleeAttackPositionX = this.hitbox.bottomRightPoint.x + this.stats.MELEE_ATTACK_RANGE;
+                meleeAttackPositionX = this.hitbox.bottomRightPoint.x + this.stats.meleeAttackRange;
             }
 
             return meleeAttackPositionX >= entity.hitbox.bottomLeftPoint.x &&

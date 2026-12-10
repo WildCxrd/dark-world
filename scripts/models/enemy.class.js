@@ -1,24 +1,24 @@
 class Enemy extends SpriteSheetEntity {
-    character;
+    targetEntity;
 
-    constructor(name, positionX, positionY, height, width, character, stats, walkSpeedInPixelsPerSecond, runSpeedInPixelsPerSecond = walkSpeedInPixelsPerSecond * 2) {
-        super(name, positionX, positionY, height, width, walkSpeedInPixelsPerSecond, runSpeedInPixelsPerSecond, stats);
+    constructor(name, positionX, positionY, height, width, stats, targetEntity) {
+        super(name, positionX, positionY, height, width, stats);
 
-        this.character = character;
+        this.targetEntity = targetEntity;
     }
 
-    checkPlayerCharacterIsLeftFromMeleeAttackRange() {
-        if (this.hitbox != null && this.character.hitbox != null) {
-            return this.hitbox.bottomLeftPoint.x - this.stats.MELEE_ATTACK_RANGE > this.character.hitbox.bottomRightPoint.x;
+    checkTargetEntityIsLeftFromMeleeAttackRange() {
+        if (this.hitbox != null && this.targetEntity.hitbox != null) {
+            return this.hitbox.bottomLeftPoint.x - this.stats.meleeAttackRange > this.targetEntity.hitbox.bottomRightPoint.x;
         }
         else {
             return false;
         }
     }
 
-    checkPlayerCharacterIsRightFromMeleeAttackRange() {
-        if (this.hitbox != null && this.character.hitbox != null) {
-            return this.hitbox.bottomRightPoint.x + this.stats.MELEE_ATTACK_RANGE < this.character.hitbox.bottomLeftPoint.x;
+    checkTargetEntityIsRightFromMeleeAttackRange() {
+        if (this.hitbox != null && this.targetEntity.hitbox != null) {
+            return this.hitbox.bottomRightPoint.x + this.stats.meleeAttackRange < this.targetEntity.hitbox.bottomLeftPoint.x;
         }
         else {
             return false;

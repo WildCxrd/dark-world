@@ -1,9 +1,9 @@
 class SkeletonWarrior extends Enemy {
     ATTACK_COOLDOWN_MILLISECONDS = 3000;
 
-    constructor(name, positionX, positionY, character, walkSpeedInPixelsPerSecond = 100) {
-        const stats = new Stats(20, 10, 5);
-        super(name, positionX, positionY, 65, 40, character, stats, walkSpeedInPixelsPerSecond);
+    constructor(name, positionX, positionY, targetEntity) {
+        const stats = new Stats(20, 10, 5, 20, 100);
+        super(name, positionX, positionY, 65, 40, stats, targetEntity);
 
         this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/enemies/Skeleton_Warrior/Idle.png", 7, 60, true),
             new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/enemies/Skeleton_Warrior/walk.png", 7, 60, true),
@@ -20,9 +20,9 @@ class SkeletonWarrior extends Enemy {
         super.update(elapsedMilliseconds);
 
         if (!this.checkHasNoCurrentHealth()) { // Can't move/update animation while being hurt or dead
-            if (this.checkPlayerCharacterIsLeftFromMeleeAttackRange()) {
+            if (this.checkTargetEntityIsLeftFromMeleeAttackRange()) {
                 this.walkLeft(elapsedMilliseconds);
-            } else if (this.checkPlayerCharacterIsRightFromMeleeAttackRange()) {
+            } else if (this.checkTargetEntityIsRightFromMeleeAttackRange()) {
                 this.walkRight(elapsedMilliseconds);
             }
             else if (this.checkCanAttack()) {

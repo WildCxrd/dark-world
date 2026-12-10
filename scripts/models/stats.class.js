@@ -1,15 +1,19 @@
 class Stats {
-        MELEE_ATTACK_RANGE = 20;
+    currentHealth;
+    maxHealth
+    attack;
+    defense;
+    meleeAttackRange;
+    walkSpeedInPixelsPerSecond;
+    runSpeedInPixelsPerSecond;
 
-        currentHealth;
-        maxHealth
-        attack;
-        defense;
-
-        constructor(maxHealth, attack, defense){
-            this.maxHealth = maxHealth;
-            this.currentHealth = this.maxHealth;
-            this.attack = attack;
-            this.defense = defense;
-        }
+    constructor(maxHealth, attack, defense, meleeAttackRange, walkSpeedInPixelsPerSecond, runSpeedInPixelsPerSecond = walkSpeedInPixelsPerSecond * 2) {
+        this.maxHealth = maxHealth;
+        this.currentHealth = this.maxHealth;
+        this.attack = attack;
+        this.defense = defense;
+        this.meleeAttackRange = meleeAttackRange;
+        this.walkSpeedInPixelsPerSecond = walkSpeedInPixelsPerSecond;
+        this.runSpeedInPixelsPerSecond = runSpeedInPixelsPerSecond;
+    }
 }

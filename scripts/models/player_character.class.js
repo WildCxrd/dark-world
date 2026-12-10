@@ -1,10 +1,9 @@
 class PlayerCharacter extends SpriteSheetEntity {
     ATTACK_COOLDOWN_MILLISECONDS = 1000;
 
-    constructor(name, positionX, positionY, entityHeight, entityWidth, walkSpeedInPixelsPerSecond = 130) {
-        const stats = new Stats(100, 10, 2);
-        stats.MELEE_ATTACK_RANGE = 50;
-        super(name, positionX, positionY, entityHeight, entityWidth, walkSpeedInPixelsPerSecond, walkSpeedInPixelsPerSecond * 2, stats);
+    constructor(name, positionX, positionY, entityHeight, entityWidth) {
+        const stats = new Stats(100, 10, 2, 50, 130);
+        super(name, positionX, positionY, entityHeight, entityWidth, stats);
 
         this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/character/knight/idle.png", 4, 30, true, 1000),
             new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/character/knight/walk.png", 8, 30, true, 800),

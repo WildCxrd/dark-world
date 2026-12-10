@@ -79,7 +79,13 @@ class World {
     handleAttack(attacker, opponent) {
         if (attacker.checkCanCountAttack()) {
             if (opponent.checkCanTakeDamage() && attacker.checkMeleeAttackHits(opponent)) {
-                opponent.takeDamage(attacker.stats.attack);
+                if (opponent.checkBlocks()) {
+                    attacker.repelled();
+                }
+                else {
+                    opponent.takeDamage(attacker.stats.attack);
+                }
+
                 attacker.currentAttackHandled = true;
             }
         }

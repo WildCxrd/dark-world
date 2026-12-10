@@ -75,6 +75,10 @@ class SpriteSheetEntity extends MovableObject {
         this.setNewAnimation(ANIMATION_TYPES.BLOCK);
     }
 
+    repelled() {
+        this.setNewAnimation(ANIMATION_TYPES.REPELLED);
+    }
+
     takeDamage(damageValue = 0) {
         if (damageValue > this.stats.defense) {
             const damageToTake = damageValue - this.stats.defense;
@@ -102,6 +106,11 @@ class SpriteSheetEntity extends MovableObject {
         const newAnimation = this.getAnimationFromPool(newAnimationType);
 
         if (this.currentAnimation == null) {
+            this.currentAnimation = newAnimation;
+            this.currentAnimation.start();
+        } else if (this.checkIsAttacking() && newAnimationType == ANIMATION_TYPES.REPELLED) {
+            this.currentAnimation.stop();
+            this.currentAttackHandled = false;
             this.currentAnimation = newAnimation;
             this.currentAnimation.start();
         } else if (newAnimationType === ANIMATION_TYPES.DEAD ||
@@ -200,7 +209,6 @@ class SpriteSheetEntity extends MovableObject {
     checkCanTakeDamage() {
         if (this.currentAnimation != null) {
             return !this.checkHasNoCurrentHealth() &&
-                this.currentAnimation.type != ANIMATION_TYPES.BLOCK &&
                 this.currentAnimation.type != ANIMATION_TYPES.HURT &&
                 this.currentAnimation.type != ANIMATION_TYPES.DEAD;
         }
@@ -249,6 +257,10 @@ class SpriteSheetEntity extends MovableObject {
                 meleeAttackPositionX <= entity.hitbox.bottomRightPoint.x;
         }
         return false;
+    }
+
+    checkBlocks() {
+        return this.currentAnimation?.type == ANIMATION_TYPES.BLOCK;
     }
 
     getAnimationFromPool(animationType) {

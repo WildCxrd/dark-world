@@ -22,6 +22,11 @@ class World {
     new SingleImageEntity(20, this.BASE_LINE_Y_OFFSET, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
     new SingleImageEntity(150, this.BASE_LINE_Y_OFFSET + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
 
+    bgmPlayer = new AudioPlayer();
+    playerCharacterIsDead = false;
+    playerWon = false;
+    gameEndingIsHandled = false;
+
     constructor(gameCanvas, keyboard) {
         this.gameCanvas = gameCanvas;
         this.context = gameCanvas.getContext("2d");
@@ -35,6 +40,11 @@ class World {
     }
 
     runGameLoop() {
+        if (!this.playerCharacterIsDead &&
+            (this.bgmPlayer.currentlyPlayingAudio == null || this.bgmPlayer.currentlyPlayingAudio.paused)) {
+            this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3");
+        }
+
         const now = performance.now();
         let elapsed = now - this.lastTime;
         this.lastTime = now;
@@ -45,6 +55,16 @@ class World {
 
         this.update(elapsed);
         this.render();
+        this.setGameEndingProperties();
+
+        if (!this.gameEndingIsHandled) {
+            if (this.playerCharacterIsDead) {
+                this.handleGameOver();
+            }
+            else if (this.playerWon) {
+                this.handlePlayerWon();
+            }
+        }
 
         requestAnimationFrame(() => this.runGameLoop());
     }
@@ -89,5 +109,24 @@ class World {
                 attacker.currentAttackHandled = true;
             }
         }
+    }
+
+    setGameEndingProperties() {
+        this.playerCharacterIsDead = this.character.checkIsDead();
+        this.playerWon = this.enemies.every(e => e.checkIsDead());
+    }
+
+    handleGameOver() {
+        this.bgmPlayer.stop();
+        this.bgmPlayer.play("assets/sounds/bgm/cartoon_music-game-over-fantasy-game-impact-504453.mp3", false);
+
+        this.gameEndingIsHandled = true;
+    }
+
+    handlePlayerWon() {
+        this.bgmPlayer.stop();
+        this.bgmPlayer.play("assets/sounds/bgm/cartoon_music-game-over-fantasy-game-impact-504453.mp3", false);
+
+        this.gameEndingIsHandled = true;
     }
 }

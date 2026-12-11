@@ -35,7 +35,7 @@ class SkeletonWarrior extends Enemy {
                     ["assets/sounds/hurt/bone_break_1.mp3",
                         "assets/sounds/hurt/bone_break_2.mp3",
                         "assets/sounds/hurt/bone_break_3.mp3",
-                        "asset3/sounds/hurt/bone_break_4.mp3",
+                        "assets/sounds/hurt/bone_break_4.mp3",
                     ], true, 0
                 )),
             new SpriteSheetAnimation(ANIMATION_TYPES.REPELLED, "assets/img/enemies/Skeleton_Warrior/hurt.png", 2, 60, false, 255,

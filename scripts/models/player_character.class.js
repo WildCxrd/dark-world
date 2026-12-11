@@ -54,23 +54,28 @@ class PlayerCharacter extends SpriteSheetEntity {
         this.idle();
     }
 
-    update(elapsedMilliseconds, keyboard) {
+    update(elapsedMilliseconds, keyboard, gameEndingIsHandled) {
         super.update(elapsedMilliseconds);
 
-        if (!this.checkIsDead()) { // Can't move/update animation while being hurt or dead
-            if (keyboard.Q) {
-                this.block();
-            } else {
-                if (keyboard.LEFT && !keyboard.RIGHT) {
-                    keyboard.SHIFT_LEFT ? this.runLeft(elapsedMilliseconds) : this.walkLeft(elapsedMilliseconds);
-                } else if (keyboard.RIGHT && !keyboard.LEFT) {
-                    keyboard.SHIFT_LEFT ? this.runRight(elapsedMilliseconds) : this.walkRight(elapsedMilliseconds);
+        if (gameEndingIsHandled) {
+            this.idle();
+        }
+        else {
+            if (!this.checkIsDead()) { // Can't move/update animation while being hurt or dead
+                if (keyboard.Q) {
+                    this.block();
                 } else {
-                    this.idle();
-                }
+                    if (keyboard.LEFT && !keyboard.RIGHT) {
+                        keyboard.SHIFT_LEFT ? this.runLeft(elapsedMilliseconds) : this.walkLeft(elapsedMilliseconds);
+                    } else if (keyboard.RIGHT && !keyboard.LEFT) {
+                        keyboard.SHIFT_LEFT ? this.runRight(elapsedMilliseconds) : this.walkRight(elapsedMilliseconds);
+                    } else {
+                        this.idle();
+                    }
 
-                if (keyboard.SPACE && this.checkCanAttack()) {
-                    keyboard.SHIFT_LEFT ? this.runMeleeAttack() : this.meleeAttack();
+                    if (keyboard.SPACE && this.checkCanAttack()) {
+                        keyboard.SHIFT_LEFT ? this.runMeleeAttack() : this.meleeAttack();
+                    }
                 }
             }
         }

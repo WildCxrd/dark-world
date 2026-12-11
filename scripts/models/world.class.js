@@ -8,7 +8,7 @@ class World {
     keyboard;
     lastTime;
 
-    character = new PlayerCharacter("Sir Wylhem", 0, this.BASE_LINE_Y_OFFSET, 65, 30);
+    character = new PlayerCharacter("The Forgotten One", 0, this.BASE_LINE_Y_OFFSET, 65, 30);
     enemies = [new SkeletonWarrior("Skeleton warrior #1", 100, this.BASE_LINE_Y_OFFSET, this.character)];
     boss;
 
@@ -70,7 +70,7 @@ class World {
     }
 
     update(elapsedMilliseconds) {
-        this.character.update(elapsedMilliseconds, this.keyboard);
+        this.character.update(elapsedMilliseconds, this.keyboard, this.gameEndingIsHandled);
         this.enemies.forEach(enemy => enemy.update(elapsedMilliseconds));
 
         this.checkCollision();

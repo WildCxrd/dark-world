@@ -1,11 +1,9 @@
-class AnimationAudioPlayer {
+class AnimationAudioPlayer extends AudioPlayer {
     soundFilesSources = [];
     random;
 
-    currentlyPlayingAudio;
-    lastPlayedSoundFileSrc = "";
-
     constructor(soundFilesSources, random = true) {
+        super();
         this.soundFilesSources = soundFilesSources;
         this.random = random;
     }
@@ -30,22 +28,7 @@ class AnimationAudioPlayer {
                 soundFileSrc = this.soundFilesSources[0];
             }
 
-            this.sound = new Audio(soundFileSrc);
-            this.sound.volume = Config.getVolumeForAnimationSound(animationType);
-
-            try {
-                const playSoundPromise = await this.sound.play();
-            } catch (error) {
-            }
-
-            this.lastPlayedSoundFileSrc = soundFileSrc;
-        }
-    }
-
-    stop() {
-        if (this.currentlyPlayingAudio != null) {
-            this.currentlyPlayingAudio.pause();
-            this.currentlyPlayingAudio.currentTime = 0;
+            super.play(soundFileSrc, Config.getVolumeForAnimationSound(animationType), false);
         }
     }
 }

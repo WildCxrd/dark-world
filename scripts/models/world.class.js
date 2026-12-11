@@ -40,9 +40,9 @@ class World {
     }
 
     runGameLoop() {
-        if (!this.playerCharacterIsDead &&
+        if (!this.gameEndingIsHandled &&
             (this.bgmPlayer.currentlyPlayingAudio == null || this.bgmPlayer.currentlyPlayingAudio.paused)) {
-            this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3");
+            this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3", Config.musicVolume, true);
         }
 
         const now = performance.now();
@@ -118,14 +118,14 @@ class World {
 
     handleGameOver() {
         this.bgmPlayer.stop();
-        this.bgmPlayer.play("assets/sounds/bgm/cartoon_music-game-over-fantasy-game-impact-504453.mp3", false);
+        this.bgmPlayer.play("assets/sounds/bgm/cartoon_music-game-over-fantasy-game-impact-504453.mp3", Config.musicVolume, false);
 
         this.gameEndingIsHandled = true;
     }
 
     handlePlayerWon() {
         this.bgmPlayer.stop();
-        this.bgmPlayer.play("assets/sounds/bgm/cartoon_music-game-over-fantasy-game-impact-504453.mp3", false);
+        this.bgmPlayer.play("assets/sounds/bgm/samuelfjohanns-intense-fantasy-soundtrack-201079.mp3", Config.musicVolume, false);
 
         this.gameEndingIsHandled = true;
     }

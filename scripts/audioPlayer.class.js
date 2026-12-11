@@ -1,13 +1,15 @@
 class AudioPlayer {
     currentlyPlayingAudio;
+    lastPlayedSoundFileSrc = "";
 
-    async play(soundFileSrc, loop = true) {
+    async play(soundFileSrc, volume, loop = true) {
         this.currentlyPlayingAudio = new Audio(soundFileSrc);
-        this.currentlyPlayingAudio.volume = Config.musicVolume;
+        this.currentlyPlayingAudio.volume = volume;
         this.currentlyPlayingAudio.loop = loop;
 
         try {
             const playSoundPromise = await this.currentlyPlayingAudio.play();
+            this.lastPlayedSoundFileSrc = soundFileSrc;
         } catch (error) {
         }
     }

@@ -6,7 +6,7 @@ class SpriteSheetAnimation {
     loop;
     duration;
     audioPlayer;
-    hitFrames; // { from:, to: } or null
+    hitFramesRange;
 
     callbackFunction; // only for effects, like sound or particles
     executeCallbackFunctionStartFrame; // only for effects, like sound or particles
@@ -22,7 +22,7 @@ class SpriteSheetAnimation {
     constructor(animationType, spriteSheetImgSrc, framesCount, anchorX,
         loop = false, duration = 1000,
         audioPlayer = null,
-        hitFrames = null,
+        hitFramesRange = null,
         callbackFunction = null, executeCallbackFunctionStartFrame = 0) {
         this.type = animationType;
         this.spriteSheet.src = spriteSheetImgSrc;
@@ -31,7 +31,7 @@ class SpriteSheetAnimation {
         this.loop = loop;
         this.duration = duration;
         this.audioPlayer = audioPlayer;
-        this.hitFrames = hitFrames;
+        this.hitFramesRange = hitFramesRange;
         this.callbackFunction = callbackFunction;
         this.executeCallbackFunctionStartFrame = executeCallbackFunctionStartFrame;
     }
@@ -91,9 +91,9 @@ class SpriteSheetAnimation {
     }
 
     checkIsInHitFrames() {
-        return this.hitFrames != null &&
-            this.currentFrame >= this.hitFrames.from &&
-            this.currentFrame <= this.hitFrames.to;
+        return this.hitFramesRange != null &&
+            this.currentFrame >= this.hitFramesRange.from &&
+            this.currentFrame <= this.hitFramesRange.to;
     }
 
     checkHasReachedLastFrame() {

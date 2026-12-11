@@ -28,7 +28,7 @@ class SkeletonWarrior extends Enemy {
                         "assets/sounds/sword_hits_and_blocks/sword_attack_2.wav",
                         "assets/sounds/sword_hits_and_blocks/sword_attack_3.wav"
                     ], true, 1),
-                { from: 4, to: 5 }),
+                new GenericRange(4, 5)),
             new SpriteSheetAnimation(ANIMATION_TYPES.BLOCK, "assets/img/enemies/Skeleton_Warrior/protect.png", 1, 60),
             new SpriteSheetAnimation(ANIMATION_TYPES.HURT, "assets/img/enemies/Skeleton_Warrior/hurt.png", 2, 60, false, 255,
                 new StartFrameAnimationAudioPlayer(

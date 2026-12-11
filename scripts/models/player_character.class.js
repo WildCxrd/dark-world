@@ -28,14 +28,14 @@ class PlayerCharacter extends SpriteSheetEntity {
                         "assets/sounds/sword_hits_and_blocks/sword_attack_2.wav",
                         "assets/sounds/sword_hits_and_blocks/sword_attack_3.wav"
                     ], true, 1),
-                { from: 4, to: 5 }),
+                new GenericRange(4, 5)),
             new SpriteSheetAnimation(ANIMATION_TYPES.RUN_ATTACK, "assets/img/character/knight/run_attack.png", 6, 30, false, 500,
                 new StartFrameAnimationAudioPlayer(
                     ["assets/sounds/sword_hits_and_blocks/sword_attack_1.wav",
                         "assets/sounds/sword_hits_and_blocks/sword_attack_2.wav",
                         "assets/sounds/sword_hits_and_blocks/sword_attack_3.wav"
                     ], true, 1),
-                { from: 4, to: 6 }),
+                new GenericRange(4, 6)),
             new SpriteSheetAnimation(ANIMATION_TYPES.BLOCK, "assets/img/character/knight/protect.png", 1, 30, false, 10),
             new SpriteSheetAnimation(ANIMATION_TYPES.REPELLED, "assets/img/character/knight/hurt.png", 2, 30, false, 255,
                 new StartFrameAnimationAudioPlayer(

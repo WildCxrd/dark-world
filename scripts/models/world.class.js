@@ -120,12 +120,18 @@ class World {
         this.bgmPlayer.stop();
         this.bgmPlayer.play("assets/sounds/bgm/cartoon_music-game-over-fantasy-game-impact-504453.mp3", Config.musicVolume, false);
 
+        const gameOverText = document.getElementById("gameOverText");
+        gameOverText.style.display = "block";
+
         this.gameEndingIsHandled = true;
     }
 
     handlePlayerWon() {
         this.bgmPlayer.stop();
         this.bgmPlayer.play("assets/sounds/bgm/samuelfjohanns-intense-fantasy-soundtrack-201079.mp3", Config.musicVolume, false);
+
+        const wonText = document.getElementById("wonText");
+        wonText.style.display = "block";
 
         this.gameEndingIsHandled = true;
     }

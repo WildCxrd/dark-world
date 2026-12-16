@@ -36,11 +36,15 @@ class SpriteSheetAnimation {
         this.executeCallbackFunctionStartFrame = executeCallbackFunctionStartFrame;
     }
 
-    start() {
+    async start() {
         this.currentFrame = 0;
         this.elapsedInAnimation = 0;
         this.hasFinished = false;
         this.isRunning = true;
+
+        if (this.audioPlayer != null && this.audioPlayer instanceof(StartFrameAnimationAudioPlayer)) {
+            await this.audioPlayer.play(this.currentFrame, this.type);
+        }
     }
 
     stop() {

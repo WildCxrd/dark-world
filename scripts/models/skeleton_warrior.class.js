@@ -27,7 +27,7 @@ class SkeletonWarrior extends Enemy {
                     ["assets/sounds/sword_hits_and_blocks/sword_attack_1.wav",
                         "assets/sounds/sword_hits_and_blocks/sword_attack_2.wav",
                         "assets/sounds/sword_hits_and_blocks/sword_attack_3.wav"
-                    ], true, 1),
+                    ], true, 0),
                 new GenericRange(4, 5)),
             new SpriteSheetAnimation(ANIMATION_TYPES.BLOCK, "assets/img/enemies/Skeleton_Warrior/protect.png", 1, 60),
             new SpriteSheetAnimation(ANIMATION_TYPES.HURT, "assets/img/enemies/Skeleton_Warrior/hurt.png", 2, 60, false, 255,
@@ -43,7 +43,7 @@ class SkeletonWarrior extends Enemy {
                     ["assets/sounds/sword_hits_and_blocks/sword_blocked_1.wav",
                         "assets/sounds/sword_hits_and_blocks/sword_blocked_2.wav",
                         "assets/sounds/sword_hits_and_blocks/sword_blocked_3.wav"
-                    ], true, 1)),
+                    ], true, 0)),
             new SpriteSheetAnimation(ANIMATION_TYPES.DEAD, "assets/img/enemies/Skeleton_Warrior/dead.png", 4, 60, false, 500,
                 new StartFrameAnimationAudioPlayer(
                     ["assets/sounds/death/skeleton_death.mp3"], true, 0)

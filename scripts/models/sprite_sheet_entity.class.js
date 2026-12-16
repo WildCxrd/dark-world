@@ -18,7 +18,7 @@ class SpriteSheetEntity extends MovableObject {
     useRunSpeedForJumping = false;
     currentJumpSpeedInPixelsPerSecond;
 
-    showDebugBoxes = true;
+    showDebugBoxes = false;
 
     constructor(name, positionX, positionY, height, width, stats) {
         super(positionX, positionY);

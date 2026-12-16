@@ -2,7 +2,7 @@ class PlayerCharacter extends SpriteSheetEntity {
     ATTACK_COOLDOWN_MILLISECONDS = 1000;
 
     constructor(name, positionX, positionY, entityHeight, entityWidth) {
-        const stats = new Stats(100, 10, 2, 50, 130);
+        const stats = new Stats(100, 10, 2, 50, 130, 290);
         super(name, positionX, positionY, entityHeight, entityWidth, stats);
 
         this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/character/knight/idle.png", 4, 30, true, 1000),
@@ -14,6 +14,11 @@ class PlayerCharacter extends SpriteSheetEntity {
                         "assets/sounds/Footsteps/Stone/stone_walk_4.wav",
                         "assets/sounds/Footsteps/Stone/stone_walk_5.wav"
                     ], true, 5)),
+            new SpriteSheetAnimation(ANIMATION_TYPES.JUMP, "assets/img/character/knight/jump.png", 6, 50, false, 1000,
+                new StartFrameAnimationAudioPlayer(
+                    ["assets/sounds/grunts/pantoman-mangrunt2-619028.mp3"], true, 0 // TODO buggy, why does the sound only play once if random = false?
+                )
+            ),
             new SpriteSheetAnimation(ANIMATION_TYPES.RUN, "assets/img/character/knight/run.png", 7, 30, true, 500,
                 new SpecificFrameAnimationAudioPlayer(
                     ["assets/sounds/Footsteps/Stone/stone_run_1.wav",
@@ -54,28 +59,33 @@ class PlayerCharacter extends SpriteSheetEntity {
         this.idle();
     }
 
-    update(elapsedMilliseconds, keyboard, gameEndingIsHandled) {
+    update(elapsedMilliseconds, keyboard, gameEndingIsHandled, groundLinePositionY, gravityAcceleration) {
         super.update(elapsedMilliseconds);
 
         if (gameEndingIsHandled && !this.checkIsDead()) {
             this.idle();
         }
         else {
-            if (!this.checkIsDead()) { // Can't move/update animation while being hurt or dead
+            if (!this.checkIsDead()) {
                 if (keyboard.Q) {
                     this.block();
                 } else {
-                    if (keyboard.LEFT && !keyboard.RIGHT) {
-                        keyboard.SHIFT_LEFT ? this.runLeft(elapsedMilliseconds) : this.walkLeft(elapsedMilliseconds);
-                    } else if (keyboard.RIGHT && !keyboard.LEFT) {
-                        keyboard.SHIFT_LEFT ? this.runRight(elapsedMilliseconds) : this.walkRight(elapsedMilliseconds);
-                    } else {
-                        this.idle();
+                    if (keyboard.UP || this.isJumping) {
+                        this.jump(elapsedMilliseconds, keyboard.SHIFT_LEFT, groundLinePositionY, gravityAcceleration);
                     }
+                    else {
+                        if (keyboard.LEFT && !keyboard.RIGHT) {
+                            keyboard.SHIFT_LEFT ? this.runLeft(elapsedMilliseconds) : this.walkLeft(elapsedMilliseconds);
+                        } else if (keyboard.RIGHT && !keyboard.LEFT) {
+                            keyboard.SHIFT_LEFT ? this.runRight(elapsedMilliseconds) : this.walkRight(elapsedMilliseconds);
+                        } else {
+                            this.idle();
+                        }
+                    }
+                }
 
-                    if (keyboard.SPACE && this.checkCanAttack()) {
-                        keyboard.SHIFT_LEFT ? this.runMeleeAttack() : this.meleeAttack();
-                    }
+                if (keyboard.SPACE && this.checkCanAttack()) {
+                    keyboard.SHIFT_LEFT ? this.runMeleeAttack() : this.meleeAttack();
                 }
             }
         }

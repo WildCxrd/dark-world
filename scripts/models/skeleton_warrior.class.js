@@ -2,7 +2,7 @@ class SkeletonWarrior extends Enemy {
     ATTACK_COOLDOWN_MILLISECONDS = 3000;
 
     constructor(name, positionX, positionY, targetEntity) {
-        const stats = new Stats(20, 10, 5, 20, 100);
+        const stats = new Stats(20, 10, 5, 20, 100, 300);
         super(name, positionX, positionY, 65, 40, stats, targetEntity);
 
         this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/enemies/Skeleton_Warrior/Idle.png", 7, 60, true),

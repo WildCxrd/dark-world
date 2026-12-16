@@ -12,6 +12,7 @@ class SpriteSheetAnimation {
     executeCallbackFunctionStartFrame; // only for effects, like sound or particles
 
     currentFrame = 0;
+    frameDuration = 0;
 
     lastPlayedSoundFileSrc = "";
 
@@ -33,6 +34,8 @@ class SpriteSheetAnimation {
         this.hitFramesRange = hitFramesRange;
         this.callbackFunction = callbackFunction;
         this.executeCallbackFunctionStartFrame = executeCallbackFunctionStartFrame;
+
+        this.frameDuration = this.duration / this.framesCount;
     }
 
     async start() {
@@ -41,7 +44,7 @@ class SpriteSheetAnimation {
         this.hasFinished = false;
         this.isRunning = true;
 
-        if (this.audioPlayer != null && this.audioPlayer instanceof(StartFrameAnimationAudioPlayer)) {
+        if (this.audioPlayer != null && this.audioPlayer instanceof (StartFrameAnimationAudioPlayer)) {
             await this.audioPlayer.play(this.currentFrame, this.type);
         }
     }
@@ -56,9 +59,9 @@ class SpriteSheetAnimation {
 
         this.elapsedInAnimation += elapsedMilliseconds;
 
-        const frameDuration = this.duration / this.framesCount;
-        while (this.elapsedInAnimation >= frameDuration) {
-            this.elapsedInAnimation -= frameDuration;
+        
+        while (this.elapsedInAnimation >= this.frameDuration) {
+            this.elapsedInAnimation -= this.frameDuration;
 
             if (this.audioPlayer != null) {
                 await this.audioPlayer.play(this.currentFrame, this.type);

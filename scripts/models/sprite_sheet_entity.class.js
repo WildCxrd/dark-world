@@ -14,6 +14,10 @@ class SpriteSheetEntity extends MovableObject {
     attackCooldownRemaining = 0;
     currentAttackHandled = false;
 
+    isJumping = false;
+    useRunSpeedForJumping = false;
+    currentJumpSpeedInPixelsPerSecond;
+
     showDebugBoxes = true;
 
     constructor(name, positionX, positionY, height, width, stats) {
@@ -28,33 +32,54 @@ class SpriteSheetEntity extends MovableObject {
     walkLeft(elapsedMilliseconds) {
         this.setNewAnimation(ANIMATION_TYPES.WALK);
         this.currentDirection = DIRECTIONS.LEFT;
-        super.moveLeft(this.stats.walkSpeedInPixelsPerSecond * elapsedMilliseconds / 1000);
+        super.moveLeft(this.calcaulateDistanceInPixels(this.stats.walkSpeedInPixelsPerSecond, elapsedMilliseconds));
     }
 
     walkRight(elapsedMilliseconds) {
         this.setNewAnimation(ANIMATION_TYPES.WALK);
         this.currentDirection = DIRECTIONS.RIGHT;
-        super.moveRight(this.stats.walkSpeedInPixelsPerSecond * elapsedMilliseconds / 1000);
+        super.moveRight(this.calcaulateDistanceInPixels(this.stats.walkSpeedInPixelsPerSecond, elapsedMilliseconds));
     }
 
     runLeft(elapsedMilliseconds) {
         this.setNewAnimation(ANIMATION_TYPES.RUN);
         this.currentDirection = DIRECTIONS.LEFT;
-        super.moveLeft(this.stats.runSpeedInPixelsPerSecond * elapsedMilliseconds / 1000);
+        super.moveLeft(this.calcaulateDistanceInPixels(this.stats.runSpeedInPixelsPerSecond, elapsedMilliseconds));
     }
 
     runRight(elapsedMilliseconds) {
         this.setNewAnimation(ANIMATION_TYPES.RUN);
         this.currentDirection = DIRECTIONS.RIGHT;
-        super.moveRight(this.stats.runSpeedInPixelsPerSecond * elapsedMilliseconds / 1000);
+        super.moveRight(this.calcaulateDistanceInPixels(this.stats.runSpeedInPixelsPerSecond, elapsedMilliseconds));
     }
 
     idle() {
         this.setNewAnimation(ANIMATION_TYPES.IDLE);
     }
 
-    jump() {
+    jump(elapsedMilliseconds, isRunning, groundLinePositionY, acceleration) {
+        if (!this.isJumping) {
+            this.isJumping = true;
+            this.useRunSpeedForJumping = isRunning;
+            this.hasReachedJumpMaxHeight = false;
+            this.currentJumpSpeedInPixelsPerSecond = this.stats.jumpSpeedInPixelsPerSecond;
+            this.setNewAnimation(ANIMATION_TYPES.JUMP);
+        }
 
+        super.moveUp(this.calcaulateDistanceInPixels(this.currentJumpSpeedInPixelsPerSecond, elapsedMilliseconds));
+        this.currentJumpSpeedInPixelsPerSecond -= this.calcaulateDistanceInPixels(acceleration, elapsedMilliseconds);
+
+        if (this.currentDirection == DIRECTIONS.RIGHT) {
+            super.moveRight(this.calcaulateDistanceInPixels(this.useRunSpeedForJumping ? this.stats.runSpeedInPixelsPerSecond : this.stats.walkSpeedInPixelsPerSecond, elapsedMilliseconds));
+        }
+        else {
+            super.moveLeft(this.calcaulateDistanceInPixels(this.useRunSpeedForJumping ? this.stats.runSpeedInPixelsPerSecond : this.stats.walkSpeedInPixelsPerSecond, elapsedMilliseconds));
+        }
+
+        if (this.positionY >= groundLinePositionY) {
+            this.positionY = groundLinePositionY;
+            this.isJumping = false;
+        }
     }
 
     meleeAttack() {
@@ -193,6 +218,10 @@ class SpriteSheetEntity extends MovableObject {
                 this.hitbox.upperLeftPoint.y,
                 this.width + this.stats.meleeAttackRange, this.height);
         }
+    }
+
+    calcaulateDistanceInPixels(movePixelsPerSecond, elapsedMilliseconds) {
+        return movePixelsPerSecond * elapsedMilliseconds / 1000;
     }
 
     collidesWith(entity) {

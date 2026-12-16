@@ -14,4 +14,12 @@ class MovableObject {
     moveRight(value) {
         this.positionX += value;
     }
+
+    moveUp(value) {
+        this.positionY -= value;
+    }
+
+    moveDown(value) {
+        this.positionY += value;
+    }
 }

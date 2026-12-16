@@ -57,7 +57,7 @@ class PlayerCharacter extends SpriteSheetEntity {
     update(elapsedMilliseconds, keyboard, gameEndingIsHandled) {
         super.update(elapsedMilliseconds);
 
-        if (gameEndingIsHandled) {
+        if (gameEndingIsHandled && !this.checkIsDead()) {
             this.idle();
         }
         else {

@@ -12,7 +12,6 @@ class SpriteSheetAnimation {
     executeCallbackFunctionStartFrame; // only for effects, like sound or particles
 
     currentFrame = 0;
-    elapsedMillisecondsInAnimation = 0;
 
     lastPlayedSoundFileSrc = "";
 
@@ -48,7 +47,6 @@ class SpriteSheetAnimation {
     }
 
     stop() {
-        this.stopAudioPlayer();
         this.isRunning = false;
     }
 

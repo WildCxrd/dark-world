@@ -8,7 +8,9 @@ class StartFrameAnimationAudioPlayer extends AnimationAudioPlayer {
 
     async play(currentAnimationFrame, animationType) {
         if (currentAnimationFrame == this.startFrame) {
-            await super.play(animationType);
+            if (this.currentlyPlayingAudio == null || this.currentlyPlayingAudio.paused) {
+                await super.play(animationType);
+            }
         }
     }
 }

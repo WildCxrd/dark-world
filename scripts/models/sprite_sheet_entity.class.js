@@ -267,7 +267,7 @@ class SpriteSheetEntity extends MovableObject {
         return this.currentAnimation?.type == ANIMATION_TYPES.ATTACK || this.currentAnimation?.type == ANIMATION_TYPES.RUN_ATTACK;
     }
 
-    checkMeleeAttackHits(entity) {
+    checkMeleeAttackHits(opponent) {
         if (this.currentAnimation?.type == ANIMATION_TYPES.ATTACK ||
             this.currentAnimation?.type == ANIMATION_TYPES.RUN_ATTACK) {
             let meleeAttackPositionX;
@@ -278,8 +278,11 @@ class SpriteSheetEntity extends MovableObject {
                 meleeAttackPositionX = this.hitbox.bottomRightPoint.x + this.stats.meleeAttackRange;
             }
 
-            return meleeAttackPositionX >= entity.hitbox.bottomLeftPoint.x &&
-                meleeAttackPositionX <= entity.hitbox.bottomRightPoint.x;
+            if (opponent.positionX < this.positionX) {
+                return meleeAttackPositionX < opponent.hitbox.bottomRightPoint.x;
+            } else {
+                return meleeAttackPositionX > opponent.hitbox.bottomLeftPoint.x;
+            }
         }
         return false;
     }

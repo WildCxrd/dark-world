@@ -9,7 +9,7 @@ class Vrynn extends Boss {
             new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/enemies/Black_Werewolf/walk.png", 11, 60, true, 1000,
                 new SpecificFrameAnimationAudioPlayer(
                     ["assets/sounds/Footsteps/stomp.mp3"], true, 6)),
-            new SpriteSheetAnimation(ANIMATION_TYPES.JUMP, "assets/img/enemies/Black_Werewolf/Jump.png", 11, 50, false, 1000,
+            new SpriteSheetAnimation(ANIMATION_TYPES.JUMP, "assets/img/enemies/Black_Werewolf/Jump.png", 11, 74, false, 1000,
                 new StartFrameAnimationAudioPlayer(
                     ["assets/sounds/Footsteps/stomp.mp3"], true, 10
                 )

@@ -29,6 +29,8 @@ class World {
     new SingleImageEntity(150, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
 
     bgmPlayer = new AudioPlayer();
+    canSpawnBoss = false;
+    bossSpawnHandled = false;
     playerCharacterIsDead = false;
     playerWon = false;
     gameEndingIsHandled = false;
@@ -67,6 +69,11 @@ class World {
             elapsed = 100;
         }
 
+        this.canSpawnBoss = this.enemies.every(enemy => enemy.checkIsDead());
+        if (this.canSpawnBoss && !this.bossSpawnHandled) {
+            this.spawnBoss();
+        }
+
         this.update(elapsed);
         this.renderGame();
         this.renderEntitiesStatus();
@@ -87,6 +94,7 @@ class World {
     update(elapsedMilliseconds) {
         this.playerCharacter.update(elapsedMilliseconds, this.keyboard, this.gameEndingIsHandled, this.GROUND_LINE_POSITION_Y, this.GRAVITY_ACCELERATION);
         this.enemies.forEach(enemy => enemy.update(elapsedMilliseconds));
+        this.boss?.update(elapsedMilliseconds, this.GROUND_LINE_POSITION_Y, this.GRAVITY_ACCELERATION);
 
         this.checkCollision();
     }
@@ -99,23 +107,42 @@ class World {
         });
         this.playerCharacter.draw(this.gameCanvasContext);
         this.enemies.forEach(enemy => enemy.draw(this.gameCanvasContext));
+        this.boss?.draw(this.gameCanvasContext);
     }
 
     renderEntitiesStatus() {
         this.uiCanvasContext.clearRect(0, 0, this.uiCanvas.width, this.uiCanvas.height);
 
         this.playerCharacter.drawStatus(this.uiCanvasContext);
-        this.enemies.forEach(enemy =>  enemy.drawStatus(this.uiCanvasContext));
+        this.enemies.forEach(enemy => enemy.drawStatus(this.uiCanvasContext));
+        this.boss?.drawStatus(this.uiCanvasContext);
+    }
+
+    spawnBoss() {
+        const bossSpawnAudioPlayer = new AudioPlayer();
+        bossSpawnAudioPlayer.play("assets/sounds/atmosphere/wolf_howl.mp3", Config.speechVolume, false);
+        
+        const bossSpawnTimeout = setTimeout(() => {
+            this.boss = new Vrynn(600, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
+            this.boss.draw(this.gameCanvasContext);
+            clearTimeout(bossSpawnTimeout);
+        }, 6000);
+
+        this.bossSpawnHandled = true;
     }
 
     checkCollision() {
         this.enemies.forEach(enemy => {
-            const enemyIsAlive = !enemy.checkIsDead();
-            if (enemyIsAlive) {
+            if (!enemy.checkIsDead()) {
                 this.handleAttack(this.playerCharacter, enemy);
                 this.handleAttack(enemy, this.playerCharacter);
             }
         });
+
+        if (this.boss != null && !this.boss.checkIsDead()) {
+            this.handleAttack(this.playerCharacter, this.boss);
+            this.handleAttack(this.boss, this.playerCharacter);
+        }
     }
 
     handleAttack(attacker, opponent) {
@@ -135,7 +162,7 @@ class World {
 
     setGameEndingProperties() {
         this.playerCharacterIsDead = this.playerCharacter.checkIsDead();
-        this.playerWon = this.enemies.every(e => e.checkIsDead());
+        this.playerWon = this.boss?.checkIsDead();
     }
 
     handleGameOver() {

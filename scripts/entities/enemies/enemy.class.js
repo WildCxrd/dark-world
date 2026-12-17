@@ -7,7 +7,7 @@ class Enemy extends SpriteSheetEntity {
         super(name, positionX, positionY, height, width, stats);
 
         this.targetEntity = targetEntity;
-        this.healthBar = new StatusBar(this.stats.maxHealth, 5, 20, 10, 15, "darkRed");
+        this.healthBar = new StatusBar(this.stats.maxHealth, 5, 20, this.positionX, this.positionY, "darkRed");
         this.healthBar.fontSize = 5;
     }
 

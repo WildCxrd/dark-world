@@ -14,8 +14,11 @@ class StatusBar {
     fontFamily = "system-ui";
 
     frameBorder = 2;
+    borderColor = "black";
+
     radius = 2;
     labelOffset = 2;
+    labelTextAlign = "left";
 
     constructor(maxValue, height, width, positionX, positionY, color, label = null) {
         this.label = label;
@@ -29,18 +32,26 @@ class StatusBar {
     }
 
     draw(context) {
-        this.drawBackgroundFrame(context);
+        this.drawBorder(context);
+        this.drawFillBackground(context);
         this.drawCurrentFill(context);
         this.drawLabel(context);
         this.drawValues(context);
     }
 
-    drawBackgroundFrame(context) {
-        const barFramePositionOffset = this.frameBorder / 2;
+    drawBorder(context) {
+        const halfFrameBorderWidth = this.frameBorder / 2;
 
+        context.fillStyle = this.borderColor;
+        context.beginPath();
+        context.roundRect(this.positionX - halfFrameBorderWidth, this.positionY - halfFrameBorderWidth, this.width + this.frameBorder, this.height + this.frameBorder, this.radius);
+        context.fill();
+    }
+
+    drawFillBackground(context) {
         context.fillStyle = "black";
         context.beginPath();
-        context.roundRect(this.positionX - barFramePositionOffset, this.positionY - barFramePositionOffset, this.width + this.frameBorder, this.height + this.frameBorder, this.radius);
+        context.roundRect(this.positionX, this.positionY, this.width, this.height, this.radius);
         context.fill();
     }
 
@@ -55,8 +66,14 @@ class StatusBar {
         if (this.label != null) {
             context.fillStyle = "black";
             context.font = this.getFont();
-            context.textAlign = "left";
-            context.fillText(this.label, this.positionX, this.positionY - (this.fontSize / 2) - this.labelOffset);
+            context.textAlign = this.labelTextAlign;
+
+            if (this.labelTextAlign == "center") {
+                context.fillText(this.label, this.positionX + (this.width / 2), this.positionY - this.frameBorder - this.labelOffset);
+            }
+            else {
+                context.fillText(this.label, this.positionX, this.positionY - this.frameBorder - this.labelOffset);
+            }
         }
     }
 

@@ -53,8 +53,9 @@ function setKeyboard(keyCode, value) {
 }
 
 function toggleDebugRectangles() {
-    world.character.toggleDebugRectangles();
+    world.playerCharacter.toggleDebugRectangles();
     world.enemies.forEach(enemy => {
         enemy.toggleDebugRectangles();
     });
+    world.boss?.toggleDebugRectangles();
 }

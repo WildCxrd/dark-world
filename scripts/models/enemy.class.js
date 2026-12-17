@@ -14,14 +14,22 @@ class Enemy extends SpriteSheetEntity {
     update(elapsedMilliseconds) {
         super.update(elapsedMilliseconds);
 
-        const hitBoxUpperMiddle = (this.hitbox.upperRightPoint.x - this.hitbox.upperLeftPoint.x) / 2;
-        this.healthBar.currentValue = this.stats.currentHealth;
-        this.healthBar.positionX = this.hitbox.upperLeftPoint.x + hitBoxUpperMiddle - this.healthBar.width / 2;
-        this.healthBar.positionY = this.hitbox.upperLeftPoint.y - this.healthBar.height - this.healthBarYOffset;
+        if (this.healthBar != null) {
+            const hitBoxUpperMiddle = (this.hitbox.upperRightPoint.x - this.hitbox.upperLeftPoint.x) / 2;
+            this.healthBar.currentValue = this.stats.currentHealth;
+            this.healthBar.positionX = this.hitbox.upperLeftPoint.x + hitBoxUpperMiddle - this.healthBar.width / 2;
+            this.healthBar.positionY = this.hitbox.upperLeftPoint.y - this.healthBar.height - this.healthBarYOffset;
+        }
     }
 
     drawStatus(context) {
-        this.healthBar.draw(context);
+        if (this.checkIsDead() && this.healthBar != null) {
+            context.clearRect(this.healthBar.positionX, this.healthBar.positionY, this.healthBar.width, this.healthBar.height);
+            this.healthBar = null;
+        }
+        else if (this.healthBar != null) {
+            this.healthBar.draw(context);
+        }
     }
 
     checkTargetEntityIsLeftFromMeleeAttackRange() {

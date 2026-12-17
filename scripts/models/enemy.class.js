@@ -21,7 +21,6 @@ class Enemy extends SpriteSheetEntity {
     }
 
     drawStatus(context) {
-
         this.healthBar.draw(context);
     }
 

@@ -14,8 +14,8 @@ class World {
     keyboard;
     lastTime;
 
-    character = new PlayerCharacter("The Forgotten One", 0, this.GROUND_LINE_POSITION_Y, 65, 30);
-    enemies = [new SkeletonWarrior("Skeleton warrior #1", 100, this.GROUND_LINE_POSITION_Y, this.character)];
+    playerCharacter = new PlayerCharacter("The Forgotten One", 0, this.GROUND_LINE_POSITION_Y, 65, 30);
+    enemies = [new SkeletonWarrior("Skeleton warrior #1", 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter)];
     boss;
 
     backgroundObjects = [new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
@@ -27,8 +27,6 @@ class World {
     new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/ground.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
     new SingleImageEntity(20, this.GROUND_LINE_POSITION_Y, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
     new SingleImageEntity(150, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
-
-    playerCharacterHealthBar = new StatusBar(this.character.stats.maxHealth, 10, 100, 10, 15, "darkRed", "HP");
 
     bgmPlayer = new AudioPlayer();
     playerCharacterIsDead = false;
@@ -71,7 +69,7 @@ class World {
 
         this.update(elapsed);
         this.renderGame();
-        this.renderUi();
+        this.renderEntitiesStatus();
         this.setGameEndingProperties();
 
         if (!this.gameEndingIsHandled) {
@@ -87,12 +85,10 @@ class World {
     }
 
     update(elapsedMilliseconds) {
-        this.character.update(elapsedMilliseconds, this.keyboard, this.gameEndingIsHandled, this.GROUND_LINE_POSITION_Y, this.GRAVITY_ACCELERATION);
+        this.playerCharacter.update(elapsedMilliseconds, this.keyboard, this.gameEndingIsHandled, this.GROUND_LINE_POSITION_Y, this.GRAVITY_ACCELERATION);
         this.enemies.forEach(enemy => enemy.update(elapsedMilliseconds));
 
         this.checkCollision();
-
-        this.playerCharacterHealthBar.currentValue = this.character.stats.currentHealth;
     }
 
     renderGame() {
@@ -101,14 +97,14 @@ class World {
         this.backgroundObjects.forEach(backgroundObject => {
             backgroundObject.draw(this.gameCanvasContext);
         });
-        this.character.draw(this.gameCanvasContext);
+        this.playerCharacter.draw(this.gameCanvasContext);
         this.enemies.forEach(enemy => enemy.draw(this.gameCanvasContext));
     }
 
-    renderUi() {
+    renderEntitiesStatus() {
         this.uiCanvasContext.clearRect(0, 0, this.uiCanvas.width, this.uiCanvas.height);
 
-        this.playerCharacterHealthBar.draw(this.uiCanvasContext);
+        this.playerCharacter.drawStatus(this.uiCanvasContext);
         this.enemies.forEach(enemy =>  enemy.drawStatus(this.uiCanvasContext));
     }
 
@@ -116,8 +112,8 @@ class World {
         this.enemies.forEach(enemy => {
             const enemyIsAlive = !enemy.checkIsDead();
             if (enemyIsAlive) {
-                this.handleAttack(this.character, enemy);
-                this.handleAttack(enemy, this.character);
+                this.handleAttack(this.playerCharacter, enemy);
+                this.handleAttack(enemy, this.playerCharacter);
             }
         });
     }
@@ -138,7 +134,7 @@ class World {
     }
 
     setGameEndingProperties() {
-        this.playerCharacterIsDead = this.character.checkIsDead();
+        this.playerCharacterIsDead = this.playerCharacter.checkIsDead();
         this.playerWon = this.enemies.every(e => e.checkIsDead());
     }
 

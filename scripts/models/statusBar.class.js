@@ -17,7 +17,7 @@ class StatusBar {
     radius = 2;
     labelOffset = 2;
 
-    constructor(label, maxValue, height, width, positionX, positionY, color) {
+    constructor(maxValue, height, width, positionX, positionY, color, label = null) {
         this.label = label;
         this.maxValue = maxValue;
         this.currentValue = maxValue;
@@ -52,10 +52,12 @@ class StatusBar {
     }
 
     drawLabel(context) {
-        context.fillStyle = "black";
-        context.font = this.getFont();
-        context.textAlign = "left";
-        context.fillText(this.label, this.positionX, this.positionY - (this.fontSize / 2) - this.labelOffset);
+        if (this.label != null) {
+            context.fillStyle = "black";
+            context.font = this.getFont();
+            context.textAlign = "left";
+            context.fillText(this.label, this.positionX, this.positionY - (this.fontSize / 2) - this.labelOffset);
+        }
     }
 
     drawValues(context) {

@@ -28,7 +28,7 @@ class World {
     new SingleImageEntity(20, this.GROUND_LINE_POSITION_Y, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
     new SingleImageEntity(150, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
 
-    playerCharacterHealthBar = new StatusBar("HP", this.character.stats.maxHealth, 10, 100, 10, 15, "darkRed");
+    playerCharacterHealthBar = new StatusBar(this.character.stats.maxHealth, 10, 100, 10, 15, "darkRed", "HP");
 
     bgmPlayer = new AudioPlayer();
     playerCharacterIsDead = false;
@@ -48,7 +48,7 @@ class World {
         this.gameCanvas.height = this.GAME_CANVAS_HEIGHT;
 
         this.uiCanvas.width = this.gameCanvas.width * this.UI_CANVAS_SCALE_FACTOR;
-        this.uiCanvas.height = this.gameCanvas.width * this.UI_CANVAS_SCALE_FACTOR;
+        this.uiCanvas.height = this.gameCanvas.height * this.UI_CANVAS_SCALE_FACTOR;
         this.uiCanvas.getContext("2d").scale(this.UI_CANVAS_SCALE_FACTOR, this.UI_CANVAS_SCALE_FACTOR);
 
         this.lastTime = performance.now();
@@ -109,6 +109,7 @@ class World {
         this.uiCanvasContext.clearRect(0, 0, this.uiCanvas.width, this.uiCanvas.height);
 
         this.playerCharacterHealthBar.draw(this.uiCanvasContext);
+        this.enemies.forEach(enemy =>  enemy.drawStatus(this.uiCanvasContext));
     }
 
     checkCollision() {

@@ -52,9 +52,9 @@ function setKeyboard(keyCode, value) {
     }
 }
 
-function toggleSpriteSheetRectangles() {
-    world.character.toggleSpriteSheetRectangle();
+function toggleDebugRectangles() {
+    world.character.toggleDebugRectangles();
     world.enemies.forEach(enemy => {
-        enemy.toggleSpriteSheetRectangle();
+        enemy.toggleDebugRectangles();
     });
 }

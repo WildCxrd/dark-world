@@ -76,6 +76,13 @@ class World {
         this.uiCanvas.getContext("2d").scale(this.UI_CANVAS_SCALE_FACTOR, this.UI_CANVAS_SCALE_FACTOR);
 
         this.lastTime = performance.now();
+        this.setSpawnFlyingDecoEntitiesInterval();
+
+        this.runGameLoop();
+    }
+
+    setSpawnFlyingDecoEntitiesInterval() {
+        clearInterval(this.spawnFlyingDecoEntitiesInterval);
         this.spawnFlyingDecoEntitiesInterval = setInterval(() => {
             const canSpawn = (Math.floor(Math.random() * 100) + 1) % 2 == 0;
             if (canSpawn) {
@@ -85,7 +92,6 @@ class World {
                 this.flyingDecoEntities.push(new Bat(randomPositionX, randomPositionY, 10, 10));
             }
         }, this.spawnFlyingDecoEntitiesIntervalTimeout);
-        this.runGameLoop();
     }
 
     runGameLoop() {
@@ -178,6 +184,9 @@ class World {
         const bossSpawnAudioPlayer = new AudioPlayer();
         bossSpawnAudioPlayer.play("assets/sounds/atmosphere/wolf_howl.mp3", Config.speechVolume, false);
 
+        this.spawnFlyingDecoEntitiesIntervalTimeout = 1;
+        this.setSpawnFlyingDecoEntitiesInterval();
+
         const bossSpawnTimeout = setTimeout(() => {
             this.boss = new Vrynn(this.LEVEL_WIDTH + 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
             this.boss.draw(this.gameCanvasContext);
@@ -250,6 +259,9 @@ class World {
     }
 
     handlePlayerWon() {
+        this.spawnFlyingDecoEntitiesIntervalTimeout = 10000;
+        this.setSpawnFlyingDecoEntitiesInterval();
+
         this.bgmPlayer.stop();
         this.bgmPlayer.play("assets/sounds/bgm/samuelfjohanns-intense-fantasy-soundtrack-201079.mp3", Config.musicVolume, false);
 

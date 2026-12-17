@@ -4,8 +4,10 @@ class World {
     UI_CANVAS_SCALE_FACTOR = 4;
 
     GROUND_LINE_POSITION_Y = 100;
-
     GRAVITY_ACCELERATION = 500;
+
+    CAMERA_SIDE_PIXELS_THRESHOLD = this.GAME_CANVAS_WIDTH / 2;
+    LEVEL_WIDTH = this.GAME_CANVAS_WIDTH * 3;
 
     uiCanvas;
     uiCanvasContext;
@@ -14,19 +16,36 @@ class World {
     keyboard;
     lastTime;
 
+    currentCameraPositionX = 0;
+    cameraSpeedInPixelsPerFrame = 4;
+
     playerCharacter = new PlayerCharacter("The Forgotten One", 0, this.GROUND_LINE_POSITION_Y, 65, 30);
     enemies = [new SkeletonWarrior("Skeleton warrior #1", 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter)];
     boss;
 
-    backgroundObjects = [new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    backgroundObjects = [new SingleImageEntity(0, 0, "assets/img/background/Battleground1/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
     new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/graves.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
     new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/crypt.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
     new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/wall.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/tree.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
     new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/ground.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(20, this.GROUND_LINE_POSITION_Y, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
-    new SingleImageEntity(150, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
+
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH, 0, "assets/img/background/Battleground1/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH, 0, "assets/img/background/Battleground4/Pale/graves.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageEntity(250, 0, "assets/img/background/Battleground1/Pale/statue.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH, 0, "assets/img/background/Battleground4/Pale/wall.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH, 0, "assets/img/background/Battleground4/Pale/ground.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH + 150, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
+
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground1/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground4/Pale/graves.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground4/Pale/crypt.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground4/Pale/wall.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground4/Pale/ground.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground4/Pale/tree.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 20, this.GROUND_LINE_POSITION_Y, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
+    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 200, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
 
     bgmPlayer = new AudioPlayer();
     canSpawnBoss = false;
@@ -75,6 +94,7 @@ class World {
         }
 
         this.update(elapsed);
+        this.setCamera();
         this.renderGame();
         this.renderEntitiesStatus();
         this.setGameEndingProperties();
@@ -102,28 +122,37 @@ class World {
     renderGame() {
         this.gameCanvasContext.clearRect(0, 0, this.gameCanvas.width, this.gameCanvas.height);
 
+        this.gameCanvasContext.save();
+        this.gameCanvasContext.translate(Math.round(-this.currentCameraPositionX), 0)
+
         this.backgroundObjects.forEach(backgroundObject => {
             backgroundObject.draw(this.gameCanvasContext);
         });
         this.playerCharacter.draw(this.gameCanvasContext);
         this.enemies.forEach(enemy => enemy.draw(this.gameCanvasContext));
         this.boss?.draw(this.gameCanvasContext);
+
+        this.gameCanvasContext.restore();
     }
 
     renderEntitiesStatus() {
         this.uiCanvasContext.clearRect(0, 0, this.uiCanvas.width, this.uiCanvas.height);
 
         this.playerCharacter.drawStatus(this.uiCanvasContext);
+
+        this.uiCanvasContext.save();
+        this.uiCanvasContext.translate(Math.round(-this.currentCameraPositionX), 0)
         this.enemies.forEach(enemy => enemy.drawStatus(this.uiCanvasContext));
         this.boss?.drawStatus(this.uiCanvasContext);
+        this.uiCanvasContext.restore();
     }
 
     spawnBoss() {
         const bossSpawnAudioPlayer = new AudioPlayer();
         bossSpawnAudioPlayer.play("assets/sounds/atmosphere/wolf_howl.mp3", Config.speechVolume, false);
-        
+
         const bossSpawnTimeout = setTimeout(() => {
-            this.boss = new Vrynn(600, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
+            this.boss = new Vrynn(this.LEVEL_WIDTH + 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
             this.boss.draw(this.gameCanvasContext);
             clearTimeout(bossSpawnTimeout);
         }, 6000);
@@ -157,6 +186,24 @@ class World {
 
                 attacker.currentAttackHandled = true;
             }
+        }
+    }
+
+    setCamera() {
+        const cameraTargetPositionX = this.playerCharacter.positionX - this.CAMERA_SIDE_PIXELS_THRESHOLD;
+        const distance = cameraTargetPositionX - this.currentCameraPositionX;
+
+        if (Math.abs(distance) <= this.cameraSpeedInPixelsPerFrame) {
+            this.currentCameraPositionX = cameraTargetPositionX;
+        } else {
+            this.currentCameraPositionX += Math.sign(distance) * this.cameraSpeedInPixelsPerFrame;
+        }
+
+        if (this.currentCameraPositionX < 0) {
+            this.currentCameraPositionX = 0;
+        }
+        else if (this.currentCameraPositionX > this.LEVEL_WIDTH - this.gameCanvas.width) {
+            this.currentCameraPositionX = this.LEVEL_WIDTH - this.gameCanvas.width;
         }
     }
 

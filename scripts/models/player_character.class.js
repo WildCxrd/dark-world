@@ -5,7 +5,7 @@ class PlayerCharacter extends SpriteSheetEntity {
     constructor(name, positionX, positionY, entityHeight, entityWidth) {
         const stats = new Stats(100, 10, 2, 50, 130, 290);
         super(name, positionX, positionY, entityHeight, entityWidth, stats);
-        this.healthBar = new StatusBar(this.stats.maxHealth, 10, 100, 10, 15, "darkRed", "HP");
+        this.healthBar = new StatusBar(this.stats.maxHealth, 6, 100, 10, 15, "darkRed", "HP");
 
         this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/character/knight/idle.png", 4, 30, true, 1000),
             new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/character/knight/walk.png", 8, 30, true, 800,

@@ -7,7 +7,7 @@ class SpecificFrameAnimationAudioPlayer extends AnimationAudioPlayer {
     }
 
     async play(currentAnimationFrame, animationType) {
-        if (currentAnimationFrame % this.frame == 0) {
+        if (currentAnimationFrame != 0 && currentAnimationFrame % this.frame == 0) {
             await super.play(animationType);
         }
     }

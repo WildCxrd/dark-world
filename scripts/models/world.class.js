@@ -47,6 +47,11 @@ class World {
     new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 20, this.GROUND_LINE_POSITION_Y, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
     new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 200, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
 
+    flyingDecoEntities = [];
+
+    spawnFlyingDecoEntitiesInterval;
+    spawnFlyingDecoEntitiesIntervalTimeout = 5000;
+
     bgmPlayer = new AudioPlayer();
     canSpawnBoss = false;
     bossSpawnHandled = false;
@@ -71,6 +76,15 @@ class World {
         this.uiCanvas.getContext("2d").scale(this.UI_CANVAS_SCALE_FACTOR, this.UI_CANVAS_SCALE_FACTOR);
 
         this.lastTime = performance.now();
+        this.spawnFlyingDecoEntitiesInterval = setInterval(() => {
+            const canSpawn = (Math.floor(Math.random() * 100) + 1) % 2 == 0;
+            if (canSpawn) {
+                const seenPixels = this.currentCameraPositionX + this.gameCanvas.width;
+                const randomPositionX = Math.floor(Math.random() * this.LEVEL_WIDTH) + seenPixels;
+                const randomPositionY = Math.floor(Math.random() * 50);
+                this.flyingDecoEntities.push(new Bat(randomPositionX, randomPositionY, 10, 10));
+            }
+        }, this.spawnFlyingDecoEntitiesIntervalTimeout);
         this.runGameLoop();
     }
 
@@ -116,6 +130,17 @@ class World {
         this.enemies.forEach(enemy => enemy.update(elapsedMilliseconds));
         this.boss?.update(elapsedMilliseconds, this.GROUND_LINE_POSITION_Y, this.GRAVITY_ACCELERATION);
 
+        this.flyingDecoEntities.forEach(entity => {
+            if (entity.positionX < 0) {
+                const entityIndex = this.flyingDecoEntities.indexOf(entity);
+                this.flyingDecoEntities.splice(entityIndex, 1);
+            }
+            else {
+                entity.update(elapsedMilliseconds);
+            }
+
+        });
+
         this.checkCollision();
     }
 
@@ -131,6 +156,8 @@ class World {
         this.playerCharacter.draw(this.gameCanvasContext);
         this.enemies.forEach(enemy => enemy.draw(this.gameCanvasContext));
         this.boss?.draw(this.gameCanvasContext);
+
+        this.flyingDecoEntities.forEach(entity => entity.draw(this.gameCanvasContext));
 
         this.gameCanvasContext.restore();
     }

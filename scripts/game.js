@@ -1,13 +1,13 @@
 const KEYBOARD = new Keyboard();
 
 let gameCanvas;
-let context;
+let uiCanvas;
 let world;
 
 function init() {
     gameCanvas = document.getElementById("gameCanvas");
-    context = gameCanvas.getContext("2d");
-    world = new World(gameCanvas, KEYBOARD);
+    uiCanvas = document.getElementById("uiCanvas");
+    world = new World(gameCanvas, uiCanvas, KEYBOARD);
 }
 
 window.addEventListener("keydown", (event) => {

@@ -1,12 +1,16 @@
 class World {
     GAME_CANVAS_HEIGHT = 300;
     GAME_CANVAS_WIDTH = 480;
+    UI_CANVAS_SCALE_FACTOR = 4;
+
     GROUND_LINE_POSITION_Y = 100;
 
     GRAVITY_ACCELERATION = 500;
 
+    uiCanvas;
+    uiCanvasContext;
     gameCanvas;
-    context;
+    gameCanvasContext;
     keyboard;
     lastTime;
 
@@ -24,18 +28,28 @@ class World {
     new SingleImageEntity(20, this.GROUND_LINE_POSITION_Y, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
     new SingleImageEntity(150, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
 
+    playerCharacterHealthBar = new StatusBar("HP", this.character.stats.maxHealth, 10, 100, 10, 15, "darkRed");
+
     bgmPlayer = new AudioPlayer();
     playerCharacterIsDead = false;
     playerWon = false;
     gameEndingIsHandled = false;
 
-    constructor(gameCanvas, keyboard) {
+    constructor(gameCanvas, uiCanvas, keyboard) {
         this.gameCanvas = gameCanvas;
-        this.context = gameCanvas.getContext("2d");
+        this.gameCanvasContext = gameCanvas.getContext("2d");
+
+        this.uiCanvas = uiCanvas;
+        this.uiCanvasContext = uiCanvas.getContext("2d");
+
         this.keyboard = keyboard;
 
         this.gameCanvas.width = this.GAME_CANVAS_WIDTH;
         this.gameCanvas.height = this.GAME_CANVAS_HEIGHT;
+
+        this.uiCanvas.width = this.gameCanvas.width * this.UI_CANVAS_SCALE_FACTOR;
+        this.uiCanvas.height = this.gameCanvas.width * this.UI_CANVAS_SCALE_FACTOR;
+        this.uiCanvas.getContext("2d").scale(this.UI_CANVAS_SCALE_FACTOR, this.UI_CANVAS_SCALE_FACTOR);
 
         this.lastTime = performance.now();
         this.runGameLoop();
@@ -56,7 +70,8 @@ class World {
         }
 
         this.update(elapsed);
-        this.render();
+        this.renderGame();
+        this.renderUi();
         this.setGameEndingProperties();
 
         if (!this.gameEndingIsHandled) {
@@ -76,16 +91,24 @@ class World {
         this.enemies.forEach(enemy => enemy.update(elapsedMilliseconds));
 
         this.checkCollision();
+
+        this.playerCharacterHealthBar.currentValue = this.character.stats.currentHealth;
     }
 
-    render() {
-        this.context.clearRect(0, 0, this.gameCanvas.width, this.gameCanvas.height);
+    renderGame() {
+        this.gameCanvasContext.clearRect(0, 0, this.gameCanvas.width, this.gameCanvas.height);
 
         this.backgroundObjects.forEach(backgroundObject => {
-            backgroundObject.draw(this.context);
+            backgroundObject.draw(this.gameCanvasContext);
         });
-        this.character.draw(this.context);
-        this.enemies.forEach(enemy => enemy.draw(this.context));
+        this.character.draw(this.gameCanvasContext);
+        this.enemies.forEach(enemy => enemy.draw(this.gameCanvasContext));
+    }
+
+    renderUi() {
+        this.uiCanvasContext.clearRect(0, 0, this.uiCanvas.width, this.uiCanvas.height);
+
+        this.playerCharacterHealthBar.draw(this.uiCanvasContext);
     }
 
     checkCollision() {

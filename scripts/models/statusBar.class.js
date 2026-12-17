@@ -1,0 +1,72 @@
+class StatusBar {
+    label;
+    maxValue;
+    currentValue;
+    height;
+    width;
+    positionX;
+    positionY;
+    color;
+
+    fontSize = 6;
+    font = `bold ${this.fontSize}px system-ui`;
+    frameBorder = 2;
+    radius = 2;
+    labelOffset = 2;
+
+    constructor(label, maxValue, height, width, positionX, positionY, color) {
+        this.label = label;
+        this.maxValue = maxValue;
+        this.currentValue = maxValue;
+        this.height = height;
+        this.width = width;
+        this.positionX = positionX;
+        this.positionY = positionY;
+        this.color = color;
+    }
+
+    draw(context) {
+        this.drawBackgroundFrame(context);
+        this.drawCurrentFill(context);
+        this.drawLabel(context);
+        this.drawValues(context);
+    }
+
+    drawBackgroundFrame(context) {
+        const barFramePositionOffset = this.frameBorder / 2;
+
+        context.fillStyle = "black";
+        context.beginPath();
+        context.roundRect(this.positionX - barFramePositionOffset, this.positionY - barFramePositionOffset, this.width + this.frameBorder, this.height + this.frameBorder, this.radius);
+        context.fill();
+    }
+
+    drawCurrentFill(context) {
+        context.fillStyle = this.color;
+        context.beginPath();
+        context.roundRect(this.positionX, this.positionY, this.calculateCurrentValueWidth(), this.height, this.radius);
+        context.fill();
+    }
+
+    drawLabel(context) {
+        context.fillStyle = "black";
+        context.font = this.font;
+        context.textAlign = "left";
+        context.fillText(this.label, this.positionX, this.positionY - (this.fontSize / 2) - this.labelOffset);
+    }
+
+    drawValues(context) {
+        const valuesText = `${this.currentValue}/${this.maxValue}`;
+        context.fillStyle = "white";
+        context.font = this.font;
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillText(valuesText, this.positionX + this.width / 2, this.positionY + this.height / 2);
+    }
+
+    calculateCurrentValueWidth() {
+        const percentage = this.currentValue / this.maxValue;
+        const result = this.width * percentage;
+        return result > 0 ? result : 0;
+    }
+}

@@ -7,11 +7,25 @@ body {
     align-items: center;
 }
 
+.game_section {
+    width: 1440px;
+    height: 900px;
+    position: relative;
+}
+
 .game_canvas {
     width: 1440px;
     height: 900px;
     background-color: black;
     image-rendering: pixelated;
+
+    position: absolute;
+}
+
+.ui_canvas {
+    width: 1440px;
+    height: 900px;
+    position: absolute;
 }
 
 .overlay_heading {

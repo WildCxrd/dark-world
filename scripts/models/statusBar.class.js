@@ -1,15 +1,18 @@
 class StatusBar {
     label;
     maxValue;
-    currentValue;
     height;
     width;
     positionX;
     positionY;
     color;
 
+    currentValue;
+
     fontSize = 6;
-    font = `bold ${this.fontSize}px system-ui`;
+    fontWeight = "bold";
+    fontFamily = "system-ui";
+
     frameBorder = 2;
     radius = 2;
     labelOffset = 2;
@@ -50,7 +53,7 @@ class StatusBar {
 
     drawLabel(context) {
         context.fillStyle = "black";
-        context.font = this.font;
+        context.font = this.getFont();
         context.textAlign = "left";
         context.fillText(this.label, this.positionX, this.positionY - (this.fontSize / 2) - this.labelOffset);
     }
@@ -58,10 +61,14 @@ class StatusBar {
     drawValues(context) {
         const valuesText = `${this.currentValue}/${this.maxValue}`;
         context.fillStyle = "white";
-        context.font = this.font;
+        context.font = this.getFont();
         context.textAlign = "center";
         context.textBaseline = "middle";
         context.fillText(valuesText, this.positionX + this.width / 2, this.positionY + this.height / 2);
+    }
+
+    getFont() {
+        return `${this.fontWeight} ${this.fontSize}px ${this.fontFamily}`;
     }
 
     calculateCurrentValueWidth() {

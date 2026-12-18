@@ -2,6 +2,7 @@ class Enemy extends SpriteSheetEntity {
     targetEntity;
     healthBar;
     healthBarYOffset = 10;
+    aggroRange = 100;
 
     constructor(name, positionX, positionY, height, width, stats, targetEntity) {
         super(name, positionX, positionY, height, width, stats);
@@ -34,7 +35,9 @@ class Enemy extends SpriteSheetEntity {
 
     checkTargetEntityIsLeftFromMeleeAttackRange() {
         if (this.hitbox != null && this.targetEntity.hitbox != null) {
-            return this.hitbox.bottomLeftPoint.x - this.stats.meleeAttackRange > this.targetEntity.hitbox.bottomRightPoint.x;
+            const isLeft = this.hitbox.bottomLeftPoint.x - this.stats.meleeAttackRange > this.targetEntity.hitbox.bottomRightPoint.x;
+            const targetIsWithinAggroRange = this.targetEntity.hitbox.bottomRightPoint.x + this.aggroRange > this.hitbox.bottomLeftPoint.x;
+            return isLeft && targetIsWithinAggroRange;
         }
         else {
             return false;
@@ -43,7 +46,9 @@ class Enemy extends SpriteSheetEntity {
 
     checkTargetEntityIsRightFromMeleeAttackRange() {
         if (this.hitbox != null && this.targetEntity.hitbox != null) {
-            return this.hitbox.bottomRightPoint.x + this.stats.meleeAttackRange < this.targetEntity.hitbox.bottomLeftPoint.x;
+            const isRight = this.hitbox.bottomRightPoint.x + this.stats.meleeAttackRange < this.targetEntity.hitbox.bottomLeftPoint.x;
+            const targetIsWithinAggroRange = this.targetEntity.hitbox.bottomLeftPoint.x - this.aggroRange < this.hitbox.bottomRightPoint.x;
+            return isRight && targetIsWithinAggroRange;
         }
         else {
             return false;

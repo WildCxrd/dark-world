@@ -55,7 +55,7 @@ class SkeletonWarrior extends Enemy {
     update(elapsedMilliseconds) {
         super.update(elapsedMilliseconds);
 
-        if (!this.checkIsDead()) { // Can't move/update animation while being hurt or dead
+        if (!this.checkIsDead()) {
             if (this.checkTargetEntityIsLeftFromMeleeAttackRange()) {
                 this.walkLeft(elapsedMilliseconds);
             } else if (this.checkTargetEntityIsRightFromMeleeAttackRange()) {

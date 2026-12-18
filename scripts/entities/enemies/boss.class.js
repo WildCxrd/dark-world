@@ -2,6 +2,8 @@ class Boss extends Enemy {
     introAnimationHasStarted = false;
     introAnimationHasEnded = false;
 
+    aggroRange = 2000;
+
     constructor(name, positionX, positionY, height, width, stats, targetEntity) {
         super(name, positionX, positionY, height, width, stats, targetEntity);
 

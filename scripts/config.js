@@ -1,7 +1,7 @@
 class Config {
-    static effectsVolume = 0.5;
-    static footstepsVolume = 0.5;
-    static speechVolume = 0.5;
+    static effectsVolume = 0.2;
+    static footstepsVolume = 0.1;
+    static speechVolume = 0.2;
     static musicVolume = 0.1;
 
     static getVolumeForAnimationSound(animationType) {

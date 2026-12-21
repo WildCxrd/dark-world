@@ -1,1 +1,3 @@
-BUG: Es wird auch dann geblockt, wenn ein Angriff von hinten trifft.
+- BUG: Es wird auch dann geblockt, wenn ein Angriff von hinten trifft.
+
+- BUG: Springt man nach dem Angreifen, spielt die Sprunganimation nicht.

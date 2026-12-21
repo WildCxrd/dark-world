@@ -8,6 +8,7 @@ function init() {
     gameCanvas = document.getElementById("gameCanvas");
     uiCanvas = document.getElementById("uiCanvas");
     world = new World(gameCanvas, uiCanvas, KEYBOARD);
+    this.toggleDebugRectangles();
 }
 
 window.addEventListener("keydown", (event) => {

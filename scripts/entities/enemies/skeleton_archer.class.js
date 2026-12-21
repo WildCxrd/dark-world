@@ -66,6 +66,6 @@ class SkeletonArcher extends RangedAttackEnemy {
 
     shootArrow() {
         const startHeight = this.hitbox.bottomLeftPoint.y - 72;
-        super.shootProjectile(new Arrow(this.positionX, startHeight, "assets/img/enemies/Skeleton_Archer/Arrow.png", this.currentDirection, this.showDebugBoxes));
+        super.shootProjectile(new Arrow(this.positionX, startHeight, this.currentDirection, this.showDebugBoxes));
     }
 }

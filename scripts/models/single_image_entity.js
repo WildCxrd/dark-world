@@ -19,15 +19,19 @@ class SingleImageEntity extends MovableObject {
     }
 
     draw(ctx) {
+        this.drawImage(ctx);
+
+        if (this.showDebugBoxes) {
+            this.drawDebugBoxes(ctx);
+        }
+    }
+
+    drawImage(ctx) {
         if (this.width != undefined && this.height != undefined) {
             ctx.drawImage(this.image, Math.round(this.positionX), Math.round(this.positionY), this.width, this.height);
         }
         else {
             ctx.drawImage(this.image, Math.round(this.positionX), Math.round(this.positionY));
-        }
-
-        if (this.showDebugBoxes) {
-            this.drawDebugBoxes(ctx);
         }
     }
 

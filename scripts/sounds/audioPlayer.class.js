@@ -2,6 +2,14 @@ class AudioPlayer {
     currentlyPlayingAudio;
     lastPlayedSoundFileSrc = "";
 
+    async playRandom(soundFileSources, volume, maxRandomNumber = 100, loop = true) {
+        const randomNumber = Math.floor(Math.random() * maxRandomNumber);
+        const randomIndex = Math.floor(randomNumber * soundFileSources.length / maxRandomNumber);
+        const soundFileSrc = soundFileSources[randomIndex];
+
+        await this.play(soundFileSrc, volume, loop);
+    }
+
     async play(soundFileSrc, volume, loop = true) {
         this.currentlyPlayingAudio = new Audio(soundFileSrc);
         this.currentlyPlayingAudio.volume = volume;

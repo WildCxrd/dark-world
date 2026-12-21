@@ -238,6 +238,7 @@ class World {
                         this.blockProjectile(projectile);
                     }
                     else {
+                        this.projectileHits();
                         this.playerCharacter.takeDamage(projectile.DAMAGE);
                         enemy.deleteProjectile(projectile);
                     }
@@ -246,21 +247,21 @@ class World {
         }
     }
 
+    projectileHits() {
+        const projectileHitsAudioPlayer = new AudioPlayer();
+        projectileHitsAudioPlayer.playRandom(["assets/sounds/sword_hits_and_blocks/sword_impact_hit_1.wav",
+            "assets/sounds/sword_hits_and_blocks/sword_impact_hit_2.wav",
+            "assets/sounds/sword_hits_and_blocks/sword_impact_hit_3.wav"],
+            Config.effectsVolume, 100, false);
+    }
+
     blockProjectile(projectile) {
         projectile.wasBlocked = true;
         const projectileBlockedAudioPlayer = new AudioPlayer();
-        const randomNumber = Math.floor(Math.random() * 101);
-        let blockSoundFilePath;
-
-        if (randomNumber >= 0 && randomNumber <= 33) {
-            blockSoundFilePath = "assets/sounds/sword_hits_and_blocks/sword_blocked_1.wav";
-        } else if (randomNumber >= 34 && randomNumber <= 66) {
-            blockSoundFilePath = "assets/sounds/sword_hits_and_blocks/sword_blocked_2.wav";
-        } else if (randomNumber >= 67 && randomNumber <= 100) {
-            blockSoundFilePath = "assets/sounds/sword_hits_and_blocks/sword_blocked_3.wav";
-        }
-
-        projectileBlockedAudioPlayer.play(blockSoundFilePath, Config.effectsVolume, false);
+        projectileBlockedAudioPlayer.playRandom(["assets/sounds/sword_hits_and_blocks/sword_blocked_1.wav",
+            "assets/sounds/sword_hits_and_blocks/sword_blocked_2.wav",
+            "assets/sounds/sword_hits_and_blocks/sword_blocked_3.wav"],
+            Config.effectsVolume, 100, false);
     }
 
     handleAttack(attacker, opponent) {

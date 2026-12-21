@@ -154,13 +154,19 @@ class World {
     updateEnemy(enemy, elapsedMilliseconds) {
         enemy.update(elapsedMilliseconds)
 
-        // if (enemy instanceof (SkeletonArcher)) {
-        //     for (const arrow of enemy.shotArrows) {
-        //         if (arrow.positionX < this.LEVEL_WIDTH || arrow.positionX > this.LEVEL_WIDTH) {
-        //             enemy.deleteArrow(arrow);
-        //         }
-        //     }
-        // }
+        if (enemy instanceof (SkeletonArcher)) {
+            this.cleanUpEnemyProjectiles(enemy);
+        }
+    }
+
+    cleanUpEnemyProjectiles(enemy) {
+        for (const projectile of enemy.shotArrows) {
+            if (projectile.direction == DIRECTIONS.LEFT && projectile.hitbox.bottomRightPoint.x < 0 ||
+                projectile.direction == DIRECTIONS.RIGHT && projectile.hitbox.bottomLeftPoint.x > this.LEVEL_WIDTH ||
+                projectile.positionY > this.GAME_CANVAS_HEIGHT) {
+                enemy.deleteArrow(projectile);
+            }
+        }
     }
 
     renderGame() {

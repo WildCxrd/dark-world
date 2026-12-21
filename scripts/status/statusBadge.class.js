@@ -1,35 +1,14 @@
-class StatBadge {
-    currentValue;
+class StatusBadge extends StatusElementBase {
     imageHeight;
     imageWidth;
-    positionX;
-    positionY;
-    badgeWidth;
-    badgeHeight;
 
     badgeImage = new Image();
 
-    fontSize = 6;
-    fontWeight = "bold";
-    fontFamily = "system-ui";
-
-    frameBorder = 2;
-    borderColor = "black";
-
-    radius = 2;
-    labelOffset = 2;
-    labelTextAlign = "left";
-
     constructor(badgeImgSrc, imageHeight, imageWidth, currentValue, positionX, positionY, badgeWidth, badgeHeight) {
-        this.badgeImgSrc = badgeImgSrc;
+        super(badgeHeight, badgeWidth, positionX, positionY, currentValue);
+
         this.imageHeight = imageHeight;
         this.imageWidth = imageWidth;
-        this.currentValue = currentValue;
-        this.positionX = positionX;
-        this.positionY = positionY;
-        this.badgeWidth = badgeWidth;
-        this.badgeHeight = badgeHeight;
-
         this.badgeImage.src = badgeImgSrc;
     }
 
@@ -46,7 +25,7 @@ class StatBadge {
         context.globalAlpha = 0.5;
         context.fillStyle = this.borderColor;
         context.beginPath();
-        context.roundRect(this.positionX - halfFrameBorderWidth, this.positionY - halfFrameBorderWidth, this.badgeWidth + this.frameBorder, this.badgeHeight + this.frameBorder, this.radius);
+        context.roundRect(this.positionX - halfFrameBorderWidth, this.positionY - halfFrameBorderWidth, this.width + this.frameBorder, this.height + this.frameBorder, this.radius);
         context.fill();
         context.globalAlpha = currentGlobalAlpha;
     }
@@ -68,7 +47,7 @@ class StatBadge {
         context.fillStyle = "white";
         context.font = this.getFont();
         context.textAlign = "right";
-        context.fillText(this.currentValue, this.positionX + this.badgeWidth - this.frameBorder, this.positionY + this.imageHeight / 2);
+        context.fillText(this.currentValue, this.positionX + this.width - this.frameBorder, this.positionY + this.imageHeight / 2);
     }
 
     getFont() {

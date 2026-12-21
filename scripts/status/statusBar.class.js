@@ -1,34 +1,17 @@
-class StatusBar {
-    label;
+class StatusBar extends StatusElementBase {
     maxValue;
-    height;
-    width;
-    positionX;
-    positionY;
     color;
+    label;
 
-    currentValue;
-
-    fontSize = 6;
-    fontWeight = "bold";
-    fontFamily = "system-ui";
-
-    frameBorder = 2;
-    borderColor = "black";
-
-    radius = 2;
     labelOffset = 2;
     labelTextAlign = "left";
 
     constructor(maxValue, height, width, positionX, positionY, color, label = null) {
+        super(height, width, positionX, positionY, maxValue);
+
+        this.color = color;
         this.label = label;
         this.maxValue = maxValue;
-        this.currentValue = maxValue;
-        this.height = height;
-        this.width = width;
-        this.positionX = positionX;
-        this.positionY = positionY;
-        this.color = color;
     }
 
     draw(context) {

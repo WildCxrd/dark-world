@@ -135,7 +135,7 @@ class World {
 
     update(elapsedMilliseconds) {
         this.playerCharacter.update(elapsedMilliseconds, this.keyboard, this.gameEndingIsHandled, this.GROUND_LINE_POSITION_Y, this.GRAVITY_ACCELERATION);
-        this.enemies.forEach(enemy => enemy.update(elapsedMilliseconds));
+        this.enemies.forEach(enemy => enemy.update(elapsedMilliseconds)); // TODO delete enemy projectiles if they left the level
         this.boss?.update(elapsedMilliseconds, this.GROUND_LINE_POSITION_Y, this.GRAVITY_ACCELERATION);
         this.flyingDecoEntities.forEach(entity => {
             if (entity.positionX < 0) {

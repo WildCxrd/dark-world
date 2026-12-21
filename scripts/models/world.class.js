@@ -227,18 +227,34 @@ class World {
 
         if (enemy instanceof (SkeletonArcher)) {
             for (const arrow of enemy.shotArrows) {
-                if (this.playerCharacter.collidesWith(arrow.hitbox)) {
+                if (!arrow.wasBlocked && this.playerCharacter.collidesWith(arrow.hitbox)) {
                     if (this.playerCharacter.checkBlocks()) {
-
+                        this.blockArrow(arrow);
                     }
                     else {
                         this.playerCharacter.takeDamage(arrow.DAMAGE);
+                        enemy.deleteArrow(arrow);
                     }
-
-                    enemy.deleteArrow(arrow);
                 }
             }
         }
+    }
+
+    blockArrow(arrow) {
+        arrow.wasBlocked = true;
+        const arrowBlockedAudioPlayer = new AudioPlayer();
+        const randomNumber = Math.floor(Math.random() * 101);
+        let blockSoundFilePath;
+
+        if (randomNumber >= 0 && randomNumber <= 33) {
+            blockSoundFilePath = "assets/sounds/sword_hits_and_blocks/sword_blocked_1.wav";
+        } else if (randomNumber >= 34 && randomNumber <= 66) {
+            blockSoundFilePath = "assets/sounds/sword_hits_and_blocks/sword_blocked_2.wav";
+        } else if (randomNumber >= 67 && randomNumber <= 100) {
+            blockSoundFilePath = "assets/sounds/sword_hits_and_blocks/sword_blocked_3.wav";
+        }
+
+        arrowBlockedAudioPlayer.play(blockSoundFilePath, Config.effectsVolume, false);
     }
 
     handleAttack(attacker, opponent) {

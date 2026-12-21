@@ -6,7 +6,8 @@ class Projectile extends SingleImageEntity {
     projectileWidth;
     projectileHeight;
     hitbox;
-    parablePoints = [];
+
+    wasBlocked = false;
 
     showDebugBoxes;
 
@@ -20,13 +21,18 @@ class Projectile extends SingleImageEntity {
     }
 
     update(elapsedMilliseconds) {
-        if (this.direction == DIRECTIONS.LEFT) {
-            super.moveLeft(this.calcaulateDistanceInPixels(this.speedInPixelsPerSecond, elapsedMilliseconds));
-        } else {
-            super.moveRight(this.calcaulateDistanceInPixels(this.speedInPixelsPerSecond, elapsedMilliseconds));
+        if (this.wasBlocked) {
+            this.direction == DIRECTIONS.LEFT ? super.moveRight(this.calcaulateDistanceInPixels(200, elapsedMilliseconds)) : super.moveLeft(this.calcaulateDistanceInPixels(200, elapsedMilliseconds));
+            super.moveDown(this.calcaulateDistanceInPixels(800, elapsedMilliseconds));
         }
-
-        this.calculateHitbox();
+        else {
+            if (this.direction == DIRECTIONS.LEFT) {
+                super.moveLeft(this.calcaulateDistanceInPixels(this.speedInPixelsPerSecond, elapsedMilliseconds));
+            } else {
+                super.moveRight(this.calcaulateDistanceInPixels(this.speedInPixelsPerSecond, elapsedMilliseconds));
+            }
+            this.calculateHitbox();
+        }
     }
 
     draw(ctx) {

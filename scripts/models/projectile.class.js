@@ -8,24 +8,25 @@ class Projectile extends SingleImageEntity {
     hitbox;
     parablePoints = [];
 
-    showDebugBoxes = false;
+    showDebugBoxes;
 
-    constructor(positionX, positionY, imagePath, imageWidth, imageHeight, projectileWidth, projectileHeight, speedInPixelsPerSecond, direction) {
+    constructor(positionX, positionY, imagePath, imageWidth, imageHeight, projectileWidth, projectileHeight, speedInPixelsPerSecond, direction, showDebugBoxes) {
         super(positionX, positionY, imagePath, imageWidth, imageHeight);
         this.projectileWidth = projectileWidth;
         this.projectileHeight = projectileHeight;
         this.speedInPixelsPerSecond = speedInPixelsPerSecond;
         this.direction = direction;
+        this.showDebugBoxes = showDebugBoxes;
     }
 
     update(elapsedMilliseconds) {
-        this.calculateHitbox();
-
         if (this.direction == DIRECTIONS.LEFT) {
             super.moveLeft(this.calcaulateDistanceInPixels(this.speedInPixelsPerSecond, elapsedMilliseconds));
         } else {
             super.moveRight(this.calcaulateDistanceInPixels(this.speedInPixelsPerSecond, elapsedMilliseconds));
         }
+
+        this.calculateHitbox();
     }
 
     draw(ctx) {
@@ -35,13 +36,13 @@ class Projectile extends SingleImageEntity {
             ctx.scale(this.direction, 1);
             super.draw(ctx);
             ctx.restore();
-
-            if (this.showDebugBoxes) {
-                this.drawDebugBoxes(ctx);
-            }
         }
         else {
             super.draw(ctx);
+        }
+
+        if (this.showDebugBoxes) {
+            this.drawDebugBoxes(ctx);
         }
     }
 
@@ -53,18 +54,21 @@ class Projectile extends SingleImageEntity {
     }
 
     calculateHitbox() {
-        this.hitbox = new Hitbox();
         const halfImageHeight = this.height / 2;
         const halfProjectileHeight = this.projectileHeight / 2;
+
+        this.hitbox = new Hitbox();
         if (this.direction == DIRECTIONS.LEFT) {
             this.hitbox.upperLeftPoint = new Point(this.positionX - this.projectileWidth, this.positionY + halfImageHeight - halfProjectileHeight);
             this.hitbox.upperRightPoint = new Point(this.positionX, this.positionY + halfImageHeight - halfProjectileHeight);
             this.hitbox.bottomLeftPoint = new Point(this.positionX - this.projectileWidth, this.positionY + halfImageHeight + halfProjectileHeight);
             this.hitbox.bottomRightPoint = new Point(this.positionX, this.positionY + halfImageHeight + halfProjectileHeight);
         } else {
-
+            this.hitbox.upperLeftPoint = new Point(this.positionX, this.positionY + halfImageHeight - halfProjectileHeight);
+            this.hitbox.upperRightPoint = new Point(this.positionX + this.projectileWidth, this.positionY + halfImageHeight - halfProjectileHeight);
+            this.hitbox.bottomLeftPoint = new Point(this.positionX, this.positionY + halfImageHeight + halfProjectileHeight);
+            this.hitbox.bottomRightPoint = new Point(this.positionX + this.projectileWidth, this.positionY + halfImageHeight + halfProjectileHeight);
         }
-
     }
 
     toggleDebugRectangles() {

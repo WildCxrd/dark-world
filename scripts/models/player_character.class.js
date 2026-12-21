@@ -1,11 +1,20 @@
 class PlayerCharacter extends SpriteSheetEntity {
     ATTACK_COOLDOWN_MILLISECONDS = 1000;
+    STAT_BADGES_GAP = 5;
+
     healthBar;
+    attackBadge;
+    defenseBadge;
 
     constructor(name, positionX, positionY, entityHeight, entityWidth) {
         const stats = new Stats(100, 10, 2, 50, 130, 290);
         super(name, positionX, positionY, entityHeight, entityWidth, stats);
+
         this.healthBar = new StatusBar(this.stats.maxHealth, 6, 100, 10, 15, "darkRed", "HP");
+        const statBadgesPositionY = this.healthBar.positionY + this.healthBar.height + this.STAT_BADGES_GAP;
+        this.attackBadge = new StatBadge("assets/img/items/sword.png", 12, 12, this.stats.attack, 10, statBadgesPositionY, 24, 12);
+        const defenseBadgePositionX = this.attackBadge.positionX + this.attackBadge.badgeWidth + this.STAT_BADGES_GAP;
+        this.defenseBadge = new StatBadge("assets/img/items/helmet.png", 12, 12, this.stats.defense, defenseBadgePositionX, statBadgesPositionY, 24, 12);
 
         this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/character/knight/idle.png", 4, 30, true, 1000),
             new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/character/knight/walk.png", 8, 30, true, 800,
@@ -65,6 +74,8 @@ class PlayerCharacter extends SpriteSheetEntity {
         super.update(elapsedMilliseconds);
 
         this.healthBar.currentValue = this.stats.currentHealth;
+        this.attackBadge.currentValue = this.stats.attack;
+        this.defenseBadge.currentValue = this.stats.defense;
 
         if (gameEndingIsHandled && !this.checkIsDead()) {
             this.idle();
@@ -97,5 +108,7 @@ class PlayerCharacter extends SpriteSheetEntity {
 
     drawStatus(context) {
         this.healthBar.draw(context);
+        this.attackBadge.draw(context);
+        this.defenseBadge.draw(context);
     }
 }

@@ -21,7 +21,7 @@ class World {
 
     playerCharacter = new PlayerCharacter("The Forgotten One", 0, this.GROUND_LINE_POSITION_Y, 65, 30);
     enemies = [new SkeletonWarrior("Skeleton warrior #1", 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter),
-    new SkeletonWarrior("Skeleton warrior #1", 500, this.GROUND_LINE_POSITION_Y, this.playerCharacter)];
+    new SkeletonArcher("Skeleton archer #1", 800, this.GROUND_LINE_POSITION_Y, this.playerCharacter)];
     boss;
 
     backgroundObjects = [new SingleImageEntity(0, 0, "assets/img/background/Battleground1/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
@@ -48,8 +48,9 @@ class World {
     new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 20, this.GROUND_LINE_POSITION_Y, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
     new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 200, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
 
-    flyingDecoEntities = [];
 
+
+    flyingDecoEntities = [];
     spawnFlyingDecoEntitiesInterval;
     spawnFlyingDecoEntitiesIntervalTimeout = 5000;
 
@@ -136,7 +137,6 @@ class World {
         this.playerCharacter.update(elapsedMilliseconds, this.keyboard, this.gameEndingIsHandled, this.GROUND_LINE_POSITION_Y, this.GRAVITY_ACCELERATION);
         this.enemies.forEach(enemy => enemy.update(elapsedMilliseconds));
         this.boss?.update(elapsedMilliseconds, this.GROUND_LINE_POSITION_Y, this.GRAVITY_ACCELERATION);
-
         this.flyingDecoEntities.forEach(entity => {
             if (entity.positionX < 0) {
                 const entityIndex = this.flyingDecoEntities.indexOf(entity);
@@ -163,7 +163,6 @@ class World {
         this.playerCharacter.draw(this.gameCanvasContext);
         this.enemies.forEach(enemy => enemy.draw(this.gameCanvasContext));
         this.boss?.draw(this.gameCanvasContext);
-
         this.flyingDecoEntities.forEach(entity => entity.draw(this.gameCanvasContext));
 
         this.gameCanvasContext.restore();

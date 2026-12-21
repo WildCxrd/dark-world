@@ -10,6 +10,8 @@ class Enemy extends SpriteSheetEntity {
         this.targetEntity = targetEntity;
         this.healthBar = new StatusBar(this.stats.maxHealth, 5, 20, this.positionX, this.positionY, "darkRed");
         this.healthBar.fontSize = 5;
+
+        this.currentDirection = DIRECTIONS.LEFT;
     }
 
     update(elapsedMilliseconds) {
@@ -30,6 +32,42 @@ class Enemy extends SpriteSheetEntity {
         }
         else if (this.healthBar != null) {
             this.healthBar.draw(context);
+        }
+    }
+
+    getDirectionToTarget() {
+        if (this.targetEntity.positionX <= this.positionX) {
+            return DIRECTIONS.LEFT;
+        } else {
+            return DIRECTIONS.RIGHT;
+        }
+    }
+
+    checkTargetIsWithinAggroRange() {
+        if (this.hitbox != null && this.targetEntity.hitbox != null) {
+            if (this.getDirectionToTarget() == DIRECTIONS.LEFT) {
+                return this.targetEntity.hitbox.bottomRightPoint.x + this.aggroRange > this.hitbox.bottomLeftPoint.x;
+            }
+            else {
+                return this.targetEntity.hitbox.bottomLeftPoint.x - this.aggroRange < this.hitbox.bottomRightPoint.x;
+            }
+        }
+        else {
+            return false;
+        }
+    }
+
+    checkTargetIsWithinMeleeAttackRange() {
+        if (this.hitbox != null && this.targetEntity.hitbox != null) {
+            if (this.getDirectionToTarget() == DIRECTIONS.LEFT) {
+                return this.hitbox.bottomLeftPoint.x - this.stats.meleeAttackRange <= this.targetEntity.hitbox.bottomRightPoint.x;
+            }
+            else {
+                return this.hitbox.bottomRightPoint.x + this.stats.meleeAttackRange >= this.targetEntity.hitbox.bottomLeftPoint.x;
+            }
+        }
+        else {
+            return false;
         }
     }
 

@@ -100,6 +100,11 @@ class SpriteSheetEntity extends MovableObject {
         this.setNewAnimation(ANIMATION_TYPES.REPELLED);
     }
 
+    rangedAttack() {
+        this.setNewAnimation(ANIMATION_TYPES.RANGED_ATTACK);
+        this.attackCooldownRemaining = this.ATTACK_COOLDOWN_MILLISECONDS;
+    }
+
     takeDamage(damageValue = 0) {
         if (damageValue > this.stats.defense) {
             const damageToTake = damageValue - this.stats.defense;
@@ -220,10 +225,6 @@ class SpriteSheetEntity extends MovableObject {
         }
     }
 
-    calcaulateDistanceInPixels(movePixelsPerSecond, elapsedMilliseconds) {
-        return movePixelsPerSecond * elapsedMilliseconds / 1000;
-    }
-
     collidesWith(entity) {
         return this.hitbox.bottomLeftPoint.x < entity.hitbox.bottomRightPoint.x &&
             this.hitbox.bottomRightPoint.x > entity.hitbox.bottomLeftPoint.x &&
@@ -264,7 +265,7 @@ class SpriteSheetEntity extends MovableObject {
     }
 
     checkIsAttacking() {
-        return this.currentAnimation?.type == ANIMATION_TYPES.ATTACK || this.currentAnimation?.type == ANIMATION_TYPES.RUN_ATTACK;
+        return this.currentAnimation?.type == ANIMATION_TYPES.ATTACK || this.currentAnimation?.type == ANIMATION_TYPES.RUN_ATTACK || this.currentAnimation?.type == ANIMATION_TYPES.SHOOT;
     }
 
     checkMeleeAttackHits(opponent) {
@@ -283,6 +284,13 @@ class SpriteSheetEntity extends MovableObject {
             } else {
                 return meleeAttackPositionX > opponent.hitbox.bottomLeftPoint.x;
             }
+        }
+        return false;
+    }
+
+    checkShotHits(opponent) {
+        if (this.currentAnimation?.type == ANIMATION_TYPES.SHOOT) {
+            
         }
         return false;
     }

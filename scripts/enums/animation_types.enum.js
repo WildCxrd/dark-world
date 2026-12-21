@@ -5,8 +5,9 @@
         JUMP: 3,
         ATTACK: 4,
         RUN_ATTACK: 5,
-        BLOCK: 6,
-        REPELLED: 7,
-        HURT: 8,
-        DEAD: 9
+        RANGED_ATTACK: 6,
+        BLOCK: 7,
+        REPELLED: 8,
+        HURT: 9,
+        DEAD: 10
     };

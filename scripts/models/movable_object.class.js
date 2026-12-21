@@ -22,4 +22,8 @@ class MovableObject {
     moveDown(value) {
         this.positionY += value;
     }
+
+    calcaulateDistanceInPixels(movePixelsPerSecond, elapsedMilliseconds) {
+        return movePixelsPerSecond * elapsedMilliseconds / 1000;
+    }
 }

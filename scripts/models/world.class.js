@@ -48,7 +48,8 @@ class World {
     new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 20, this.GROUND_LINE_POSITION_Y, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
     new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 200, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
 
-
+    items = [new HelmetItem(300, 100),
+    new SwordItem(200, this.GROUND_LINE_POSITION_Y)];
 
     flyingDecoEntities = [];
     spawnFlyingDecoEntitiesInterval;
@@ -147,6 +148,7 @@ class World {
             }
 
         });
+        this.items.forEach(item => item.update(elapsedMilliseconds));
 
         this.checkCollision();
     }
@@ -178,6 +180,7 @@ class World {
         this.backgroundObjects.forEach(backgroundObject => {
             backgroundObject.draw(this.gameCanvasContext);
         });
+        this.items.forEach(item => item.draw(this.gameCanvasContext));
         this.playerCharacter.draw(this.gameCanvasContext);
         this.enemies.forEach(enemy => enemy.draw(this.gameCanvasContext));
         this.boss?.draw(this.gameCanvasContext);
@@ -215,9 +218,8 @@ class World {
     }
 
     checkCollision() {
-        this.enemies.forEach(enemy => {
-            this.checkEnemyCollision(enemy);
-        });
+        this.enemies.forEach(enemy => this.checkEnemyCollision(enemy));
+        this.items.forEach(item => this.checkItemCollision(item));
 
         if (this.boss != null && !this.boss.checkIsDead()) {
             this.handleAttack(this.playerCharacter, this.boss);
@@ -244,6 +246,23 @@ class World {
                     }
                 }
             }
+        }
+    }
+
+    checkItemCollision(item) {
+        if (this.playerCharacter.collidesWith(item.hitbox)) {
+            if (item instanceof (HelmetItem)) {
+                this.playerCharacter.stats.defense += item.DEFENSE_VALUE;
+            }
+            else if (item instanceof (SwordItem)) {
+                this.playerCharacter.stats.attack += item.ATTACK_VALUE;
+            }
+
+            const itemObtainedAudioPlayer = new AudioPlayer();
+            itemObtainedAudioPlayer.play("assets/sounds/items/item_pickup.mp3", Config.effectsVolume, false);
+
+            const itemIndex = this.items.indexOf(item);
+            this.items.splice(itemIndex, 1);
         }
     }
 

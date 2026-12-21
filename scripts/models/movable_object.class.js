@@ -23,6 +23,14 @@ class MovableObject {
         this.positionY += value;
     }
 
+    moveX(value) {
+        this.positionX += value;
+    }
+
+    moveY(value) {
+        this.positionY -= value;
+    }
+
     calcaulateDistanceInPixels(movePixelsPerSecond, elapsedMilliseconds) {
         return movePixelsPerSecond * elapsedMilliseconds / 1000;
     }

@@ -10,7 +10,7 @@ class SpriteSheetEntity extends MovableObject {
     width;
     stats;
 
-    hitbox;
+    hitbox = new Hitbox();
     attackCooldownRemaining = 0;
     currentAttackHandled = false;
 
@@ -174,7 +174,6 @@ class SpriteSheetEntity extends MovableObject {
 
         const frameHeight = this.currentAnimation.getFrameHeight();
 
-        this.hitbox = new Hitbox();
         this.hitbox.upperLeftPoint = new Point(this.positionX - (this.width / 2), this.positionY + frameHeight - this.height);
         this.hitbox.upperRightPoint = new Point(this.positionX + (this.width / 2), this.positionY + frameHeight - this.height);
         this.hitbox.bottomLeftPoint = new Point(this.positionX - (this.width / 2), this.positionY + frameHeight);

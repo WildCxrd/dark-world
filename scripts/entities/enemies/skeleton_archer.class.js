@@ -1,7 +1,6 @@
-class SkeletonArcher extends Enemy {
+class SkeletonArcher extends RangedAttackEnemy {
     ATTACK_COOLDOWN_MILLISECONDS = 3000;
     aggroRange = 400;
-    shotArrows = [];
 
     constructor(name, positionX, positionY, targetEntity) {
         const stats = new Stats(20, 10, 5, 20, 100, 300);
@@ -49,7 +48,6 @@ class SkeletonArcher extends Enemy {
     update(elapsedMilliseconds) {
         this.currentDirection = this.getDirectionToTarget();
         super.update(elapsedMilliseconds);
-        this.shotArrows.forEach(arrow => arrow.update(elapsedMilliseconds));
 
         if (!this.checkIsDead()) {
             if (!this.targetEntity.checkIsDead() && this.checkTargetIsWithinAggroRange() && this.checkCanAttack()) {
@@ -66,18 +64,8 @@ class SkeletonArcher extends Enemy {
         }
     }
 
-    draw(ctx) {
-        this.shotArrows.forEach(arrow => arrow.draw(ctx));
-        super.draw(ctx);
-    }
-
     shootArrow() {
         const startHeight = this.hitbox.bottomLeftPoint.y - 72;
-        this.shotArrows.push(new Arrow(this.positionX, startHeight, "assets/img/enemies/Skeleton_Archer/Arrow.png", this.currentDirection, this.showDebugBoxes));
-    }
-
-    deleteArrow(arrow) {
-        const arrowIndex = this.shotArrows.indexOf(arrow);
-        this.shotArrows.splice(arrowIndex, 1);
+        super.shootProjectile(new Arrow(this.positionX, startHeight, "assets/img/enemies/Skeleton_Archer/Arrow.png", this.currentDirection, this.showDebugBoxes));
     }
 }

@@ -154,17 +154,17 @@ class World {
     updateEnemy(enemy, elapsedMilliseconds) {
         enemy.update(elapsedMilliseconds)
 
-        if (enemy instanceof (SkeletonArcher)) {
+        if (enemy instanceof (RangedAttackEnemy)) {
             this.cleanUpEnemyProjectiles(enemy);
         }
     }
 
     cleanUpEnemyProjectiles(enemy) {
-        for (const projectile of enemy.shotArrows) {
+        for (const projectile of enemy.shotProjectiles) {
             if (projectile.direction == DIRECTIONS.LEFT && projectile.hitbox.bottomRightPoint.x < 0 ||
                 projectile.direction == DIRECTIONS.RIGHT && projectile.hitbox.bottomLeftPoint.x > this.LEVEL_WIDTH ||
                 projectile.positionY > this.GAME_CANVAS_HEIGHT) {
-                enemy.deleteArrow(projectile);
+                enemy.deleteProjectile(projectile);
             }
         }
     }
@@ -231,24 +231,24 @@ class World {
             this.handleAttack(enemy, this.playerCharacter);
         }
 
-        if (enemy instanceof (SkeletonArcher)) {
-            for (const arrow of enemy.shotArrows) {
-                if (!arrow.wasBlocked && this.playerCharacter.collidesWith(arrow.hitbox)) {
+        if (enemy instanceof (RangedAttackEnemy)) {
+            for (const projectile of enemy.shotProjectiles) {
+                if (!projectile.wasBlocked && this.playerCharacter.collidesWith(projectile.hitbox)) {
                     if (this.playerCharacter.checkBlocks()) {
-                        this.blockArrow(arrow);
+                        this.blockProjectile(projectile);
                     }
                     else {
-                        this.playerCharacter.takeDamage(arrow.DAMAGE);
-                        enemy.deleteArrow(arrow);
+                        this.playerCharacter.takeDamage(projectile.DAMAGE);
+                        enemy.deleteProjectile(projectile);
                     }
                 }
             }
         }
     }
 
-    blockArrow(arrow) {
-        arrow.wasBlocked = true;
-        const arrowBlockedAudioPlayer = new AudioPlayer();
+    blockProjectile(projectile) {
+        projectile.wasBlocked = true;
+        const projectileBlockedAudioPlayer = new AudioPlayer();
         const randomNumber = Math.floor(Math.random() * 101);
         let blockSoundFilePath;
 
@@ -260,7 +260,7 @@ class World {
             blockSoundFilePath = "assets/sounds/sword_hits_and_blocks/sword_blocked_3.wav";
         }
 
-        arrowBlockedAudioPlayer.play(blockSoundFilePath, Config.effectsVolume, false);
+        projectileBlockedAudioPlayer.play(blockSoundFilePath, Config.effectsVolume, false);
     }
 
     handleAttack(attacker, opponent) {

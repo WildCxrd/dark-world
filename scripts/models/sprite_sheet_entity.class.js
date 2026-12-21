@@ -225,11 +225,11 @@ class SpriteSheetEntity extends MovableObject {
         }
     }
 
-    collidesWith(entity) {
-        return this.hitbox.bottomLeftPoint.x < entity.hitbox.bottomRightPoint.x &&
-            this.hitbox.bottomRightPoint.x > entity.hitbox.bottomLeftPoint.x &&
-            this.hitbox.upperLeftPoint.y < entity.hitbox.bottomLeftPoint.y &&
-            this.hitbox.bottomLeftPoint.y > entity.hitbox.upperLeftPoint.y;
+    collidesWith(hitbox) {
+        return this.hitbox.bottomLeftPoint.x < hitbox.bottomRightPoint.x &&
+            this.hitbox.bottomRightPoint.x > hitbox.bottomLeftPoint.x &&
+            this.hitbox.upperLeftPoint.y < hitbox.bottomLeftPoint.y &&
+            this.hitbox.bottomLeftPoint.y > hitbox.upperLeftPoint.y;
     }
 
     checkCanTakeDamage() {

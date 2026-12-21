@@ -135,7 +135,7 @@ class World {
 
     update(elapsedMilliseconds) {
         this.playerCharacter.update(elapsedMilliseconds, this.keyboard, this.gameEndingIsHandled, this.GROUND_LINE_POSITION_Y, this.GRAVITY_ACCELERATION);
-        this.enemies.forEach(enemy => enemy.update(elapsedMilliseconds)); // TODO delete enemy projectiles if they left the level
+        this.enemies.forEach(enemy => this.updateEnemy(enemy, elapsedMilliseconds));
         this.boss?.update(elapsedMilliseconds, this.GROUND_LINE_POSITION_Y, this.GRAVITY_ACCELERATION);
         this.flyingDecoEntities.forEach(entity => {
             if (entity.positionX < 0) {
@@ -149,6 +149,18 @@ class World {
         });
 
         this.checkCollision();
+    }
+
+    updateEnemy(enemy, elapsedMilliseconds) {
+        enemy.update(elapsedMilliseconds)
+
+        // if (enemy instanceof (SkeletonArcher)) {
+        //     for (const arrow of enemy.shotArrows) {
+        //         if (arrow.positionX < this.LEVEL_WIDTH || arrow.positionX > this.LEVEL_WIDTH) {
+        //             enemy.deleteArrow(arrow);
+        //         }
+        //     }
+        // }
     }
 
     renderGame() {
@@ -198,15 +210,34 @@ class World {
 
     checkCollision() {
         this.enemies.forEach(enemy => {
-            if (!enemy.checkIsDead()) {
-                this.handleAttack(this.playerCharacter, enemy);
-                this.handleAttack(enemy, this.playerCharacter);
-            }
+            this.checkEnemyCollision(enemy);
         });
 
         if (this.boss != null && !this.boss.checkIsDead()) {
             this.handleAttack(this.playerCharacter, this.boss);
             this.handleAttack(this.boss, this.playerCharacter);
+        }
+    }
+
+    checkEnemyCollision(enemy) {
+        if (!enemy.checkIsDead()) {
+            this.handleAttack(this.playerCharacter, enemy);
+            this.handleAttack(enemy, this.playerCharacter);
+        }
+
+        if (enemy instanceof (SkeletonArcher)) {
+            for (const arrow of enemy.shotArrows) {
+                if (this.playerCharacter.collidesWith(arrow.hitbox)) {
+                    if (this.playerCharacter.checkBlocks()) {
+
+                    }
+                    else {
+                        this.playerCharacter.takeDamage(arrow.DAMAGE);
+                    }
+
+                    enemy.deleteArrow(arrow);
+                }
+            }
         }
     }
 

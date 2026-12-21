@@ -56,6 +56,11 @@ function toggleDebugRectangles() {
     world.playerCharacter.toggleDebugRectangles();
     world.enemies.forEach(enemy => {
         enemy.toggleDebugRectangles();
+        if (enemy instanceof(SkeletonArcher)) {
+            enemy.shotArrows.forEach(arrow => {
+                arrow.toggleDebugRectangles();
+            });
+        }
     });
     world.boss?.toggleDebugRectangles();
 }

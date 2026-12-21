@@ -75,4 +75,9 @@ class SkeletonArcher extends Enemy {
         const startHeight = this.hitbox.bottomLeftPoint.y - 72;
         this.shotArrows.push(new Arrow(this.positionX, startHeight, "assets/img/enemies/Skeleton_Archer/Arrow.png", this.currentDirection));
     }
+
+    deleteArrow(arrow) {
+        const arrowIndex = this.shotArrows.indexOf(arrow);
+        this.shotArrows.splice(arrowIndex, 1);
+    }
 }

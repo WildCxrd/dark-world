@@ -244,7 +244,7 @@ class World {
     checkEnemyCollision(enemy) {
         if (enemy != null && enemy instanceof (Enemy)) {
             if (!enemy.checkIsDead()) {
-                if (enemy.collidesWith(this.playerCharacter.hitbox)) {
+                if (enemy.collidesWith(this.playerCharacter.hitbox) && this.playerCharacter.checkCanTakeDamage()) {
                     this.playerCharacterCollisionTimer = 0;
                     this.playerCharacter.takeDamage(enemy.stats.attack);
                 }

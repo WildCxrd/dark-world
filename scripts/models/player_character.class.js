@@ -6,8 +6,8 @@ class PlayerCharacter extends SpriteSheetEntity {
     attackBadge;
     defenseBadge;
 
-    invincibilityMillisecondsAfterDamage = 2000;
-    invincibilityTimer = this.invincibilityMillisecondsAfterDamage;
+    invincibilityMillisecondsBeforePlayerCanTakeNewDamage = 2000;
+    invincibilityTimer = this.invincibilityMillisecondsBeforePlayerCanTakeNewDamage;
     invincibilityBlinkIntervalMilliseconds = 100;
 
     constructor(name, positionX, positionY, entityHeight, entityWidth) {
@@ -118,8 +118,12 @@ class PlayerCharacter extends SpriteSheetEntity {
         this.defenseBadge.draw(context);
     }
 
+    checkCanTakeDamage() {
+        return super.checkCanTakeDamage() && this.invincibilityTimer > this.invincibilityMillisecondsBeforePlayerCanTakeNewDamage;
+    }
+
     takeDamage(damageValue) {
-        if (this.invincibilityTimer > this.invincibilityMillisecondsAfterDamage) {
+        if (this.invincibilityTimer > this.invincibilityMillisecondsBeforePlayerCanTakeNewDamage) {
             this.invincibilityTimer = 0;
             super.takeDamage(damageValue);
         }
@@ -128,7 +132,7 @@ class PlayerCharacter extends SpriteSheetEntity {
     drawSpriteSheetImage(ctx, frameWidth, frameHeight) {
         const sx = this.currentAnimation.calculateCurrentFrameX();
         const dx = -this.currentAnimation.anchorX;
-        const isInvincible = this.invincibilityTimer <= this.invincibilityMillisecondsAfterDamage;
+        const isInvincible = this.invincibilityTimer <= this.invincibilityMillisecondsBeforePlayerCanTakeNewDamage;
         const blinkOn = isInvincible && Math.floor(this.invincibilityTimer / this.invincibilityBlinkIntervalMilliseconds) % 2 === 0;
 
         if (blinkOn) {

@@ -143,10 +143,10 @@ class World {
     ensureEntityDoesNotLeaveLevelBoundaries(entity) {
         if (entity != null) {
             if (entity.currentDirection == DIRECTIONS.LEFT && entity.hitbox.bottomLeftPoint.x <= 0) {
-                entity.positionX = entity.hitbox.bottomLeftPoint.x + (entity.width / 2);
+                entity.positionX = (entity.width / 2);
             }
             else if (entity.currentDirection == DIRECTIONS.RIGHT && entity.hitbox.bottomRightPoint.x >= this.LEVEL_WIDTH) {
-                entity.positionX = entity.hitbox.bottomRightPoint.x - (entity.width / 2);
+                entity.positionX = this.LEVEL_WIDTH - (entity.width / 2);
             }
         }
     }

@@ -3,3 +3,5 @@
 - BUG: Springt man nach dem Angreifen, spielt die Sprunganimation nicht.
 
 - BUG: Positioniert man sich leicht hinter einem Feind, dreht sich dieser nicht um und greift weiterhin die falsche Richtung im Nahkampf an.
+
+- Sollte man sich bewegen können, wenn man Schaden erlitten hat? Zumindest nicht solange die Animation spielt?

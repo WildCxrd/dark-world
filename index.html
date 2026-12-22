@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="styles/standard.css">
     <link rel="stylesheet" href="styles/styles.css">
     <link rel="stylesheet" href="styles/fonts.css">
+    <link rel="stylesheet" href="styles/menu.css">
 
     <script src="scripts/enums/animation_types.enum.js"></script>
     <script src="scripts/enums/directions.enum.js"></script>
@@ -43,6 +44,7 @@
     <script src="scripts/models/projectile.class.js"></script>
     <script src="scripts/models/arrow.class.js"></script>
     <script src="scripts/models/keyboard.class.js"></script>
+    <script src="scripts/models/slider.class.js"></script>
 
     <script src="scripts/items/itemBase.class.js"></script>
     <script src="scripts/items/helmetItem.class.js"></script>
@@ -53,6 +55,7 @@
     <script src="scripts/status/statusBadge.class.js"></script>
     <script src="scripts/status/cooldownStatusBadge.class.js"></script>
 
+    <script src="scripts/options.js"></script>
     <script src="scripts/game.js"></script>
 </head>
 
@@ -60,7 +63,6 @@
     <header class="title_header">
         <h1 class="title">Dark World</h1>
     </header>
-
 
     <section class="game_section">
         <canvas id="gameCanvas" class="game_canvas">
@@ -71,9 +73,54 @@
         </canvas>
 
         <div id="menuOverlay" class="menu_overlay">
-            <button class="menu_button" onclick="startGame()">
-                <h2>START</h2>
-            </button>
+            <div id="mainMenu">
+                <button class="menu_button" onclick="startGame()">
+                    <h2>START</h2>
+                </button>
+                <button class="menu_button" onclick="toggleOptions()">
+                    <h2>OPTIONS</h2>
+                </button>
+            </div>
+
+            <div id="optionsMenu">
+                <div class="menu_category">
+                    <h2>AUDIO</h2>
+                    <div class="slider_wrapper">
+                        <label id="effectsVolumeLabel" for="effectsVolumeSlider"></label>
+                        <input id="effectsVolumeSlider" type="range" min="0" max="100" value="50" class="slider">
+                        <p id="effectsVolumeText"></p>
+                    </div>
+
+                    <div class="slider_wrapper">
+                        <label id="footstepsVolumeLabel" for="footstepsVolumeSlider"></label>
+                        <input id="footstepsVolumeSlider" type="range" min="0" max="100" value="50" class="slider">
+                        <p id="footstepsVolumeText"></p>
+                    </div>
+
+                    <div class="slider_wrapper">
+                        <label id="voiceVolumeLabel" for="voiceVolumeSlider"></label>
+                        <input id="voiceVolumeSlider" type="range" min="0" max="100" value="50" class="slider">
+                        <p id="voiceVolumeText"></p>
+                    </div>
+
+                    <div class="slider_wrapper">
+                        <label id="musicVolumeLabel" for="musicVolumeSlider"></label>
+                        <input id="musicVolumeSlider" type="range" min="0" max="100" value="50" class="slider">
+                        <p id="musicVolumeText"></p>
+                    </div>
+                </div>
+
+                <div class="menu_category">
+                    <button class="menu_button" onclick="saveOptions()">
+                        <h2>SAVE</h2>
+                    </button>
+
+                    <button class="menu_button" onclick="toggleOptions()">
+                        <h2>RETURN</h2>
+                    </button>
+                </div>
+
+            </div>
         </div>
     </section>
 

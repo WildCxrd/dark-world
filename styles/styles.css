@@ -10,7 +10,7 @@ body {
         -1px 1px black;
 
     background-color: #05070a;
-    background-image: url("../assets/img/menu/dark_world_menu_bg.jpg");
+    background-image: url("../assets/img/menu/dark_world_page_bg.jpg");
     background-repeat: no-repeat;
     background-size: cover;
 
@@ -50,25 +50,6 @@ body {
     height: 800px;
 }
 
-.menu_overlay {
-    color: white;
-
-    position: absolute;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.menu_button {
-    all: unset;
-
-    width: 100px;
-
-    cursor: pointer;
-}
-
 .game_canvas {
     background-color: black;
     image-rendering: pixelated;
@@ -83,6 +64,8 @@ body {
 }
 
 .overlay_heading {
+    font-size: 4rem;
+
     display: none;
     position: absolute;
 }

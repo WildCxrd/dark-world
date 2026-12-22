@@ -1,0 +1,87 @@
+#mainMenu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#optionsMenu {
+    font-size: 2rem;
+
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+}
+
+.menu_overlay {
+    color: white;
+
+    background-color: #05070a;
+    background-image: url("../assets/img/menu/menu_bg.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu_category{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu_button {
+    all: unset;
+
+    width: fit-content;
+
+    font-size: 2rem;
+
+    cursor: pointer;
+}
+
+.slider_wrapper {
+    width: 400px;
+    font-size: 2rem;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 10px;
+}
+
+.slider_wrapper>label {
+    width: 140px;
+    text-align: right;
+}
+
+.slider_wrapper>p {
+    width: 50px;
+}
+
+.slider {
+    appearance: none;
+    width: 200px;
+    height: 12px;
+    border-radius: 5px;
+    background: #d3d3d3;
+    opacity: 0.7;
+    -webkit-transition: .2s;
+    transition: opacity .2s;
+}
+
+.slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 32px;
+    height: 32px;
+    background: url("../assets/img/menu/skull.png");
+    cursor: pointer;
+}

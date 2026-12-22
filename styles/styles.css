@@ -3,6 +3,11 @@ body {
 
     font-family: 'Uncial';
     color: darkred;
+    text-shadow:
+        1px 1px black,
+        -1px -1px black,
+        1px -1px black,
+        -1px 1px black;
 
     background-color: #05070a;
     background-image: url("../assets/img/menu/dark_world_menu_bg.jpg");

@@ -6,8 +6,9 @@ class PlayerCharacter extends SpriteSheetEntity {
     attackBadge;
     defenseBadge;
 
-    #invincibilityTimer = 0;
-    #invincibilityMillisecondsAfterDamage = 2000;
+    invincibilityMillisecondsAfterDamage = 2000;
+    invincibilityTimer = this.invincibilityMillisecondsAfterDamage;
+    invincibilityBlinkIntervalMilliseconds = 100;
 
     constructor(name, positionX, positionY, entityHeight, entityWidth) {
         const stats = new Stats(100, 10, 2, 50, 130, 290);
@@ -118,9 +119,42 @@ class PlayerCharacter extends SpriteSheetEntity {
     }
 
     takeDamage(damageValue) {
-        if (this.#invincibilityTimer > this.#invincibilityMillisecondsAfterDamage) {
-            this.#invincibilityTimer = 0;
+        if (this.invincibilityTimer > this.invincibilityMillisecondsAfterDamage) {
+            this.invincibilityTimer = 0;
             super.takeDamage(damageValue);
+        }
+    }
+
+    drawSpriteSheetImage(ctx, frameWidth, frameHeight) {
+        const sx = this.currentAnimation.calculateCurrentFrameX();
+        const dx = -this.currentAnimation.anchorX;
+        const isInvincible = this.invincibilityTimer <= this.invincibilityMillisecondsAfterDamage;
+        const blinkOn = isInvincible && Math.floor(this.invincibilityTimer / this.invincibilityBlinkIntervalMilliseconds) % 2 === 0;
+
+        if (blinkOn) {
+            const invincibilityCanvas = document.getElementById("invincibilityFrameCanvas");
+            const invincibilityCanvasCtx = invincibilityCanvas.getContext("2d");
+
+            invincibilityCanvas.width = frameWidth;
+            invincibilityCanvas.height = frameHeight;
+
+            invincibilityCanvasCtx.drawImage(
+                this.currentAnimation.spriteSheet,
+                sx, 0, frameWidth, frameHeight,
+                0, 0, frameWidth, frameHeight);
+
+            invincibilityCanvasCtx.globalCompositeOperation = "source-atop";
+            invincibilityCanvasCtx.fillStyle = "rgba(255, 255, 255, 0.2)";
+            invincibilityCanvasCtx.fillRect(0, 0, frameWidth, frameHeight);
+
+            invincibilityCanvasCtx.globalCompositeOperation = "source-over";
+
+            ctx.drawImage(invincibilityCanvas, dx, 0);
+        } else {
+            ctx.drawImage(
+                this.currentAnimation.spriteSheet,
+                sx, 0, frameWidth, frameHeight,
+                dx, 0, frameWidth, frameHeight);
         }
     }
 }

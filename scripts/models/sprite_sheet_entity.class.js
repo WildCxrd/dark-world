@@ -190,12 +190,7 @@ class SpriteSheetEntity extends MovableObject {
             ctx.save();
             ctx.translate(Math.round(this.positionX), Math.round(this.positionY));
             ctx.scale(this.currentDirection, 1);
-            ctx.drawImage(
-                this.currentAnimation.spriteSheet,
-                this.currentAnimation.calculateCurrentFrameX(), 0,
-                frameWidth, frameHeight,
-                -this.currentAnimation.anchorX, 0,
-                frameWidth, frameHeight);
+            this.drawSpriteSheetImage(ctx, frameWidth, frameHeight);
 
             if (this.showDebugBoxes) {
                 ctx.strokeStyle = "orange";
@@ -207,6 +202,15 @@ class SpriteSheetEntity extends MovableObject {
                 this.drawDebugBoxes(ctx);
             }
         }
+    }
+
+    drawSpriteSheetImage(ctx, frameWidth, frameHeight) {
+        ctx.drawImage(
+            this.currentAnimation.spriteSheet,
+            this.currentAnimation.calculateCurrentFrameX(), 0,
+            frameWidth, frameHeight,
+            -this.currentAnimation.anchorX, 0,
+            frameWidth, frameHeight);
     }
 
     drawDebugBoxes(ctx) {

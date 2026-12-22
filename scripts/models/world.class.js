@@ -242,12 +242,12 @@ class World {
 
     checkEnemyCollision(enemy) {
         if (enemy != null && enemy instanceof (Enemy)) {
-            if (enemy.collidesWith(this.playerCharacter.hitbox)) {
-                this.playerCharacterCollisionTimer = 0;
-                this.playerCharacter.takeDamage(enemy.stats.attack);
-            }
-
             if (!enemy.checkIsDead()) {
+                if (enemy.collidesWith(this.playerCharacter.hitbox)) {
+                    this.playerCharacterCollisionTimer = 0;
+                    this.playerCharacter.takeDamage(enemy.stats.attack);
+                }
+
                 this.handleAttack(this.playerCharacter, enemy);
                 this.handleAttack(enemy, this.playerCharacter);
             }

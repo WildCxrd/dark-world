@@ -2,9 +2,11 @@ class SkeletonArcher extends RangedAttackEnemy {
     ATTACK_COOLDOWN_MILLISECONDS = 3000;
     aggroRange = 400;
 
-    constructor(name, positionX, positionY, targetEntity) {
+    constructor(name, positionX, positionY, targetEntity, droppableItems = []) {
         const stats = new Stats(20, 10, 5, 20, 100, 300);
         super(name, positionX, positionY, 65, 40, stats, targetEntity);
+        
+        this.droppableItems = droppableItems;
 
         this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/enemies/Skeleton_Archer/Idle.png", 7, 60, true),
             new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/enemies/Skeleton_Archer/Walk.png", 8, 60, true, 1000,

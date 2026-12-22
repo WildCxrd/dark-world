@@ -20,8 +20,8 @@ class World {
     cameraSpeedInPixelsPerFrame = 4;
 
     playerCharacter = new PlayerCharacter("The Forgotten One", 0, this.GROUND_LINE_POSITION_Y, 65, 30);
-    enemies = [new SkeletonWarrior("Skeleton warrior #1", 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter),
-    new SkeletonArcher("Skeleton archer #1", 800, this.GROUND_LINE_POSITION_Y, this.playerCharacter)];
+    enemies = [new SkeletonWarrior("Skeleton warrior #1", 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HelmetItem(0, 0)]),
+    new SkeletonArcher("Skeleton archer #1", 800, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new SwordItem(0, 0)])];
     boss;
 
     backgroundObjects = [new SingleImageEntity(0, 0, "assets/img/background/Battleground1/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
@@ -48,8 +48,7 @@ class World {
     new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 20, this.GROUND_LINE_POSITION_Y, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
     new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 200, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
 
-    items = [new HelmetItem(300, 100),
-    new SwordItem(200, this.GROUND_LINE_POSITION_Y)];
+    items = [new SwordItem(350, this.GROUND_LINE_POSITION_Y)];
 
     flyingDecoEntities = [];
     spawnFlyingDecoEntitiesInterval;
@@ -309,10 +308,26 @@ class World {
                 }
                 else {
                     opponent.takeDamage(attacker.stats.attack);
+
+                    if (opponent.checkIsDead()) {
+                        this.dropEntityItems(opponent);
+                    }
                 }
 
                 attacker.currentAttackHandled = true;
             }
+        }
+    }
+
+    dropEntityItems(entity) {
+        if (entity.droppableItems != null && entity.droppableItems.length > 0) {
+            const entityCenterPoint = entity.hitbox.calculateCenterPoint();
+            entity.droppableItems.forEach(item => {
+                const dropPoint = new Point(entityCenterPoint.x - item.width / 2, entityCenterPoint.y - item.height / 2);
+                item.positionX = dropPoint.x;
+                item.positionY = dropPoint.y;
+                this.items.push(item);
+            });
         }
     }
 

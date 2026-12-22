@@ -18,6 +18,8 @@ class SpriteSheetEntity extends MovableObject {
     useRunSpeedForJumping = false;
     currentJumpSpeedInPixelsPerSecond;
 
+    droppableItems = [];
+
     showDebugBoxes = false;
 
     constructor(name, positionX, positionY, height, width, stats) {
@@ -208,10 +210,6 @@ class SpriteSheetEntity extends MovableObject {
     }
 
     drawDebugBoxes(ctx) {
-        ctx.strokeStyle = "red";
-        ctx.strokeRect(this.hitbox.upperLeftPoint.x, this.hitbox.upperLeftPoint.y,
-            this.width, this.height);
-
         ctx.strokeStyle = "green";
         if (this.currentDirection == DIRECTIONS.LEFT) {
             ctx.strokeRect(this.hitbox.upperLeftPoint.x - this.stats.meleeAttackRange,
@@ -222,6 +220,10 @@ class SpriteSheetEntity extends MovableObject {
                 this.hitbox.upperLeftPoint.y,
                 this.width + this.stats.meleeAttackRange, this.height);
         }
+
+        ctx.strokeStyle = "red";
+        ctx.strokeRect(this.hitbox.upperLeftPoint.x, this.hitbox.upperLeftPoint.y,
+            this.width, this.height);
     }
 
     collidesWith(hitbox) {
@@ -283,13 +285,6 @@ class SpriteSheetEntity extends MovableObject {
             } else {
                 return meleeAttackPositionX > opponent.hitbox.bottomLeftPoint.x;
             }
-        }
-        return false;
-    }
-
-    checkShotHits(opponent) {
-        if (this.currentAnimation?.type == ANIMATION_TYPES.SHOOT) {
-            
         }
         return false;
     }

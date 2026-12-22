@@ -76,10 +76,11 @@ class World {
         this.uiCanvas.width = this.gameCanvas.width * this.UI_CANVAS_SCALE_FACTOR;
         this.uiCanvas.height = this.gameCanvas.height * this.UI_CANVAS_SCALE_FACTOR;
         this.uiCanvas.getContext("2d").scale(this.UI_CANVAS_SCALE_FACTOR, this.UI_CANVAS_SCALE_FACTOR);
+    }
 
+    start() {
         this.lastTime = performance.now();
         this.setSpawnFlyingDecoEntitiesInterval();
-
         this.runGameLoop();
     }
 

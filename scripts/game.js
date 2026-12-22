@@ -11,6 +11,12 @@ function init() {
     this.toggleDebugRectangles();
 }
 
+function startGame() {
+    const menuOverlay = document.getElementById("menuOverlay");
+    menuOverlay.style.display = "none";
+    world.start();
+}
+
 window.addEventListener("keydown", (event) => {
     setKeyboard(event.code, true);
 });

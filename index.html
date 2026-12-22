@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="styles/variables.css">
     <link rel="stylesheet" href="styles/standard.css">
     <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/fonts.css">
 
     <script src="scripts/enums/animation_types.enum.js"></script>
     <script src="scripts/enums/directions.enum.js"></script>
@@ -56,8 +57,10 @@
 </head>
 
 <body onload="init()">
+    <header class="title_header">
+        <h1 class="title">Dark World</h1>
+    </header>
 
-    <h1>Dark World</h1>
 
     <section class="game_section">
         <canvas id="gameCanvas" class="game_canvas">
@@ -66,6 +69,12 @@
         </canvas>
         <canvas id="invincibilityFrameCanvas" style="display: none;">
         </canvas>
+
+        <div id="menuOverlay" class="menu_overlay">
+            <button class="menu_button" onclick="startGame()">
+                <h2>START</h2>
+            </button>
+        </div>
     </section>
 
     <h2 id="wonText" class="overlay_heading">You have survived</h2>

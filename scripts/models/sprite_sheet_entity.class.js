@@ -301,6 +301,14 @@ class SpriteSheetEntity extends MovableObject {
         return this.animationPool.find(a => a.type == animationType);
     }
 
+    getDirectionToEntity(entity) {
+        if (entity.positionX <= this.positionX) {
+            return DIRECTIONS.LEFT;
+        } else {
+            return DIRECTIONS.RIGHT;
+        }
+    }
+
     toggleDebugRectangles() {
         this.showDebugBoxes = !this.showDebugBoxes;
     }

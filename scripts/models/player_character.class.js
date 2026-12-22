@@ -6,6 +6,9 @@ class PlayerCharacter extends SpriteSheetEntity {
     attackBadge;
     defenseBadge;
 
+    #invincibilityTimer = 0;
+    #invincibilityMillisecondsAfterDamage = 2000;
+
     constructor(name, positionX, positionY, entityHeight, entityWidth) {
         const stats = new Stats(100, 10, 2, 50, 130, 290);
         super(name, positionX, positionY, entityHeight, entityWidth, stats);
@@ -71,6 +74,7 @@ class PlayerCharacter extends SpriteSheetEntity {
     }
 
     update(elapsedMilliseconds, keyboard, gameEndingIsHandled, groundLinePositionY, gravityAcceleration) {
+        this.invincibilityTimer += elapsedMilliseconds;
         super.update(elapsedMilliseconds);
 
         this.healthBar.currentValue = this.stats.currentHealth;
@@ -111,5 +115,12 @@ class PlayerCharacter extends SpriteSheetEntity {
         this.healthBar.draw(context);
         this.attackBadge.draw(context);
         this.defenseBadge.draw(context);
+    }
+
+    takeDamage(damageValue) {
+        if (this.#invincibilityTimer > this.#invincibilityMillisecondsAfterDamage) {
+            this.#invincibilityTimer = 0;
+            super.takeDamage(damageValue);
+        }
     }
 }

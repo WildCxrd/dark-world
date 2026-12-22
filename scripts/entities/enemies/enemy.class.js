@@ -36,11 +36,7 @@ class Enemy extends SpriteSheetEntity {
     }
 
     getDirectionToTarget() {
-        if (this.targetEntity.positionX <= this.positionX) {
-            return DIRECTIONS.LEFT;
-        } else {
-            return DIRECTIONS.RIGHT;
-        }
+        return super.getDirectionToEntity(this.targetEntity);
     }
 
     checkTargetIsWithinAggroRange() {

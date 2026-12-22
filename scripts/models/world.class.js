@@ -237,32 +237,22 @@ class World {
     checkCollision() {
         this.enemies.forEach(enemy => this.checkEnemyCollision(enemy));
         this.items.forEach(item => this.checkItemCollision(item));
-
-        if (this.boss != null && !this.boss.checkIsDead()) {
-            this.handleAttack(this.playerCharacter, this.boss);
-            this.handleAttack(this.boss, this.playerCharacter);
-        }
+        this.checkEnemyCollision(this.boss);
     }
 
     checkEnemyCollision(enemy) {
-        if (!enemy.checkIsDead()) {
-            this.handleAttack(this.playerCharacter, enemy);
-            this.handleAttack(enemy, this.playerCharacter);
-        }
-
-        if (enemy instanceof (RangedAttackEnemy)) {
-            for (const projectile of enemy.shotProjectiles) {
-                if (!projectile.wasBlocked && this.playerCharacter.collidesWith(projectile.hitbox)) {
-                    if (this.playerCharacter.checkBlocks()) {
-                        this.blockProjectile(projectile);
-                    }
-                    else {
-                        this.projectileHits();
-                        this.playerCharacter.takeDamage(projectile.DAMAGE);
-                        enemy.deleteProjectile(projectile);
-                    }
-                }
+        if (enemy != null && enemy instanceof (Enemy)) {
+            if (enemy.collidesWith(this.playerCharacter.hitbox)) {
+                this.playerCharacterCollisionTimer = 0;
+                this.playerCharacter.takeDamage(enemy.stats.attack);
             }
+
+            if (!enemy.checkIsDead()) {
+                this.handleAttack(this.playerCharacter, enemy);
+                this.handleAttack(enemy, this.playerCharacter);
+            }
+
+            this.checkProjectilesCollision(enemy);
         }
     }
 
@@ -280,6 +270,23 @@ class World {
 
             const itemIndex = this.items.indexOf(item);
             this.items.splice(itemIndex, 1);
+        }
+    }
+
+    checkProjectilesCollision(enemy) {
+        if (enemy != null && enemy instanceof (RangedAttackEnemy)) {
+            for (const projectile of enemy.shotProjectiles) {
+                if (!projectile.wasBlocked && this.playerCharacter.collidesWith(projectile.hitbox)) {
+                    if (this.playerCharacter.checkBlocks()) {
+                        this.blockProjectile(projectile);
+                    }
+                    else {
+                        this.projectileHits();
+                        this.playerCharacter.takeDamage(projectile.DAMAGE);
+                        enemy.deleteProjectile(projectile);
+                    }
+                }
+            }
         }
     }
 

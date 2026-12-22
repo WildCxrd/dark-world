@@ -7,7 +7,7 @@ class SkeletonWarrior extends Enemy {
 
         this.droppableItems = droppableItems;
 
-        this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/enemies/Skeleton_Warrior/Idle.png", 7, 60, true),
+        this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/enemies/Skeleton_Warrior/idle.png", 7, 60, true),
             new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/enemies/Skeleton_Warrior/walk.png", 7, 60, true, 1000,
                 new SpecificFrameAnimationAudioPlayer(
                     ["assets/sounds/Footsteps/Stone/stone_walk_1.wav",
@@ -16,14 +16,6 @@ class SkeletonWarrior extends Enemy {
                         "assets/sounds/Footsteps/Stone/stone_walk_4.wav",
                         "assets/sounds/Footsteps/Stone/stone_walk_5.wav"
                     ], true, 4)),
-            new SpriteSheetAnimation(ANIMATION_TYPES.RUN, "assets/img/enemies/Skeleton_Warrior/run.png", 8, 60, true, 1000,
-                new SpecificFrameAnimationAudioPlayer(
-                    ["assets/sounds/Footsteps/Stone/stone_run_1.wav",
-                        "assets/sounds/Footsteps/Stone/stone_run_2.wav",
-                        "assets/sounds/Footsteps/Stone/stone_run_3.wav",
-                        "assets/sounds/Footsteps/Stone/stone_run_4.wav",
-                        "assets/sounds/Footsteps/Stone/stone_run_5.wav"
-                    ], true, 4)),
             new SpriteSheetAnimation(ANIMATION_TYPES.ATTACK, "assets/img/enemies/Skeleton_Warrior/attack_1.png", 5, 60, false, 500,
                 new StartFrameAnimationAudioPlayer(
                     ["assets/sounds/sword_hits_and_blocks/sword_attack_1.wav",
@@ -31,7 +23,6 @@ class SkeletonWarrior extends Enemy {
                         "assets/sounds/sword_hits_and_blocks/sword_attack_3.wav"
                     ], true, 0),
                 new GenericRange(4, 5)),
-            new SpriteSheetAnimation(ANIMATION_TYPES.BLOCK, "assets/img/enemies/Skeleton_Warrior/protect.png", 1, 60),
             new SpriteSheetAnimation(ANIMATION_TYPES.HURT, "assets/img/enemies/Skeleton_Warrior/hurt.png", 2, 60, false, 255,
                 new StartFrameAnimationAudioPlayer(
                     ["assets/sounds/hurt/bone_break_1.mp3",

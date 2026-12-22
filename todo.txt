@@ -7,3 +7,5 @@
 - Sollte man sich bewegen können, wenn man Schaden erlitten hat? Zumindest nicht solange die Animation spielt?
 
 - Wenn Skelette verletzt werden verursachen sie ein Knochenknacken. Dieses läuft unter "voiceVolume", weil die Animation vorgibt, das es "gesagt" wird. Ändern? Lieber Schrei abspielen und das Knochenknacken on hit?
+
+- Es gibt eine extra DEFEND Animation für den Knight! Einbauen!

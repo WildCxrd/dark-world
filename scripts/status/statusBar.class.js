@@ -23,11 +23,11 @@ class StatusBar extends StatusElementBase {
     }
 
     drawBorder(context) {
-        const halfFrameBorderWidth = this.frameBorder / 2;
+        const halfFrameBorderWidth = this.cooldownBorderWidth / 2;
 
-        context.fillStyle = this.borderColor;
+        context.fillStyle = this.cooldownBorderColor;
         context.beginPath();
-        context.roundRect(this.positionX - halfFrameBorderWidth, this.positionY - halfFrameBorderWidth, this.width + this.frameBorder, this.height + this.frameBorder, this.radius);
+        context.roundRect(this.positionX - halfFrameBorderWidth, this.positionY - halfFrameBorderWidth, this.width + this.cooldownBorderWidth, this.height + this.cooldownBorderWidth, this.radius);
         context.fill();
     }
 
@@ -52,10 +52,10 @@ class StatusBar extends StatusElementBase {
             context.textAlign = this.labelTextAlign;
 
             if (this.labelTextAlign == "center") {
-                context.fillText(this.label, this.positionX + (this.width / 2), this.positionY - this.frameBorder - this.labelOffset);
+                context.fillText(this.label, this.positionX + (this.width / 2), this.positionY - this.cooldownBorderWidth - this.labelOffset);
             }
             else {
-                context.fillText(this.label, this.positionX, this.positionY - this.frameBorder - this.labelOffset);
+                context.fillText(this.label, this.positionX, this.positionY - this.cooldownBorderWidth - this.labelOffset);
             }
         }
     }
@@ -67,10 +67,6 @@ class StatusBar extends StatusElementBase {
         context.textAlign = "center";
         context.textBaseline = "middle";
         context.fillText(valuesText, this.positionX + this.width / 2, this.positionY + this.height / 2);
-    }
-
-    getFont() {
-        return `${this.fontWeight} ${this.fontSize}px ${this.fontFamily}`;
     }
 
     calculateCurrentValueWidth() {

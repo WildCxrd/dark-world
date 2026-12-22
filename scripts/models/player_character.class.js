@@ -12,7 +12,7 @@ class PlayerCharacter extends SpriteSheetEntity {
 
         this.healthBar = new StatusBar(this.stats.maxHealth, 6, 100, 10, 15, "darkRed", "HP");
         const statBadgesPositionY = this.healthBar.positionY + this.healthBar.height + this.STAT_BADGES_GAP;
-        this.attackBadge = new StatusBadge("assets/img/items/sword.png", 12, 12, this.stats.attack, 10, statBadgesPositionY, 24, 12);
+        this.attackBadge = new CooldownStatusBadge("assets/img/items/sword.png", 12, 12, this.stats.attack, 10, statBadgesPositionY, 24, 12, this.ATTACK_COOLDOWN_MILLISECONDS);
         const defenseBadgePositionX = this.attackBadge.positionX + this.attackBadge.width + this.STAT_BADGES_GAP;
         this.defenseBadge = new StatusBadge("assets/img/items/helmet.png", 12, 12, this.stats.defense, defenseBadgePositionX, statBadgesPositionY, 24, 12);
 
@@ -75,6 +75,7 @@ class PlayerCharacter extends SpriteSheetEntity {
 
         this.healthBar.currentValue = this.stats.currentHealth;
         this.attackBadge.currentValue = this.stats.attack;
+        this.attackBadge.cooldownTimerRemainingValue = this.attackCooldownRemaining;
         this.defenseBadge.currentValue = this.stats.defense;
 
         if (gameEndingIsHandled && !this.checkIsDead()) {

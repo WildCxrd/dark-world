@@ -9,8 +9,8 @@ class StatusElementBase {
     fontWeight = "bold";
     fontFamily = "system-ui";
 
-    frameBorder = 2;
-    borderColor = "black";
+    cooldownBorderWidth = 2;
+    cooldownBorderColor = "black";
 
     radius = 2;
 
@@ -20,5 +20,9 @@ class StatusElementBase {
         this.positionX = positionX;
         this.positionY = positionY;
         this.currentValue = currentValue;
+    }
+
+    getFont() {
+        return `${this.fontWeight} ${this.fontSize}px ${this.fontFamily}`;
     }
 }

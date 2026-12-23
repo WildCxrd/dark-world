@@ -6,11 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dark World</title>
 
+    <link rel="shortcut icon" href="assets/img/menu/skull.png" type="image/x-icon">
+
     <link rel="stylesheet" href="styles/variables.css">
     <link rel="stylesheet" href="styles/standard.css">
     <link rel="stylesheet" href="styles/styles.css">
     <link rel="stylesheet" href="styles/fonts.css">
     <link rel="stylesheet" href="styles/menu.css">
+    <link rel="stylesheet" href="styles/scrollbar.css">
 
     <script src="scripts/enums/animation_types.enum.js"></script>
     <script src="scripts/enums/directions.enum.js"></script>
@@ -80,6 +83,12 @@
                 <button class="menu_button" onclick="toggleOptions()">
                     <h2>OPTIONS</h2>
                 </button>
+                <button class="menu_button" onclick="toggleControls()">
+                    <h2>CONTROLS</h2>
+                </button>
+                <button class="menu_button" onclick="toggleHowToPlay()">
+                    <h2>HOW TO PLAY</h2>
+                </button>
             </div>
 
             <div id="optionsMenu">
@@ -114,12 +123,119 @@
                     <button class="menu_button" onclick="saveOptions()">
                         <h2>SAVE</h2>
                     </button>
-
                     <button class="menu_button" onclick="toggleOptions()">
                         <h2>RETURN</h2>
                     </button>
                 </div>
+            </div>
 
+            <div id="controlsMenu">
+                <div class="menu_category">
+                    <h2>CONTROLS</h2>
+
+                    <div class="explanation">
+                        <div class="images_wrapper">
+                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/A.png" alt="A pixalated A key.">
+                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/D.png" alt="A pixalated D key.">
+                            <p>/</p>
+                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/ARROWLEFT.png"
+                                alt="A pixalated arrow left key.">
+                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/ARROWRIGHT.png"
+                                alt="A pixalated arrow right key.">
+                        </div>
+                        <p>Walk</p>
+                    </div>
+
+                    <div class="explanation">
+                        <div class="images_wrapper">
+                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/W.png" alt="A pixalated W key.">
+                            <p>/</p>
+                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/ARROWUP.png"
+                                alt="A pixalated arrow up key.">
+                        </div>
+                        <p>Jump (along set course)</p>
+                    </div>
+
+                    <div class="explanation">
+                        <div class="images_wrapper">
+                            <p>(hold)</p>
+                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/SHIFT.png"
+                                alt="A pixalated shift key.">
+                        </div>
+                        <p>Run</p>
+                    </div>
+
+                    <div class="explanation">
+                        <div class="images_wrapper">
+                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/SPACE.png"
+                                alt="A pixalated space key.">
+                        </div>
+                        <p>Attack (possible while running)</p>
+                    </div>
+
+                    <div class="explanation">
+                        <div class="images_wrapper">
+                            <p>(hold)</p>
+                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/Q.png" alt="A pixalated Q key.">
+                        </div>
+                        <p>Block</p>
+                    </div>
+                </div>
+
+                <div class="menu_category">
+                    <button class="menu_button" onclick="toggleControls()">
+                        <h2>RETURN</h2>
+                    </button>
+                </div>
+            </div>
+
+            <div id="howToPlayMenu">
+                <div class="menu_category">
+                    <h2>GOAL</h2>
+                    <p>Defeat all of the Beast's minions to lure it out of its hiding place.</p>
+                    <p> Then, if you can, defeat it...</p>
+                </div>
+
+                <div class="menu_category">
+                    <h2>STATS</h2>
+                    <div class="explanation ui_explanation">
+                        <div class="images_wrapper ui_images_wrapper">
+                            <img src="assets/img/items/sword.png" alt="A pixalated sword.">
+                            <p>10</p>
+                        </div>
+                        <p>The sword icon in the top right corner indicates the amount of damage you deal per attack.
+                            After each attack, you must wait for the cooldown to end before you can attack again. Look
+                            for the white border around the icon.</p>
+                    </div>
+                    <div class="explanation ui_explanation">
+                        <div class="images_wrapper ui_images_wrapper">
+                            <img src="assets/img/items/helmet.png" alt="A pixalated helmet.">
+                            <p>2</p>
+                        </div>
+                        <p>The helmet icon in the top right corner indicates the amount of defense you subtract from
+                            every damage you take.</p>
+                    </div>
+                    <div class="explanation ui_explanation">
+                        <p><strong>Collect the corresponsing items to increase your stats.</strong> Some items
+                            are located within the
+                            world, some are dropped by defeated enemies.</p>
+                    </div>
+                </div>
+
+                <div class="menu_category">
+                    <h2>TIPS</h2>
+                    <p>You don't just take damage from enemy attacks. Even touching enemies deals damage to you.</p>
+                    <p>After taking damage, you are invincible for a short time, indicated by your flashing character.
+                    </p>
+                    <p>Use your block to repell enemy attacks and projectiles.</p>
+                    <p>Blocking melee attacks stuns the enemy for a short time.</p>
+                </div>
+
+                <div class="menu_category">
+                    <button class="menu_button" onclick="toggleHowToPlay()">
+                        <h2>RETURN</h2>
+                    </button>
+                </div>
             </div>
         </div>
     </section>

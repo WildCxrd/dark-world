@@ -1,3 +1,7 @@
 :root {
   --content-limitation-calculation: calc(50% - 720px);
+
+  --sb-track-color: #232E33;
+  --sb-thumb-color: grey;
+  --sb-size: 10px;
 }

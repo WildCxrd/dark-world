@@ -1,18 +1,28 @@
 #mainMenu {
+    width: 100%;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
-#optionsMenu {
+#optionsMenu,
+#controlsMenu,
+#howToPlayMenu {
+    width: 100%;
+
     font-size: 2rem;
+
+    padding-right: var(--sb-size);
 
     display: none;
     flex-direction: column;
-    justify-content: center;
+    justify-content: start;
     align-items: center;
     gap: 1em;
+
+    overflow-y: auto;
 }
 
 .menu_overlay {
@@ -23,6 +33,8 @@
     background-repeat: no-repeat;
     background-size: cover;
 
+    padding: 2em;
+
     position: absolute;
 
     display: flex;
@@ -31,11 +43,14 @@
     justify-content: center;
 }
 
-.menu_category{
+.menu_category {
+    width: 100%;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 20px;
 }
 
 .menu_button {
@@ -84,4 +99,39 @@
     height: 32px;
     background: url("../assets/img/menu/skull.png");
     cursor: pointer;
+}
+
+.explanation {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+.explanation>p {
+    width: 50%;
+    line-height: 100%;
+}
+
+.images_wrapper {
+    width: 50%;
+
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    gap: 5px;
+}
+.images_wrapper>img {
+    height: 34px;
+}
+
+.ui_images_wrapper {
+    width: 20%;
+}
+.ui_images_wrapper>img {
+    height: 60px;
+}
+.ui_explanation>p {
+    width: 80%;
 }

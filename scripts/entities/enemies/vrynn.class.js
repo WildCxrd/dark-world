@@ -46,18 +46,8 @@ class Vrynn extends Boss {
         if (!this.introAnimationHasEnded) {
             this.playIntroAnimation(elapsedMilliseconds, groundLinePositionY, gravityAcceleration);
         }
-        else if (!this.checkIsDead()) {
-            if (this.checkTargetEntityIsLeftFromMeleeAttackRange() && this.checkCanMove()) {
-                this.walkLeft(elapsedMilliseconds);
-            } else if (this.checkTargetEntityIsRightFromMeleeAttackRange() && this.checkCanMove()) {
-                this.walkRight(elapsedMilliseconds);
-            }
-            else if (!this.targetEntity.checkIsDead() && this.checkCanAttack() && this.checkTargetIsWithinMeleeAttackRange()) {
-                this.meleeAttack();
-            }
-            else {
-                this.idle();
-            }
+        else {
+            this.executeMeleeLogic(elapsedMilliseconds);
         }
     }
 

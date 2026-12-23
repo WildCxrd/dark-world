@@ -47,19 +47,6 @@ class SkeletonWarrior extends Enemy {
 
     update(elapsedMilliseconds) {
         super.update(elapsedMilliseconds);
-
-        if (!this.checkIsDead()) {
-            if (this.checkTargetEntityIsLeftFromMeleeAttackRange() && this.checkCanMove()) {
-                this.walkLeft(elapsedMilliseconds);
-            } else if (this.checkTargetEntityIsRightFromMeleeAttackRange() && this.checkCanMove()) {
-                this.walkRight(elapsedMilliseconds);
-            }
-            else if (!this.targetEntity.checkIsDead() && this.checkCanAttack() && this.checkTargetIsWithinMeleeAttackRange()) {
-                this.meleeAttack();
-            }
-            else {
-                this.idle();
-            }
-        }
+        this.executeMeleeLogic(elapsedMilliseconds);
     }
 }

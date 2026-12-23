@@ -35,6 +35,35 @@ class Enemy extends SpriteSheetEntity {
         }
     }
 
+    executeMeleeLogic(elapsedMilliseconds) {
+        if (!this.checkIsDead()) {
+            if (this.checkTargetIsWithinAggroRange()) {
+                if (this.checkTargetIsWithinMeleeAttackRange()) {
+                    if (!this.targetEntity.checkIsDead() && this.checkCanAttack()) {
+                        this.meleeAttack();
+                    }
+                    else {
+                        this.idle();
+                    }
+                }
+                else if (this.checkCanMove()) {
+                    const directionToTarget = this.getDirectionToTarget();
+                    if (directionToTarget == DIRECTIONS.LEFT) {
+                        this.walkLeft(elapsedMilliseconds);
+                    } else {
+                        this.walkRight(elapsedMilliseconds);
+                    }
+                }
+                else {
+                    this.idle();
+                }
+            }
+            else {
+                this.idle();
+            }
+        }
+    }
+
     getDirectionToTarget() {
         return super.getDirectionToEntity(this.targetEntity);
     }
@@ -54,35 +83,18 @@ class Enemy extends SpriteSheetEntity {
     }
 
     checkTargetIsWithinMeleeAttackRange() {
+        const directionToTarget = this.getDirectionToTarget();
+        if (this.currentDirection != directionToTarget) {
+            return false;
+        }
+
         if (this.hitbox != null && this.targetEntity.hitbox != null) {
-            if (this.getDirectionToTarget() == DIRECTIONS.LEFT) {
+            if (directionToTarget == DIRECTIONS.LEFT) {
                 return this.hitbox.bottomLeftPoint.x - this.stats.meleeAttackRange <= this.targetEntity.hitbox.bottomRightPoint.x;
             }
             else {
                 return this.hitbox.bottomRightPoint.x + this.stats.meleeAttackRange >= this.targetEntity.hitbox.bottomLeftPoint.x;
             }
-        }
-        else {
-            return false;
-        }
-    }
-
-    checkTargetEntityIsLeftFromMeleeAttackRange() {
-        if (this.hitbox != null && this.targetEntity.hitbox != null) {
-            const isLeft = this.hitbox.bottomLeftPoint.x - this.stats.meleeAttackRange > this.targetEntity.hitbox.bottomRightPoint.x;
-            const targetIsWithinAggroRange = this.targetEntity.hitbox.bottomRightPoint.x + this.aggroRange > this.hitbox.bottomLeftPoint.x;
-            return isLeft && targetIsWithinAggroRange;
-        }
-        else {
-            return false;
-        }
-    }
-
-    checkTargetEntityIsRightFromMeleeAttackRange() {
-        if (this.hitbox != null && this.targetEntity.hitbox != null) {
-            const isRight = this.hitbox.bottomRightPoint.x + this.stats.meleeAttackRange < this.targetEntity.hitbox.bottomLeftPoint.x;
-            const targetIsWithinAggroRange = this.targetEntity.hitbox.bottomLeftPoint.x - this.aggroRange < this.hitbox.bottomRightPoint.x;
-            return isRight && targetIsWithinAggroRange;
         }
         else {
             return false;

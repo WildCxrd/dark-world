@@ -98,6 +98,10 @@ class SpriteSheetEntity extends MovableObject {
         this.setNewAnimation(ANIMATION_TYPES.BLOCK);
     }
 
+    defended() {
+        this.setNewAnimation(ANIMATION_TYPES.DEFENDED);
+    }
+
     repelled() {
         this.setNewAnimation(ANIMATION_TYPES.REPELLED);
     }
@@ -136,6 +140,10 @@ class SpriteSheetEntity extends MovableObject {
         } else if (this.checkIsAttacking() && newAnimationType == ANIMATION_TYPES.REPELLED) {
             this.currentAnimation.stop();
             this.currentAttackHandled = false;
+            this.currentAnimation = newAnimation;
+            this.currentAnimation.start();
+        } else if (this.checkBlocks() && newAnimationType == ANIMATION_TYPES.DEFENDED) {
+            this.currentAnimation.stop();
             this.currentAnimation = newAnimation;
             this.currentAnimation.start();
         } else if (newAnimationType === ANIMATION_TYPES.DEAD ||

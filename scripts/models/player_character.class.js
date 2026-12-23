@@ -57,6 +57,7 @@ class PlayerCharacter extends SpriteSheetEntity {
                     ], true, 0),
                 new GenericRange(4, 6)),
             new SpriteSheetAnimation(ANIMATION_TYPES.BLOCK, "assets/img/character/knight/protect.png", 1, 30, false, 10),
+            new SpriteSheetAnimation(ANIMATION_TYPES.DEFENDED, "assets/img/character/knight/defend.png", 5, 30, false, 255),
             new SpriteSheetAnimation(ANIMATION_TYPES.REPELLED, "assets/img/character/knight/hurt.png", 2, 30, false, 255,
                 new StartFrameAnimationAudioPlayer(
                     ["assets/sounds/sword_hits_and_blocks/sword_blocked_1.wav",

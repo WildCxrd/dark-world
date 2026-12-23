@@ -310,6 +310,7 @@ class World {
         if (attacker.checkCanCountAttack()) {
             if (opponent.checkCanTakeDamage() && attacker.checkMeleeAttackHits(opponent)) {
                 if (opponent.checkBlocks()) {
+                    opponent.defended();
                     attacker.repelled();
                 }
                 else {

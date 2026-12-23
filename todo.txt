@@ -9,3 +9,5 @@
 - Wenn Skelette verletzt werden verursachen sie ein Knochenknacken. Dieses läuft unter "voiceVolume", weil die Animation vorgibt, das es "gesagt" wird. Ändern? Lieber Schrei abspielen und das Knochenknacken on hit?
 
 - Es gibt eine extra DEFEND Animation für den Knight! Einbauen!
+
+- Überprüfen, wann man sich bewegen darf und wann nicht.

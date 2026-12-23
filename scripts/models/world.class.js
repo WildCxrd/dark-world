@@ -276,7 +276,7 @@ class World {
         if (enemy != null && enemy instanceof (RangedAttackEnemy)) {
             for (const projectile of enemy.shotProjectiles) {
                 if (!projectile.wasBlocked && this.playerCharacter.collidesWith(projectile.hitbox)) {
-                    if (this.playerCharacter.checkBlocks()) {
+                    if (this.playerCharacter.checkBlocks() && this.playerCharacter.currentDirection != projectile.direction) {
                         this.blockProjectile(projectile);
                     }
                     else {
@@ -309,7 +309,7 @@ class World {
     handleAttack(attacker, opponent) {
         if (attacker.checkCanCountAttack()) {
             if (opponent.checkCanTakeDamage() && attacker.checkMeleeAttackHits(opponent)) {
-                if (opponent.checkBlocks()) {
+                if (opponent.checkBlocks() && attacker.currentDirection != opponent.currentDirection) {
                     opponent.defended();
                     attacker.repelled();
                 }

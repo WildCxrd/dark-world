@@ -137,6 +137,10 @@ class SpriteSheetEntity extends MovableObject {
         if (this.currentAnimation == null) {
             this.currentAnimation = newAnimation;
             this.currentAnimation.start();
+        } else if (newAnimationType == ANIMATION_TYPES.HURT) {
+            this.currentAnimation.stop();
+            this.currentAnimation = newAnimation;
+            this.currentAnimation.start();
         } else if (this.checkIsAttacking() && newAnimationType == ANIMATION_TYPES.REPELLED) {
             this.currentAnimation.stop();
             this.currentAttackHandled = false;

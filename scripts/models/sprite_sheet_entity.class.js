@@ -122,10 +122,7 @@ class SpriteSheetEntity extends MovableObject {
     }
 
     die() {
-        if (this.stats.currentHealth > 0) {
-            this.stats.currentHealth = 0;
-        }
-
+        this.stats.currentHealth = 0;
         this.setNewAnimation(ANIMATION_TYPES.DEAD);
         console.log(`${this.name} has died.`);
     }

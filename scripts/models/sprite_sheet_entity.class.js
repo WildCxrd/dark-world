@@ -246,6 +246,18 @@ class SpriteSheetEntity extends MovableObject {
             this.hitbox.bottomLeftPoint.y > hitbox.upperLeftPoint.y;
     }
 
+    checkCanMove() {
+        if (this.currentAnimation != null) {
+            return !this.checkIsDead() &&
+                this.currentAnimation.type != ANIMATION_TYPES.HURT &&
+                this.currentAnimation.type != ANIMATION_TYPES.JUMP &&
+                this.currentAnimation.type != ANIMATION_TYPES.ATTACK &&
+                this.currentAnimation.type != ANIMATION_TYPES.BLOCK && 
+                this.currentAnimation.type != ANIMATION_TYPES.HURT;
+        }
+        return true;
+    }
+
     checkCanTakeDamage() {
         if (this.currentAnimation != null) {
             return !this.checkIsDead() &&

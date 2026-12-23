@@ -96,9 +96,9 @@ class PlayerCharacter extends SpriteSheetEntity {
                         this.jump(elapsedMilliseconds, keyboard.SHIFT_LEFT, groundLinePositionY, gravityAcceleration);
                     }
                     else {
-                        if (keyboard.LEFT && !keyboard.RIGHT) {
+                        if (keyboard.LEFT && !keyboard.RIGHT && this.checkCanMove()) {
                             keyboard.SHIFT_LEFT ? this.runLeft(elapsedMilliseconds) : this.walkLeft(elapsedMilliseconds);
-                        } else if (keyboard.RIGHT && !keyboard.LEFT) {
+                        } else if (keyboard.RIGHT && !keyboard.LEFT && this.checkCanMove()) {
                             keyboard.SHIFT_LEFT ? this.runRight(elapsedMilliseconds) : this.walkRight(elapsedMilliseconds);
                         } else {
                             this.idle();

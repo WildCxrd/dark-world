@@ -47,6 +47,6 @@ class SkeletonWarrior extends Enemy {
 
     update(elapsedMilliseconds) {
         super.update(elapsedMilliseconds);
-        this.executeMeleeLogic(elapsedMilliseconds);
+        this.executeMobileMeleeBehaviour(elapsedMilliseconds);
     }
 }

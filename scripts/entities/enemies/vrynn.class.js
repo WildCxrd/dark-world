@@ -47,7 +47,7 @@ class Vrynn extends Boss {
             this.playIntroAnimation(elapsedMilliseconds, groundLinePositionY, gravityAcceleration);
         }
         else {
-            this.executeMeleeLogic(elapsedMilliseconds);
+            this.executeMobileMeleeBehaviour(elapsedMilliseconds);
         }
     }
 

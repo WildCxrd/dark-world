@@ -35,7 +35,7 @@ class Enemy extends SpriteSheetEntity {
         }
     }
 
-    executeMeleeLogic(elapsedMilliseconds) {
+    executeMobileMeleeBehaviour(elapsedMilliseconds) {
         if (!this.checkIsDead()) {
             if (this.checkTargetIsWithinAggroRange()) {
                 if (this.checkTargetIsWithinMeleeAttackRange()) {

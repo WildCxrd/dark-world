@@ -15,6 +15,31 @@ class RangedAttackEnemy extends Enemy {
         super.draw(ctx);
     }
 
+    executeImmobileRangedBehaviour() {
+        if (!this.checkIsDead()) {
+            if (this.checkTargetIsWithinAggroRange()) {
+                if (this.checkTargetIsWithinMeleeAttackRange()) {
+                    if (!this.targetEntity.checkIsDead() && this.checkCanAttack()) {
+                        this.meleeAttack();
+                    }
+                    else {
+                        this.idle();
+                    }
+                }
+                else {
+                    if (!this.targetEntity.checkIsDead() && this.checkCanAttack()) {
+                        this.rangedAttack();
+                    } else {
+                        this.idle();
+                    }
+                }
+            }
+            else {
+                this.idle();
+            }
+        }
+    }
+
     shootProjectile(projectile) {
         this.shotProjectiles.push(projectile);
     }

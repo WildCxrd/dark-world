@@ -5,7 +5,7 @@ class SkeletonArcher extends RangedAttackEnemy {
     constructor(name, positionX, positionY, targetEntity, droppableItems = []) {
         const stats = new Stats(20, 10, 5, 20, 100, 300);
         super(name, positionX, positionY, 65, 40, stats, targetEntity);
-        
+
         this.droppableItems = droppableItems;
 
         this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/enemies/Skeleton_Archer/Idle.png", 7, 60, true),
@@ -48,22 +48,8 @@ class SkeletonArcher extends RangedAttackEnemy {
     }
 
     update(elapsedMilliseconds) {
-        this.currentDirection = this.getDirectionToTarget();
         super.update(elapsedMilliseconds);
-
-        if (!this.checkIsDead()) {
-            if (!this.targetEntity.checkIsDead() && this.checkTargetIsWithinAggroRange() && this.checkCanAttack()) {
-                if (this.checkTargetIsWithinMeleeAttackRange()) {
-                    this.meleeAttack()
-                }
-                else {
-                    this.rangedAttack();
-                }
-            }
-            else {
-                this.idle();
-            }
-        }
+        this.executeImmobileRangedBehaviour();
     }
 
     shootArrow() {

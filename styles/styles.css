@@ -1,5 +1,6 @@
 body {
     height: 100dvh;
+    width: 100dvw;
 
     font-family: 'Uncial';
     color: darkred;
@@ -14,15 +15,24 @@ body {
     background-repeat: no-repeat;
     background-size: cover;
 
+
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
-.title_header {
-    height: 20%;
+.content_wrapper {
+    height: 100%;
+    width: 1440px;
 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.title_header {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -31,6 +41,32 @@ body {
 
 .title {
     font-size: 6rem;
+}
+
+.game_setting_button {
+    all: unset;
+
+    height: 32px;
+    width: 32px;
+
+    background-color: lightgray;
+
+    padding: 4px;
+
+    border: 2px solid black;
+    border-radius: 8px;
+
+    align-self: flex-end;
+    cursor: pointer;
+}
+
+.game_setting_button:hover,
+.game_setting_button:focus-visible {
+    outline: 2px solid black;
+}
+
+.game_setting_button:active {
+    background-color: gray;
 }
 
 .game_section {
@@ -46,8 +82,8 @@ body {
 .game_canvas,
 .ui_canvas,
 .menu_overlay {
-    width: 1280px;
-    height: 800px;
+    width: 1440px;
+    height: 900px;
 }
 
 .game_canvas {

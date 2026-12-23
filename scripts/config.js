@@ -49,6 +49,6 @@ class Config {
     }
 
     static loadItemFromLocalStorage(key) {
-        return localStorage.getItem(key);
+        return JSON.parse(localStorage.getItem(key));
     }
 }

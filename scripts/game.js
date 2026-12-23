@@ -6,10 +6,23 @@ let world;
 
 function init() {
     Config.loadFromLocalStorage();
+    this.setSoundToggleButtonImage();
     gameCanvas = document.getElementById("gameCanvas");
     uiCanvas = document.getElementById("uiCanvas");
     world = new World(gameCanvas, uiCanvas, KEYBOARD);
     this.toggleDebugRectangles();
+}
+
+function setSoundToggleButtonImage() {
+    const soundToggleImg = document.getElementById("soundToggleImg");
+
+    if (Config.isMuted) {
+        soundToggleImg.src = "assets/icons/sound_off.svg";
+        soundToggleImg.alt = "A speaker icon with a cross in front of it."
+    } else {
+        soundToggleImg.src = "assets/icons/sound_on.svg";
+        soundToggleImg.alt = "A speaker icon with sound coming out of it."
+    }
 }
 
 function startGame() {

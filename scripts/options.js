@@ -5,6 +5,15 @@ showsHowToPlay = false;
 
 sliders = [];
 
+function toggleSound() {
+    const soundToggleButton = document.getElementById("soundToggleButton");
+    Config.isMuted = !Config.isMuted;
+    Config.saveInLocalStorage();
+    setSoundToggleButtonImage();
+    AudioPlayerManager.toggleMute();
+    soundToggleButton.blur();
+}
+
 function toggleOptions() {
     toggleMainMenu();
     toggleOptionsMenu();

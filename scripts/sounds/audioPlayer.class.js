@@ -1,10 +1,15 @@
 class AudioPlayer {
     currentlyPlayingAudio;
     lastPlayedSoundFileSrc = "";
+    initialVolume;
 
     fadeOutIntervall;
     fadeOutIntervallTimeout = 200;
     fadeOutVolumePerIntervall = 0.025;
+
+    constructor() {
+        AudioPlayerManager.register(this);
+    }
 
     async playRandom(soundFileSources, volume, maxRandomNumber = 100, loop = true) {
         const randomNumber = Math.floor(Math.random() * maxRandomNumber);
@@ -15,8 +20,10 @@ class AudioPlayer {
     }
 
     async play(soundFileSrc, volume, loop = true) {
+        this.initialVolume = volume;
+
         this.currentlyPlayingAudio = new Audio(soundFileSrc);
-        this.currentlyPlayingAudio.volume = volume;
+        this.currentlyPlayingAudio.volume = Config.isMuted ? 0 : volume;
         this.currentlyPlayingAudio.loop = loop;
 
         try {
@@ -32,7 +39,7 @@ class AudioPlayer {
                 let newVolume = this.currentlyPlayingAudio.volume;
                 this.fadeOutIntervall = setInterval(() => {
                     newVolume -= this.fadeOutVolumePerIntervall;
-                    this.currentlyPlayingAudio.volume = newVolume >= 0 ? newVolume : 0; 
+                    this.currentlyPlayingAudio.volume = newVolume >= 0 ? newVolume : 0;
                     if (this.currentlyPlayingAudio.volume == 0) {
                         this.currentlyPlayingAudio.pause();
                         this.currentlyPlayingAudio.currentTime = 0;

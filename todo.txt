@@ -1,5 +1,3 @@
 - BUG: Springt man nach dem Angreifen, spielt die Sprunganimation nicht.
 
-- BUG: Positioniert man sich leicht hinter einem Feind, dreht sich dieser nicht um und greift weiterhin die falsche Richtung im Nahkampf an.
-
 - Wenn Skelette verletzt werden verursachen sie ein Knochenknacken. Dieses läuft unter "voiceVolume", weil die Animation vorgibt, das es "gesagt" wird. Ändern? Lieber Schrei abspielen und das Knochenknacken on hit?

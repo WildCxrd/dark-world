@@ -334,7 +334,7 @@ class SpriteSheetEntity extends MovableObject {
         }
     }
 
-    toggleDebugRectangles() {
+    toggleDebugBoxes() {
         this.showDebugBoxes = !this.showDebugBoxes;
     }
 }

@@ -10,7 +10,7 @@ function init() {
     gameCanvas = document.getElementById("gameCanvas");
     uiCanvas = document.getElementById("uiCanvas");
     world = new World(gameCanvas, uiCanvas, KEYBOARD);
-    this.toggleDebugRectangles();
+    world.toggleGlobalDebugBoxes();
 }
 
 function setSoundToggleButtonImage() {
@@ -71,11 +71,4 @@ function setKeyboard(keyCode, value) {
         default:
             break;
     }
-}
-
-function toggleDebugRectangles() {
-    world.playerCharacter.toggleDebugRectangles();
-    world.enemies.forEach(enemy => enemy.toggleDebugRectangles());
-    world.items.forEach(item => item.toggleDebugBoxes());
-    world.boss?.toggleDebugRectangles();
 }

@@ -60,6 +60,7 @@ class World {
     playerCharacterIsDead = false;
     playerWon = false;
     gameEndingIsHandled = false;
+    globallyShowDebugBoxes = false;
 
     constructor(gameCanvas, uiCanvas, keyboard) {
         this.gameCanvas = gameCanvas;
@@ -226,6 +227,7 @@ class World {
         const bossSpawnTimeout = setTimeout(() => {
             this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3", Config.musicVolume, true);
             this.boss = new Vrynn(this.LEVEL_WIDTH + 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
+            this.boss.showDebugBoxes = this.playerCharacter.showDebugBoxes;
             this.boss.draw(this.gameCanvasContext);
             clearTimeout(bossSpawnTimeout);
         }, 6000);
@@ -382,5 +384,14 @@ class World {
         wonText.style.display = "block";
 
         this.gameEndingIsHandled = true;
+    }
+
+    toggleGlobalDebugBoxes() {
+        this.globallyShowDebugBoxes = !this.globallyShowDebugBoxes;
+        
+        world.playerCharacter.toggleDebugBoxes();
+        world.enemies.forEach(enemy => enemy.toggleDebugBoxes());
+        world.items.forEach(item => item.toggleDebugBoxes());
+        world.boss?.toggleDebugBoxes();
     }
 }

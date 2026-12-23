@@ -5,6 +5,7 @@ let uiCanvas;
 let world;
 
 function init() {
+    Config.loadFromLocalStorage();
     gameCanvas = document.getElementById("gameCanvas");
     uiCanvas = document.getElementById("uiCanvas");
     world = new World(gameCanvas, uiCanvas, KEYBOARD);

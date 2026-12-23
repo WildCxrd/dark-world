@@ -54,5 +54,6 @@ function toggleHowToPlayMenu() {
 
 function saveOptions() {
     this.sliders.forEach(slider => slider.saveToConfig());
+    Config.saveInLocalStorage();
     this.toggleOptions();
 }

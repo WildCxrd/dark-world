@@ -2,6 +2,10 @@ class AudioPlayer {
     currentlyPlayingAudio;
     lastPlayedSoundFileSrc = "";
 
+    fadeOutIntervall;
+    fadeOutIntervallTimeout = 200;
+    fadeOutVolumePerIntervall = 0.025;
+
     async playRandom(soundFileSources, volume, maxRandomNumber = 100, loop = true) {
         const randomNumber = Math.floor(Math.random() * maxRandomNumber);
         const randomIndex = Math.floor(randomNumber * soundFileSources.length / maxRandomNumber);
@@ -22,10 +26,23 @@ class AudioPlayer {
         }
     }
 
-    stop() {
+    stop(fadeOut = false) {
         if (this.currentlyPlayingAudio != null) {
-            this.currentlyPlayingAudio.pause();
-            this.currentlyPlayingAudio.currentTime = 0;
+            if (fadeOut) {
+                let newVolume = this.currentlyPlayingAudio.volume;
+                this.fadeOutIntervall = setInterval(() => {
+                    newVolume -= this.fadeOutVolumePerIntervall;
+                    this.currentlyPlayingAudio.volume = newVolume >= 0 ? newVolume : 0; 
+                    if (this.currentlyPlayingAudio.volume == 0) {
+                        this.currentlyPlayingAudio.pause();
+                        this.currentlyPlayingAudio.currentTime = 0;
+                        clearInterval(this.fadeOutIntervall);
+                    }
+                }, this.fadeOutIntervallTimeout);
+            } else {
+                this.currentlyPlayingAudio.pause();
+                this.currentlyPlayingAudio.currentTime = 0;
+            }
         }
     }
 }

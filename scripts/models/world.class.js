@@ -81,6 +81,7 @@ class World {
     start() {
         this.lastTime = performance.now();
         this.setSpawnFlyingDecoEntitiesInterval();
+        this.bgmPlayer.play("assets/sounds/bgm/leberch-eerie-580863.mp3", Config.musicVolume, true);
         this.runGameLoop();
     }
 
@@ -98,11 +99,6 @@ class World {
     }
 
     runGameLoop() {
-        if (!this.gameEndingIsHandled &&
-            (this.bgmPlayer.currentlyPlayingAudio == null || this.bgmPlayer.currentlyPlayingAudio.paused)) {
-            this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3", Config.musicVolume, true);
-        }
-
         const now = performance.now();
         let elapsed = now - this.lastTime;
         this.lastTime = now;
@@ -225,8 +221,10 @@ class World {
 
         this.spawnFlyingDecoEntitiesIntervalTimeout = 1;
         this.setSpawnFlyingDecoEntitiesInterval();
+        this.bgmPlayer.stop(true);
 
         const bossSpawnTimeout = setTimeout(() => {
+            this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3", Config.musicVolume, true);
             this.boss = new Vrynn(this.LEVEL_WIDTH + 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
             this.boss.draw(this.gameCanvasContext);
             clearTimeout(bossSpawnTimeout);

@@ -164,7 +164,6 @@ class World {
             this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3", Config.musicVolume, true);
             this.boss = new Vrynn(this.LEVEL_WIDTH + 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
             this.boss.showDebugBoxes = this.playerCharacter.showDebugBoxes;
-            this.boss.draw(this.gameCanvasContext);
             clearTimeout(bossSpawnTimeout);
         }, 6000);
 

@@ -2,6 +2,7 @@ const KEYBOARD = new Keyboard();
 
 let gameCanvas;
 let uiCanvas;
+let fadeCanvas;
 let world;
 
 function init() {
@@ -9,7 +10,8 @@ function init() {
     this.setSoundToggleButtonImage();
     gameCanvas = document.getElementById("gameCanvas");
     uiCanvas = document.getElementById("uiCanvas");
-    world = new World(gameCanvas, uiCanvas, KEYBOARD);
+    fadeCanvas = document.getElementById("fadeCanvas");
+    world = new World(gameCanvas, uiCanvas, fadeCanvas, KEYBOARD);
     world.toggleGlobalDebugBoxes();
 }
 

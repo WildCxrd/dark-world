@@ -79,11 +79,17 @@ body {
     position: relative;
 }
 
+.canvas_wrapper,
 .game_canvas,
 .ui_canvas,
+.fade_canvas,
 .menu_overlay {
     width: 1440px;
     height: 900px;
+}
+
+.canvas_wrapper {
+    position: relative;
 }
 
 .game_canvas {
@@ -95,13 +101,19 @@ body {
     position: absolute;
 }
 
-.ui_canvas {
+.ui_canvas,
+.fade_canvas {
     position: absolute;
 }
 
 .overlay_heading {
+    height: fit-content;
     font-size: 4rem;
 
     display: none;
+    flex-direction: column;
     position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }

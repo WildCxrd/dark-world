@@ -13,6 +13,8 @@ class World {
     uiCanvasContext;
     gameCanvas;
     gameCanvasContext;
+    fadeCanvas;
+    fadeCanvasContext;
     keyboard;
     lastTime;
 
@@ -57,18 +59,21 @@ class World {
     bgmPlayer = new AudioPlayer();
     canSpawnBoss = false;
     bossSpawnHandled = false;
-    playerCharacterIsDead = false;
+    playerLost = false;
     playerWon = false;
     gameEndingIsHandled = false;
     globallyShowDebugBoxes = false;
 
-    constructor(gameCanvas, uiCanvas, keyboard) {
+    gameEndingFadePercentage = 0;
+    gameEndingFadeComplete = false;
+
+    constructor(gameCanvas, uiCanvas, fadeCanvas, keyboard) {
         this.gameCanvas = gameCanvas;
         this.gameCanvasContext = gameCanvas.getContext("2d");
-
         this.uiCanvas = uiCanvas;
         this.uiCanvasContext = uiCanvas.getContext("2d");
-
+        this.fadeCanvas = fadeCanvas;
+        this.fadeCanvasContext = fadeCanvas.getContext("2d");
         this.keyboard = keyboard;
 
         this.gameCanvas.width = this.GAME_CANVAS_WIDTH;
@@ -77,6 +82,9 @@ class World {
         this.uiCanvas.width = this.gameCanvas.width * this.UI_CANVAS_SCALE_FACTOR;
         this.uiCanvas.height = this.gameCanvas.height * this.UI_CANVAS_SCALE_FACTOR;
         this.uiCanvas.getContext("2d").scale(this.UI_CANVAS_SCALE_FACTOR, this.UI_CANVAS_SCALE_FACTOR);
+
+        this.fadeCanvas.width = this.gameCanvas.width;
+        this.fadeCanvas.height = this.gameCanvas.height;
     }
 
     start() {
@@ -108,45 +116,49 @@ class World {
             elapsed = 100;
         }
 
-        this.canSpawnBoss = this.enemies.every(enemy => enemy.checkIsDead());
-        if (this.canSpawnBoss && !this.bossSpawnHandled) {
-            this.spawnBoss();
-        }
-
-        this.update(elapsed);
-        this.ensureEntitesDoNotLeaveLevelBoundaries();
-        this.setCamera();
-        this.renderGame();
-        this.renderEntitiesStatus();
-        this.setGameEndingProperties();
-
-        if (!this.gameEndingIsHandled) {
-            if (this.playerCharacterIsDead) {
-                this.handleGameOver();
+        if (this.gameEndingIsHandled && this.playerWon && this.boss.currentAnimation.hasFinished && this.boss.currentAnimation.audioPlayer?.currentlyPlayingAudio.paused ||
+            this.gameEndingIsHandled && this.playerLost && this.playerCharacter.currentAnimation.hasFinished) {
+            this.executeGameEndingFades();
+        } else {
+            this.canSpawnBoss = this.enemies.every(enemy => enemy.checkIsDead());
+            if (this.canSpawnBoss && !this.bossSpawnHandled) {
+                this.spawnBoss();
             }
-            else if (this.playerWon) {
+
+            this.update(elapsed);
+            this.ensureEntitesDoNotLeaveLevelBoundaries();
+            this.setCamera();
+            this.renderGame();
+            this.renderEntitiesStatus();
+            this.setGameEndingProperties();
+
+            if (this.playerWon) {
                 this.handlePlayerWon();
+            } else if (this.playerLost) {
+                this.handleGameOver();
             }
         }
 
         requestAnimationFrame(() => this.runGameLoop());
     }
 
-    ensureEntitesDoNotLeaveLevelBoundaries() {
-        this.ensureEntityDoesNotLeaveLevelBoundaries(this.playerCharacter);
-        this.enemies.forEach(enemy => this.ensureEntityDoesNotLeaveLevelBoundaries(enemy));
-        this.ensureEntityDoesNotLeaveLevelBoundaries(this.boss);
-    }
+    spawnBoss() {
+        const bossSpawnAudioPlayer = new AudioPlayer();
+        bossSpawnAudioPlayer.play("assets/sounds/atmosphere/wolf_howl.mp3", Config.speechVolume, false);
 
-    ensureEntityDoesNotLeaveLevelBoundaries(entity) {
-        if (entity != null) {
-            if (entity.currentDirection == DIRECTIONS.LEFT && entity.hitbox.bottomLeftPoint.x <= 0) {
-                entity.positionX = (entity.width / 2);
-            }
-            else if (entity.currentDirection == DIRECTIONS.RIGHT && entity.hitbox.bottomRightPoint.x >= this.LEVEL_WIDTH) {
-                entity.positionX = this.LEVEL_WIDTH - (entity.width / 2);
-            }
-        }
+        this.spawnFlyingDecoEntitiesIntervalTimeout = 1;
+        this.setSpawnFlyingDecoEntitiesInterval();
+        this.bgmPlayer.stop(true);
+
+        const bossSpawnTimeout = setTimeout(() => {
+            this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3", Config.musicVolume, true);
+            this.boss = new Vrynn(this.LEVEL_WIDTH + 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
+            this.boss.showDebugBoxes = this.playerCharacter.showDebugBoxes;
+            this.boss.draw(this.gameCanvasContext);
+            clearTimeout(bossSpawnTimeout);
+        }, 6000);
+
+        this.bossSpawnHandled = true;
     }
 
     update(elapsedMilliseconds) {
@@ -184,55 +196,6 @@ class World {
                 enemy.deleteProjectile(projectile);
             }
         }
-    }
-
-    renderGame() {
-        this.gameCanvasContext.clearRect(0, 0, this.gameCanvas.width, this.gameCanvas.height);
-
-        this.gameCanvasContext.save();
-        this.gameCanvasContext.translate(Math.round(-this.currentCameraPositionX), 0)
-
-        this.backgroundObjects.forEach(backgroundObject => {
-            backgroundObject.draw(this.gameCanvasContext);
-        });
-        this.items.forEach(item => item.draw(this.gameCanvasContext));
-        this.playerCharacter.draw(this.gameCanvasContext);
-        this.enemies.forEach(enemy => enemy.draw(this.gameCanvasContext));
-        this.boss?.draw(this.gameCanvasContext);
-        this.flyingDecoEntities.forEach(entity => entity.draw(this.gameCanvasContext));
-
-        this.gameCanvasContext.restore();
-    }
-
-    renderEntitiesStatus() {
-        this.uiCanvasContext.clearRect(0, 0, this.uiCanvas.width, this.uiCanvas.height);
-
-        this.playerCharacter.drawStatus(this.uiCanvasContext);
-
-        this.uiCanvasContext.save();
-        this.uiCanvasContext.translate(Math.round(-this.currentCameraPositionX), 0)
-        this.enemies.forEach(enemy => enemy.drawStatus(this.uiCanvasContext));
-        this.boss?.drawStatus(this.uiCanvasContext);
-        this.uiCanvasContext.restore();
-    }
-
-    spawnBoss() {
-        const bossSpawnAudioPlayer = new AudioPlayer();
-        bossSpawnAudioPlayer.play("assets/sounds/atmosphere/wolf_howl.mp3", Config.speechVolume, false);
-
-        this.spawnFlyingDecoEntitiesIntervalTimeout = 1;
-        this.setSpawnFlyingDecoEntitiesInterval();
-        this.bgmPlayer.stop(true);
-
-        const bossSpawnTimeout = setTimeout(() => {
-            this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3", Config.musicVolume, true);
-            this.boss = new Vrynn(this.LEVEL_WIDTH + 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
-            this.boss.showDebugBoxes = this.playerCharacter.showDebugBoxes;
-            this.boss.draw(this.gameCanvasContext);
-            clearTimeout(bossSpawnTimeout);
-        }, 6000);
-
-        this.bossSpawnHandled = true;
     }
 
     checkCollision() {
@@ -340,6 +303,23 @@ class World {
         }
     }
 
+    ensureEntitesDoNotLeaveLevelBoundaries() {
+        this.ensureEntityDoesNotLeaveLevelBoundaries(this.playerCharacter);
+        this.enemies.forEach(enemy => this.ensureEntityDoesNotLeaveLevelBoundaries(enemy));
+        this.ensureEntityDoesNotLeaveLevelBoundaries(this.boss);
+    }
+
+    ensureEntityDoesNotLeaveLevelBoundaries(entity) {
+        if (entity != null) {
+            if (entity.currentDirection == DIRECTIONS.LEFT && entity.hitbox.bottomLeftPoint.x <= 0) {
+                entity.positionX = (entity.width / 2);
+            }
+            else if (entity.currentDirection == DIRECTIONS.RIGHT && entity.hitbox.bottomRightPoint.x >= this.LEVEL_WIDTH) {
+                entity.positionX = this.LEVEL_WIDTH - (entity.width / 2);
+            }
+        }
+    }
+
     setCamera() {
         const cameraTargetPositionX = this.playerCharacter.positionX - this.CAMERA_SIDE_PIXELS_THRESHOLD;
         const distance = cameraTargetPositionX - this.currentCameraPositionX;
@@ -358,8 +338,38 @@ class World {
         }
     }
 
+    renderGame() {
+        this.gameCanvasContext.clearRect(0, 0, this.gameCanvas.width, this.gameCanvas.height);
+
+        this.gameCanvasContext.save();
+        this.gameCanvasContext.translate(Math.round(-this.currentCameraPositionX), 0)
+
+        this.backgroundObjects.forEach(backgroundObject => {
+            backgroundObject.draw(this.gameCanvasContext);
+        });
+        this.items.forEach(item => item.draw(this.gameCanvasContext));
+        this.playerCharacter.draw(this.gameCanvasContext);
+        this.enemies.forEach(enemy => enemy.draw(this.gameCanvasContext));
+        this.boss?.draw(this.gameCanvasContext);
+        this.flyingDecoEntities.forEach(entity => entity.draw(this.gameCanvasContext));
+
+        this.gameCanvasContext.restore();
+    }
+
+    renderEntitiesStatus() {
+        this.uiCanvasContext.clearRect(0, 0, this.uiCanvas.width, this.uiCanvas.height);
+
+        this.playerCharacter.drawStatus(this.uiCanvasContext);
+
+        this.uiCanvasContext.save();
+        this.uiCanvasContext.translate(Math.round(-this.currentCameraPositionX), 0)
+        this.enemies.forEach(enemy => enemy.drawStatus(this.uiCanvasContext));
+        this.boss?.drawStatus(this.uiCanvasContext);
+        this.uiCanvasContext.restore();
+    }
+
     setGameEndingProperties() {
-        this.playerCharacterIsDead = this.playerCharacter.checkIsDead();
+        this.playerLost = this.playerCharacter.checkIsDead();
         this.playerWon = this.boss?.checkIsDead();
     }
 
@@ -367,8 +377,9 @@ class World {
         this.bgmPlayer.stop();
         this.bgmPlayer.play("assets/sounds/bgm/cartoon_music-game-over-fantasy-game-impact-504453.mp3", Config.musicVolume, false);
 
-        const gameOverText = document.getElementById("gameOverText");
-        gameOverText.style.display = "block";
+        const gameOverWrapper = document.getElementById("gameOverWrapper");
+        gameOverWrapper.style.display = "flex";
+        gameOverWrapper.style.opacity = 0;
 
         this.gameEndingIsHandled = true;
     }
@@ -382,13 +393,47 @@ class World {
 
         const wonText = document.getElementById("wonText");
         wonText.style.display = "block";
+        wonText.style.opacity = 0;
 
         this.gameEndingIsHandled = true;
     }
 
+    executeGameEndingFades() {
+        if (this.gameEndingFadeComplete) {
+            return;
+        }
+
+        const fadePercentageIncrement  = 0.5;
+        this.gameEndingFadePercentage = Math.min(this.gameEndingFadePercentage += fadePercentageIncrement , 100);
+        const opacityValue = this.gameEndingFadePercentage / 100;
+
+        this.blackOutCanvas(this.fadeCanvasContext, this.fadeCanvas.width, this.fadeCanvas.height, opacityValue);
+
+        if (this.playerWon) {
+            const wonText = document.getElementById("wonText");
+            wonText.style.opacity = opacityValue;
+        } else if (this.playerLost) {
+            const gameOverWrapper = document.getElementById("gameOverWrapper");
+            gameOverWrapper.style.opacity = opacityValue;
+        }
+
+        this.gameEndingFadeComplete = this.gameEndingFadePercentage === 100;
+    }
+
+    blackOutCanvas(ctx, canvasWidth, canvasHeight, globalAlphaValue) {
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+        ctx.save();
+        ctx.globalAlpha = globalAlphaValue;
+        ctx.fillStyle = "black";
+        ctx.beginPath();
+        ctx.rect(0, 0, canvasWidth, canvasHeight);
+        ctx.fill();
+        ctx.restore();
+    }
+
     toggleGlobalDebugBoxes() {
         this.globallyShowDebugBoxes = !this.globallyShowDebugBoxes;
-        
+
         world.playerCharacter.toggleDebugBoxes();
         world.enemies.forEach(enemy => enemy.toggleDebugBoxes());
         world.items.forEach(item => item.toggleDebugBoxes());

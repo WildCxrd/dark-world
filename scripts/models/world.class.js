@@ -57,8 +57,12 @@ class World {
     spawnFlyingDecoEntitiesIntervalTimeout = 5000;
 
     bgmPlayer = new AudioPlayer();
+
     canSpawnBoss = false;
+    bossSpawnTimeout = 6000;
     bossSpawnHandled = false;
+
+
     playerLost = false;
     playerWon = false;
     gameEndingIsHandled = false;
@@ -155,6 +159,7 @@ class World {
     spawnBoss() {
         const bossSpawnAudioPlayer = new AudioPlayer();
         bossSpawnAudioPlayer.play("assets/sounds/atmosphere/wolf_howl.mp3", Config.speechVolume, false);
+        this.showBossSpawnMessage();
 
         this.spawnFlyingDecoEntitiesIntervalTimeout = 1;
         this.setSpawnFlyingDecoEntitiesInterval();
@@ -165,9 +170,21 @@ class World {
             this.boss = new Vrynn(this.LEVEL_WIDTH + 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
             this.boss.showDebugBoxes = this.playerCharacter.showDebugBoxes;
             clearTimeout(bossSpawnTimeout);
-        }, 6000);
+        }, this.bossSpawnTimeout);
 
         this.bossSpawnHandled = true;
+    }
+
+    showBossSpawnMessage() {
+        const gameMessageText = document.getElementById("gameMessageText");
+        gameMessageText.innerHTML = "You sense a sinister presence from the east...";
+        gameMessageText.style.display = "flex";
+
+        let hideGameMessageTimeout = setTimeout(() => {
+            gameMessageText.innerHTML = null;
+            gameMessageText.style.display = null;
+            clearTimeout(hideGameMessageTimeout);
+        }, this.bossSpawnTimeout);
     }
 
     update(elapsedMilliseconds) {

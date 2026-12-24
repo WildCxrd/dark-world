@@ -21,6 +21,17 @@ body {
     align-items: center;
 }
 
+#gameMessageText {
+    font-size: 2.5rem;
+
+    display: none;
+
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translate(-50%, 0);
+}
+
 .content_wrapper {
     height: 100%;
     width: 1440px;

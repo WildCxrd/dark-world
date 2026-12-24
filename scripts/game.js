@@ -42,6 +42,9 @@ function resetCurrentGame() {
     const fadeCanvasContext = fadeCanvas.getContext("2d");
     fadeCanvasContext.clearRect(0, 0, fadeCanvas.width, fadeCanvas.height);
 
+    const gameMessageText = document.getElementById("gameMessageText");
+    gameMessageText.style.display = null;
+
     const wonWrapper = document.getElementById("wonWrapper");
     wonWrapper.style.display = null;
 

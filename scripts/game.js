@@ -11,6 +11,11 @@ function init() {
     gameCanvas = document.getElementById("gameCanvas");
     uiCanvas = document.getElementById("uiCanvas");
     fadeCanvas = document.getElementById("fadeCanvas");
+
+    if (world != null) {
+        resetCurrentGame();
+    }
+
     world = new World(gameCanvas, uiCanvas, fadeCanvas, KEYBOARD);
     world.toggleGlobalDebugBoxes();
 }
@@ -25,6 +30,20 @@ function setSoundToggleButtonImage() {
         soundToggleImg.src = "assets/icons/sound_on.svg";
         soundToggleImg.alt = "A speaker icon with sound coming out of it."
     }
+}
+
+function resetCurrentGame() {
+    world.destroy();
+    world = null;
+
+    const fadeCanvasContext = fadeCanvas.getContext("2d");
+    fadeCanvasContext.clearRect(0, 0, fadeCanvas.width, fadeCanvas.height);
+
+    const wonText = document.getElementById("wonText");
+    wonText.style.display = "none";
+
+    const gameOverWrapper = document.getElementById("gameOverWrapper");
+    gameOverWrapper.style.display = "none";
 }
 
 function startGame() {

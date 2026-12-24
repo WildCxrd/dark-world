@@ -67,6 +67,8 @@ class World {
     gameEndingFadePercentage = 0;
     gameEndingFadeComplete = false;
 
+    isStopped = false;
+
     constructor(gameCanvas, uiCanvas, fadeCanvas, keyboard) {
         this.gameCanvas = gameCanvas;
         this.gameCanvasContext = gameCanvas.getContext("2d");
@@ -94,6 +96,12 @@ class World {
         this.runGameLoop();
     }
 
+    destroy() {
+        this.isStopped = true;
+        clearInterval(this.spawnFlyingDecoEntitiesInterval);
+        this.bgmPlayer.stop();
+    }
+
     setSpawnFlyingDecoEntitiesInterval() {
         clearInterval(this.spawnFlyingDecoEntitiesInterval);
         this.spawnFlyingDecoEntitiesInterval = setInterval(() => {
@@ -108,38 +116,40 @@ class World {
     }
 
     runGameLoop() {
-        const now = performance.now();
-        let elapsed = now - this.lastTime;
-        this.lastTime = now;
+        if (!this.isStopped) {
+            const now = performance.now();
+            let elapsed = now - this.lastTime;
+            this.lastTime = now;
 
-        if (elapsed > 100) { // delta clamping
-            elapsed = 100;
-        }
-
-        if (this.gameEndingIsHandled && this.playerWon && this.boss.currentAnimation.hasFinished && this.boss.currentAnimation.audioPlayer?.currentlyPlayingAudio.paused ||
-            this.gameEndingIsHandled && this.playerLost && this.playerCharacter.currentAnimation.hasFinished) {
-            this.executeGameEndingFades();
-        } else {
-            this.canSpawnBoss = this.enemies.every(enemy => enemy.checkIsDead());
-            if (this.canSpawnBoss && !this.bossSpawnHandled) {
-                this.spawnBoss();
+            if (elapsed > 100) { // delta clamping
+                elapsed = 100;
             }
 
-            this.update(elapsed);
-            this.ensureEntitesDoNotLeaveLevelBoundaries();
-            this.setCamera();
-            this.renderGame();
-            this.renderEntitiesStatus();
-            this.setGameEndingProperties();
+            if (this.gameEndingIsHandled && this.playerWon && this.boss.currentAnimation.hasFinished && this.boss.currentAnimation.audioPlayer?.currentlyPlayingAudio.paused ||
+                this.gameEndingIsHandled && this.playerLost && this.playerCharacter.currentAnimation.hasFinished) {
+                this.executeGameEndingFades();
+            } else {
+                this.canSpawnBoss = this.enemies.every(enemy => enemy.checkIsDead());
+                if (this.canSpawnBoss && !this.bossSpawnHandled) {
+                    this.spawnBoss();
+                }
 
-            if (this.playerWon) {
-                this.handlePlayerWon();
-            } else if (this.playerLost) {
-                this.handleGameOver();
+                this.update(elapsed);
+                this.ensureEntitesDoNotLeaveLevelBoundaries();
+                this.setCamera();
+                this.renderGame();
+                this.renderEntitiesStatus();
+                this.setGameEndingProperties();
+
+                if (this.playerWon) {
+                    this.handlePlayerWon();
+                } else if (this.playerLost) {
+                    this.handleGameOver();
+                }
             }
-        }
 
-        requestAnimationFrame(() => this.runGameLoop());
+            requestAnimationFrame(() => this.runGameLoop());
+        }
     }
 
     spawnBoss() {
@@ -403,8 +413,8 @@ class World {
             return;
         }
 
-        const fadePercentageIncrement  = 0.5;
-        this.gameEndingFadePercentage = Math.min(this.gameEndingFadePercentage += fadePercentageIncrement , 100);
+        const fadePercentageIncrement = 0.5;
+        this.gameEndingFadePercentage = Math.min(this.gameEndingFadePercentage += fadePercentageIncrement, 100);
         const opacityValue = this.gameEndingFadePercentage / 100;
 
         this.blackOutCanvas(this.fadeCanvasContext, this.fadeCanvas.width, this.fadeCanvas.height, opacityValue);

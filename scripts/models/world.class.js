@@ -401,9 +401,9 @@ class World {
         this.bgmPlayer.stop();
         this.bgmPlayer.play("assets/sounds/bgm/samuelfjohanns-intense-fantasy-soundtrack-201079.mp3", Config.musicVolume, false);
 
-        const wonText = document.getElementById("wonText");
-        wonText.style.display = "block";
-        wonText.style.opacity = 0;
+        const wonWrapper = document.getElementById("wonWrapper");
+        wonWrapper.style.display = "flex";
+        wonWrapper.style.opacity = 0;
 
         this.gameEndingIsHandled = true;
     }
@@ -420,8 +420,8 @@ class World {
         this.blackOutCanvas(this.fadeCanvasContext, this.fadeCanvas.width, this.fadeCanvas.height, opacityValue);
 
         if (this.playerWon) {
-            const wonText = document.getElementById("wonText");
-            wonText.style.opacity = opacityValue;
+            const wonWrapper = document.getElementById("wonWrapper");
+            wonWrapper.style.opacity = opacityValue;
         } else if (this.playerLost) {
             const gameOverWrapper = document.getElementById("gameOverWrapper");
             gameOverWrapper.style.opacity = opacityValue;

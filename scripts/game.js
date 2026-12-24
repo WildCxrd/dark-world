@@ -36,14 +36,17 @@ function resetCurrentGame() {
     world.destroy();
     world = null;
 
+    const menuOverlay = document.getElementById("menuOverlay");
+    menuOverlay.style.display = null;
+
     const fadeCanvasContext = fadeCanvas.getContext("2d");
     fadeCanvasContext.clearRect(0, 0, fadeCanvas.width, fadeCanvas.height);
 
     const wonText = document.getElementById("wonText");
-    wonText.style.display = "none";
+    wonText.style.display = null;
 
     const gameOverWrapper = document.getElementById("gameOverWrapper");
-    gameOverWrapper.style.display = "none";
+    gameOverWrapper.style.display = null;
 }
 
 function startGame() {

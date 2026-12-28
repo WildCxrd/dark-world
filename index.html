@@ -69,20 +69,11 @@
             <h1>Dark World</h1>
         </header>
 
-        <ul class="game_setting_buttons_list">
-            <li>
-                <button id="soundToggleButton" class="game_setting_button" onclick="toggleSound()">
-                    <img id="soundToggleImg" src="assets/icons/sound_on.svg"
-                        alt="A speaker icon with sound coming out of it.">
-                </button>
-            </li>
-        </ul>
-
         <div class="mobile_devices_orientation_message">
             <h2>This game only works in...</h2>
             <p>If you would like to play this game, please turn your device.</p>
         </div>
-        
+
         <section class="game_section">
             <canvas id="gameCanvas" class="game_canvas">
             </canvas>
@@ -290,6 +281,15 @@
                     </div>
                 </div>
             </div>
+
+            <ul class="game_setting_buttons_list">
+                <li>
+                    <button id="soundToggleButton" class="game_setting_button" onclick="toggleSound()">
+                        <img id="soundToggleImg" src="assets/icons/sound_on.svg"
+                            alt="A speaker icon with sound coming out of it.">
+                    </button>
+                </li>
+            </ul>
 
             <div id="wonWrapper" class="overlay_heading">
                 <h2>You have survived</h2>

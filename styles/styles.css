@@ -80,8 +80,12 @@ a {
 .game_setting_buttons_list {
     width: 100%;
 
+    padding: 0.5em;
+
     display: flex;
     justify-content: flex-end;
+
+    position: absolute;
 }
 
 .game_setting_button {
@@ -96,14 +100,11 @@ a {
 
     border: 2px solid black;
     border-radius: 8px;
-
-    align-self: flex-end;
-    cursor: pointer;
 }
 
 .game_setting_button:hover,
 .game_setting_button:focus-visible {
-    outline: 2px solid black;
+    outline: 1px solid black;
 }
 
 .game_setting_button:active {

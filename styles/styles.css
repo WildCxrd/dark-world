@@ -237,6 +237,17 @@ a {
     }
 }
 
+@media only screen and (max-height: 600px) {
+    h2 {
+        font-size: 2rem;
+    }
+
+    a,
+    p {
+        font-size: 1rem;
+    }
+}
+
 @media only screen and (orientation: portrait) and (pointer: coarse) {
     .mobile_devices_orientation_message {
         display: flex;

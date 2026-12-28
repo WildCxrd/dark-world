@@ -28,20 +28,19 @@ class Keyboard {
 
     #bindTouchButtonEvents(buttonName, keyProperty) {
         document.getElementById(buttonName).addEventListener("touchstart", (event) => {
-            this[keyProperty] = true;
-            this.#setShiftLeftForDoubleTappedDirection(event, keyProperty);
+            this.#handleTouchEvent(event, keyProperty, true);
         });
 
         document.getElementById(buttonName).addEventListener("touchend", (event) => {
-            this[keyProperty] = false;
-            this.#setShiftLeftForDoubleTappedDirection(event, keyProperty);
+            this.#handleTouchEvent(event, keyProperty, false);
         });
     }
 
-    #setShiftLeftForDoubleTappedDirection(event, keyProperty) {
-        if (keyProperty === "LEFT" || keyProperty === "RIGHT") {
-            event.preventDefault();
+    #handleTouchEvent(event, keyProperty, keyValue) {
+        event.preventDefault();
+        this[keyProperty] = keyValue;
 
+        if (keyProperty === "LEFT" || keyProperty === "RIGHT") {
             const now = new Date().getTime();
             const timesince = now - this.lastTouchTime;
             if ((timesince < this.DOUBLE_TOUCH_TIMEOUT) && (timesince > 0)) {

@@ -32,6 +32,7 @@
     background-image: url("../assets/img/menu/menu_bg.jpg");
     background-repeat: no-repeat;
     background-size: cover;
+    background-position: center;
 
     padding: 2em;
 

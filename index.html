@@ -78,6 +78,11 @@
             </li>
         </ul>
 
+        <div class="mobile_devices_orientation_message">
+            <h2>This game only works in...</h2>
+            <p>If you would like to play this game, please turn your device.</p>
+        </div>
+        
         <section class="game_section">
             <canvas id="gameCanvas" class="game_canvas">
             </canvas>
@@ -87,6 +92,32 @@
             </canvas>
             <canvas id="fadeCanvas" class="fade_canvas">
             </canvas>
+
+            <div class="touch_buttons_panel">
+                <div class="touch_buttons_wrapper">
+                    <button id="leftButton" class="game_setting_button touch_button">
+                        <img src="assets/img/menu/SimpleKeys/Classic/Dark/single/ARROWLEFT.png"
+                            alt="A pixelated arrow left key.">
+                    </button>
+                    <button id="upButton" class="game_setting_button touch_button">
+                        <img src="assets/img/menu/SimpleKeys/Classic/Dark/single/ARROWUP.png"
+                            alt="A pixelated arrow up key.">
+                    </button>
+                    <button id="rightButton" class="game_setting_button touch_button">
+                        <img src="assets/img/menu/SimpleKeys/Classic/Dark/single/ARROWRIGHT.png"
+                            alt="A pixelated arrow right key.">
+                    </button>
+                </div>
+
+                <div class="touch_buttons_wrapper">
+                    <button id="attackButton" class="game_setting_button touch_button">
+                        <img src="assets/img/items/sword.png" alt="A pixelated sword.">
+                    </button>
+                    <button id="blockButton" class="game_setting_button touch_button">
+                        <img src="assets/icons/shield.png" alt="A pixelated wooden shield.">
+                    </button>
+                </div>
+            </div>
 
             <p id="gameMessageText">You shouldn't have read this...</p>
 

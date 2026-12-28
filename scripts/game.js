@@ -6,6 +6,7 @@ let fadeCanvas;
 let world;
 
 function init() {
+    KEYBOARD.bindTouchButtonsEvents();
     Config.loadFromLocalStorage();
     this.setSoundToggleButtonImage();
     gameCanvas = document.getElementById("gameCanvas");
@@ -56,46 +57,4 @@ function startGame() {
     const menuOverlay = document.getElementById("menuOverlay");
     menuOverlay.style.display = "none";
     world.start();
-}
-
-window.addEventListener("keydown", (event) => {
-    setKeyboard(event.code, true);
-});
-
-window.addEventListener("keyup", (event) => {
-    setKeyboard(event.code, false);
-});
-
-function setKeyboard(keyCode, value) {
-    switch (keyCode) {
-        case "ArrowRight":
-            KEYBOARD.RIGHT = value;
-            break;
-        case "KeyD":
-            KEYBOARD.RIGHT = value;
-            break;
-        case "ArrowLeft":
-            KEYBOARD.LEFT = value;
-            break;
-        case "KeyA":
-            KEYBOARD.LEFT = value;
-            break;
-        case "ArrowUp":
-            KEYBOARD.UP = value;
-            break;
-        case "KeyW":
-            KEYBOARD.UP = value;
-            break;
-        case "ShiftLeft":
-            KEYBOARD.SHIFT_LEFT = value;
-            break;
-        case "Space":
-            KEYBOARD.SPACE = value;
-            break;
-        case "KeyQ":
-            KEYBOARD.Q = value;
-            break;
-        default:
-            break;
-    }
 }

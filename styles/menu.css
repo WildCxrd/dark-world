@@ -63,6 +63,16 @@
     cursor: pointer;
 }
 
+.menu_button:hover,
+.menu_button:focus-visible {
+    color: whitesmoke;
+    text-shadow:
+        1px 1px darkred,
+        -1px -1px darkred,
+        1px -1px darkred,
+        -1px 1px darkred;
+}
+
 .slider_wrapper {
     width: 400px;
     font-size: 2rem;
@@ -109,6 +119,7 @@
     align-items: center;
     gap: 40px;
 }
+
 .explanation>p {
     width: 50%;
     line-height: 100%;
@@ -122,6 +133,7 @@
     align-items: center;
     gap: 5px;
 }
+
 .images_wrapper>img {
     height: 34px;
 }
@@ -129,9 +141,11 @@
 .ui_images_wrapper {
     width: 20%;
 }
+
 .ui_images_wrapper>img {
     height: 60px;
 }
+
 .ui_explanation>p {
     width: 80%;
 }

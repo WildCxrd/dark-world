@@ -85,6 +85,7 @@ a {
 
     display: flex;
     justify-content: flex-end;
+    gap: 0.5em;
 
     position: absolute;
 }
@@ -101,6 +102,8 @@ a {
 
     border: 2px solid black;
     border-radius: 8px;
+
+    display: flex;
 }
 
 .game_setting_button:hover,
@@ -219,7 +222,7 @@ a {
     color: white;
 }
 
-@media only screen and (max-width: 1440px) {
+@media only screen and (max-width: 768px) {
     h1 {
         font-size: 4rem;
     }
@@ -231,12 +234,6 @@ a {
     a,
     p {
         font-size: 1.25rem;
-    }
-}
-
-@media only screen and (max-width: 768px) {
-    h1 {
-        font-size: 2.5rem;
     }
 }
 

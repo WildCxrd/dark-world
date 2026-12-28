@@ -5,6 +5,8 @@ let uiCanvas;
 let fadeCanvas;
 let world;
 
+isFullScreen = false;
+
 function init() {
     KEYBOARD.bindTouchButtonsEvents();
     Config.loadFromLocalStorage();
@@ -57,4 +59,16 @@ function startGame() {
     const menuOverlay = document.getElementById("menuOverlay");
     menuOverlay.style.display = "none";
     world.start();
+}
+
+function toggleFullscreen() {
+    isFullScreen = !isFullScreen;
+
+    if (document.fullscreenElement) {
+        document.exitFullscreen();
+    } else {
+        document.getElementById("gameSection").requestFullscreen();
+    }
+
+    document.getElementById("fullscreenToggleButton").blur();
 }

@@ -74,7 +74,7 @@
             <p>If you would like to play this game, please turn your device.</p>
         </div>
 
-        <section class="game_section">
+        <section id="gameSection" class="game_section">
             <div class="game_wrapper">
                 <canvas id="gameCanvas" class="game_canvas">
                 </canvas>
@@ -294,6 +294,12 @@
                         <button id="soundToggleButton" class="game_setting_button" onclick="toggleSound()">
                             <img id="soundToggleImg" src="assets/icons/sound_on.svg"
                                 alt="A speaker icon with sound coming out of it.">
+                        </button>
+                    </li>
+                    <li>
+                        <button id="fullscreenToggleButton" class="game_setting_button" onclick="toggleFullscreen()">
+                            <img src="assets/icons/frame.png"
+                                alt="A wooden frame.">
                         </button>
                     </li>
                 </ul>

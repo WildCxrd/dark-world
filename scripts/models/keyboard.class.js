@@ -40,15 +40,13 @@ class Keyboard {
         event.preventDefault();
         this[keyProperty] = propertyValue;
 
-        if (keyProperty == "LEFT" || keyProperty == "RIGHT") {
-            const now = new Date().getTime();
-            const timesince = now - this.lastTouchTime;
-            if ((timesince < this.DOUBLE_TOUCH_TIMEOUT) && (timesince > 0)) {
-                this.SHIFT_LEFT = true;
+        const now = new Date().getTime();
+        const timesince = now - this.lastTouchTime;
+        if ((timesince < this.DOUBLE_TOUCH_TIMEOUT) && (timesince > 0)) {
+            this.SHIFT_LEFT = true;
 
-            } else {
-                this.SHIFT_LEFT = false;
-            }
+        } else {
+            this.SHIFT_LEFT = false;
         }
 
         this.lastTouchTime = new Date().getTime();

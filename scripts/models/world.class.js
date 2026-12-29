@@ -21,8 +21,9 @@ class World {
     currentCameraPositionX = 0;
     cameraSpeedInPixelsPerFrame = 4;
 
-    playerCharacter = new PlayerCharacter("The Forgotten One", 0, this.GROUND_LINE_POSITION_Y, 65, 30);
-    enemies = [new SkeletonWarrior("Skeleton warrior #1", 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HelmetItem(0, 0)]),
+    playerCharacter = new PlayerCharacter("The Forgotten One", 15, this.GROUND_LINE_POSITION_Y, 65, 30);
+    enemies = [new SkeletonWarrior("Skeleton warrior #1", 200, this.GROUND_LINE_POSITION_Y, this.playerCharacter),
+    new SkeletonSpearman("Skeleton spearman #1", 500, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HelmetItem(0, 0)]),
     new SkeletonArcher("Skeleton archer #1", 800, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new SwordItem(0, 0)])];
     boss;
 

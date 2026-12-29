@@ -305,6 +305,7 @@ class SpriteSheetEntity extends MovableObject {
     checkMeleeAttackHits(opponent) {
         if (this.currentAnimation?.type == ANIMATION_TYPES.ATTACK ||
             this.currentAnimation?.type == ANIMATION_TYPES.RUN_ATTACK) {
+            const opponentIsAbove = this.hitbox.upperRightPoint.y > opponent.hitbox.bottomRightPoint.y;
             let meleeAttackPositionX;
 
             if (this.currentDirection == DIRECTIONS.LEFT) {
@@ -314,9 +315,9 @@ class SpriteSheetEntity extends MovableObject {
             }
 
             if (opponent.positionX < this.positionX) {
-                return meleeAttackPositionX < opponent.hitbox.bottomRightPoint.x;
+                return meleeAttackPositionX < opponent.hitbox.bottomRightPoint.x && !opponentIsAbove;
             } else {
-                return meleeAttackPositionX > opponent.hitbox.bottomLeftPoint.x;
+                return meleeAttackPositionX > opponent.hitbox.bottomLeftPoint.x && !opponentIsAbove;
             }
         }
         return false;

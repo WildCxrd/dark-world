@@ -219,10 +219,25 @@ a {
 
     display: none;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+}
+
+.game_ending_button {
+    all: unset;
+}
+
+.game_ending_button:hover,
+.game_ending_button:focus-visible {
+    text-shadow:
+        1px 1px antiquewhite,
+        -1px -1px antiquewhite,
+        1px -1px antiquewhite,
+        -1px 1px antiquewhite;
 }
 
 .page_footer {

@@ -147,7 +147,11 @@
 }
 
 @media only screen and (orientation: landscape) and (pointer: coarse) {
-    .menu_category{
+    #controlsMenuButton {
+        display: none;
+    }
+
+    .menu_category {
         gap: 5px;
     }
 }

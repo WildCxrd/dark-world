@@ -27,7 +27,8 @@ h2 {
     font-size: 4rem;
 }
 
-p {
+p,
+label {
     font-size: 2rem;
 }
 
@@ -126,11 +127,15 @@ a {
     display: flex;
     flex: 1;
 
-    min-width: 0; /* hebt die min-content-Untergrenze auf */
-    min-height: 0; /* erlaubt Schrumpfen in der Höhe */
-    width: 100%; /* statt shrink-to-fit */
+    min-width: 0;
+    /* hebt die min-content-Untergrenze auf */
+    min-height: 0;
+    /* erlaubt Schrumpfen in der Höhe */
+    width: 100%;
+    /* statt shrink-to-fit */
 
-    container-type: size; /* macht cqw/cqh verfügbar */
+    container-type: size;
+    /* macht cqw/cqh verfügbar */
 
     justify-content: center;
     align-items: center;
@@ -232,7 +237,8 @@ a {
     }
 
     a,
-    p {
+    p,
+    label {
         font-size: 1.25rem;
     }
 }

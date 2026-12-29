@@ -22,9 +22,12 @@ class World {
     cameraSpeedInPixelsPerFrame = 4;
 
     playerCharacter = new PlayerCharacter("The Forgotten One", 15, this.GROUND_LINE_POSITION_Y, 65, 30);
-    enemies = [new SkeletonWarrior("Skeleton warrior #1", 200, this.GROUND_LINE_POSITION_Y, this.playerCharacter),
-    new SkeletonSpearman("Skeleton spearman #1", 500, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HelmetItem(0, 0)]),
-    new SkeletonArcher("Skeleton archer #1", 800, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new SwordItem(0, 0)])];
+    enemies = [new SkeletonWarrior("Skeleton warrior #1", 300, this.GROUND_LINE_POSITION_Y, this.playerCharacter),
+    new SkeletonSpearman("Skeleton spearman #1", 650, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HelmetItem(0, 0)]),
+    new SkeletonArcher("Skeleton archer #1", 750, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new SwordItem(0, 0)]),
+    new SkeletonWarrior("Skeleton warrior #2", 1200, this.GROUND_LINE_POSITION_Y, this.playerCharacter),
+    new SkeletonSpearman("Skeleton spearman #2", 1300, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HelmetItem(0, 0)]),
+    new SkeletonArcher("Skeleton archer #3", 1400, this.GROUND_LINE_POSITION_Y, this.playerCharacter)];
     boss;
 
     backgroundObjects = [new SingleImageEntity(0, 0, "assets/img/background/Battleground1/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
@@ -51,7 +54,7 @@ class World {
     new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 20, this.GROUND_LINE_POSITION_Y, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
     new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 200, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
 
-    items = [new SwordItem(350, this.GROUND_LINE_POSITION_Y)];
+    items = [new SwordItem(650, this.GROUND_LINE_POSITION_Y)];
 
     flyingDecoEntities = [];
     spawnFlyingDecoEntitiesInterval;

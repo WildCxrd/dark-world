@@ -21,7 +21,6 @@ function init() {
     }
 
     world = new World(gameCanvas, uiCanvas, fadeCanvas, KEYBOARD);
-    world.toggleGlobalDebugBoxes();
 }
 
 function bindGameSettingsButtonTouchEvents() {

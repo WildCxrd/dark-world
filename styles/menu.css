@@ -116,8 +116,7 @@
     transition: opacity .2s;
 }
 
-.slider::-webkit-slider-thumb,
-.slider::-moz-range-thumb {
+.slider::-webkit-slider-thumb {
     appearance: none;
     width: 32px;
     height: 32px;
@@ -175,5 +174,15 @@
 
     .menu_category {
         gap: 5px;
+    }
+}
+
+@supports not selector(::-webkit-slider-thumb) {
+    .slider::-moz-range-thumb {
+        appearance: none;
+        width: 32px;
+        height: 32px;
+        background: url("../assets/img/menu/skull.png");
+        cursor: pointer;
     }
 }

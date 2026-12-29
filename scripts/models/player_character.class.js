@@ -14,7 +14,7 @@ class PlayerCharacter extends SpriteSheetEntity {
         const stats = new Stats(100, 10, 2, 50, 130, 290);
         super(name, positionX, positionY, entityHeight, entityWidth, stats);
 
-        this.healthBar = new StatusBar(this.stats.maxHealth, 6, 100, 10, 15, "darkRed", "HP");
+        this.healthBar = new StatusBar(this.stats.maxHealth, 8, 100, 10, 15, "darkRed", "HP");
         const statBadgesPositionY = this.healthBar.positionY + this.healthBar.height + this.STAT_BADGES_GAP;
         this.attackBadge = new CooldownStatusBadge("assets/img/items/sword.png", 12, 12, this.stats.attack, 10, statBadgesPositionY, 24, 12, this.ATTACK_COOLDOWN_MILLISECONDS_RANGE.from);
         const defenseBadgePositionX = this.attackBadge.positionX + this.attackBadge.width + this.STAT_BADGES_GAP;

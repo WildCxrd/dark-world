@@ -8,7 +8,7 @@ class SkeletonSpearman extends Enemy {
         this.droppableItems = droppableItems;
 
         this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/enemies/Skeleton_Spearman/Idle.png", 7, 60, true),
-            new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/enemies/Skeleton_Spearman/walk.png", 7, 60, true, 1000,
+            new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/enemies/Skeleton_Spearman/Walk.png", 7, 60, true, 1000,
                 new SpecificFrameAnimationAudioPlayer(
                     ["assets/sounds/Footsteps/Stone/stone_walk_1.wav",
                         "assets/sounds/Footsteps/Stone/stone_walk_2.wav",

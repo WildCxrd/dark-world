@@ -124,6 +124,8 @@ a {
 }
 
 .mobile_devices_orientation_message {
+    text-align: center;
+
     display: none;
     flex-direction: column;
     justify-content: center;

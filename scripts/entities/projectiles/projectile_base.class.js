@@ -1,4 +1,4 @@
-class Projectile extends SingleImageEntity {
+class ProjectileBase extends SingleImageEntity {
     DAMAGE = 0;
 
     speedInPixelsPerSecond;

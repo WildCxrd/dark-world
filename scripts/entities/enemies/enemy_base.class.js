@@ -1,4 +1,4 @@
-class Enemy extends SpriteSheetEntity {
+class EnemyBase extends SpriteSheetEntity {
     targetEntity;
     healthBar;
     healthBarYOffset = 10;

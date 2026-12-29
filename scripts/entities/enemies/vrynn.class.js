@@ -1,4 +1,4 @@
-class Vrynn extends Boss {
+class Vrynn extends BossBase {
     ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(500, 2000);
 
     constructor(positionX, positionY, targetEntity) {

@@ -1,4 +1,4 @@
-class SkeletonArcher extends RangedAttackEnemy {
+class SkeletonArcher extends RangedAttackEnemyBase {
     ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(1500, 2000);
     aggroRange = 400;
 

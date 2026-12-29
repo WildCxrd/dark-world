@@ -1,4 +1,4 @@
-class Bat extends Enemy {
+class Bat extends EnemyBase {
     constructor(positionX, positionY, entityHeight, entityWidth, name = "Bat") {
         const stats = new Stats(10, 5, 0, 10, 100, 0);
         super(name, positionX, positionY, entityHeight, entityWidth, stats);

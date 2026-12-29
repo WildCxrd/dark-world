@@ -1,4 +1,4 @@
-class Arrow extends Projectile {
+class Arrow extends ProjectileBase {
     DAMAGE = 5;
 
     constructor(positionX, positionY, direction, showDebugBoxes = false) {

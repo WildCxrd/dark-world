@@ -1,4 +1,4 @@
-class RangedAttackEnemy extends Enemy {
+class RangedAttackEnemyBase extends EnemyBase {
     shotProjectiles = [];
 
     constructor(name, positionX, positionY, height, width, stats, targetEntity) {

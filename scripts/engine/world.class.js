@@ -213,7 +213,7 @@ class World {
     updateEnemy(enemy, elapsedMilliseconds) {
         enemy.update(elapsedMilliseconds)
 
-        if (enemy instanceof (RangedAttackEnemy)) {
+        if (enemy instanceof (RangedAttackEnemyBase)) {
             this.cleanUpEnemyProjectiles(enemy);
         }
     }
@@ -235,7 +235,7 @@ class World {
     }
 
     checkEnemyCollision(enemy) {
-        if (enemy != null && enemy instanceof (Enemy)) {
+        if (enemy != null && enemy instanceof (EnemyBase)) {
             if (!enemy.checkIsDead()) {
                 if (enemy.collidesWith(this.playerCharacter.hitbox) && this.playerCharacter.checkCanTakeDamage()) {
                     this.playerCharacterCollisionTimer = 0;
@@ -268,7 +268,7 @@ class World {
     }
 
     checkProjectilesCollision(enemy) {
-        if (enemy != null && enemy instanceof (RangedAttackEnemy)) {
+        if (enemy != null && enemy instanceof (RangedAttackEnemyBase)) {
             for (const projectile of enemy.shotProjectiles) {
                 if (!projectile.wasBlocked && this.playerCharacter.collidesWith(projectile.hitbox)) {
                     if (this.playerCharacter.checkBlocks() && this.playerCharacter.currentDirection != projectile.direction) {

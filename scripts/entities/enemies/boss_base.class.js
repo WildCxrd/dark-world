@@ -1,4 +1,4 @@
-class Boss extends Enemy {
+class BossBase extends EnemyBase {
     introAnimationHasStarted = false;
     introAnimationHasEnded = false;
 

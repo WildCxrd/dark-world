@@ -1,4 +1,4 @@
-class SkeletonSpearman extends Enemy {
+class SkeletonSpearman extends EnemyBase {
     ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(1000, 1500);
 
     constructor(name, positionX, positionY, targetEntity, droppableItems = []) {

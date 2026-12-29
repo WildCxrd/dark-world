@@ -1,4 +1,4 @@
-class SkeletonWarrior extends Enemy {
+class SkeletonWarrior extends EnemyBase {
     ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(500, 1500);
 
     constructor(name, positionX, positionY, targetEntity, droppableItems = []) {

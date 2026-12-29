@@ -36,22 +36,24 @@ class Keyboard {
         });
     }
 
-    #handleTouchEvent(event, keyProperty, keyValue) {
+       #handleTouchEvent(event, keyProperty, keyValue) {
         event.preventDefault();
         this[keyProperty] = keyValue;
 
-        if (keyProperty === "LEFT" || keyProperty === "RIGHT") {
-            const now = new Date().getTime();
-            const timesince = now - this.lastTouchTime;
-            if ((timesince < this.DOUBLE_TOUCH_TIMEOUT) && (timesince > 0)) {
-                this.SHIFT_LEFT = true;
-
-            } else {
-                this.SHIFT_LEFT = false;
-            }
+        if (keyProperty !== "LEFT" && keyProperty !== "RIGHT") {
+            return;
         }
 
-        this.lastTouchTime = new Date().getTime();
+        const now = new Date().getTime();
+
+        if (keyValue) {
+            const timesince = now - this.lastTouchTime;
+            this.SHIFT_LEFT = (timesince > 0) && (timesince < this.DOUBLE_TOUCH_TIMEOUT);
+        } else {
+            this.SHIFT_LEFT = false;
+        }
+
+        this.lastTouchTime = now;
     }
 
     #bindKeyboardEvents() {

@@ -137,7 +137,8 @@ class SpriteSheetEntity extends MovableObject {
         if (this.currentAnimation == null) {
             this.currentAnimation = newAnimation;
             this.currentAnimation.start();
-        } else if (newAnimationType == ANIMATION_TYPES.HURT) {
+        } else if (newAnimationType == ANIMATION_TYPES.HURT ||
+            newAnimationType == ANIMATION_TYPES.JUMP) {
             this.currentAnimation.stop();
             this.currentAnimation = newAnimation;
             this.currentAnimation.start();
@@ -150,7 +151,8 @@ class SpriteSheetEntity extends MovableObject {
             this.currentAnimation.stop();
             this.currentAnimation = newAnimation;
             this.currentAnimation.start();
-        } else if (newAnimationType === ANIMATION_TYPES.DEAD ||
+        }
+        else if (newAnimationType === ANIMATION_TYPES.DEAD ||
             this.currentAnimation.hasFinished ||
             this.currentAnimation.loop && newAnimation.type != this.currentAnimation.type) {
 

@@ -1,5 +1,3 @@
-- BUG: Springt man nach dem Angreifen, spielt die Sprunganimation nicht.
-
 - Wenn Skelette verletzt werden verursachen sie ein Knochenknacken. Dieses läuft unter "voiceVolume", weil die Animation vorgibt, das es "gesagt" wird. Ändern? Lieber Schrei abspielen und das Knochenknacken on hit?
 
 - BUG: Touch-Steuerung: nach dem Laufangriff bleibt die Laufangriffanimation auch für normale Angriffe bestehen?

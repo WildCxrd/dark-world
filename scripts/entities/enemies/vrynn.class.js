@@ -3,7 +3,7 @@ class Vrynn extends Boss {
 
     constructor(positionX, positionY, targetEntity) {
         const stats = new Stats(100, 30, 5, 20, 150, 200);
-        super("Vrynn, Terror of the Eternal Night", positionX, positionY, 100, 80, stats, targetEntity);
+        super("Vrynn, Terror of the Eternal Night", positionX, positionY, 80, 80, stats, targetEntity);
 
         this.animationPool.push(new SpriteSheetAnimation(ANIMATION_TYPES.IDLE, "assets/img/enemies/Black_Werewolf/Idle.png", 8, 74, true),
             new SpriteSheetAnimation(ANIMATION_TYPES.WALK, "assets/img/enemies/Black_Werewolf/walk.png", 11, 60, true, 1000,

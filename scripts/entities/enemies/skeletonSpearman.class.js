@@ -3,7 +3,7 @@ class SkeletonSpearman extends Enemy {
 
     constructor(name, positionX, positionY, targetEntity, droppableItems = []) {
         const stats = new Stats(20, 13, 7, 50, 100, 300);
-        super(name, positionX, positionY, 65, 35, stats, targetEntity);
+        super(name, positionX, positionY, 65, 30, stats, targetEntity);
 
         this.droppableItems = droppableItems;
 

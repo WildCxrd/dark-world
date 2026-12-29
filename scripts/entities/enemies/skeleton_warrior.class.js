@@ -1,5 +1,5 @@
 class SkeletonWarrior extends Enemy {
-    ATTACK_COOLDOWN_MILLISECONDS = 3000;
+    ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(500, 1500);
 
     constructor(name, positionX, positionY, targetEntity, droppableItems = []) {
         const stats = new Stats(20, 10, 5, 20, 100, 300);

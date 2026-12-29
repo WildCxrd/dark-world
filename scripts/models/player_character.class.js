@@ -1,5 +1,5 @@
 class PlayerCharacter extends SpriteSheetEntity {
-    ATTACK_COOLDOWN_MILLISECONDS = 1000;
+    ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(1000, 1000);
     STAT_BADGES_GAP = 5;
 
     healthBar;
@@ -16,7 +16,7 @@ class PlayerCharacter extends SpriteSheetEntity {
 
         this.healthBar = new StatusBar(this.stats.maxHealth, 6, 100, 10, 15, "darkRed", "HP");
         const statBadgesPositionY = this.healthBar.positionY + this.healthBar.height + this.STAT_BADGES_GAP;
-        this.attackBadge = new CooldownStatusBadge("assets/img/items/sword.png", 12, 12, this.stats.attack, 10, statBadgesPositionY, 24, 12, this.ATTACK_COOLDOWN_MILLISECONDS);
+        this.attackBadge = new CooldownStatusBadge("assets/img/items/sword.png", 12, 12, this.stats.attack, 10, statBadgesPositionY, 24, 12, this.ATTACK_COOLDOWN_MILLISECONDS_RANGE.from);
         const defenseBadgePositionX = this.attackBadge.positionX + this.attackBadge.width + this.STAT_BADGES_GAP;
         this.defenseBadge = new StatusBadge("assets/img/items/helmet.png", 12, 12, this.stats.defense, defenseBadgePositionX, statBadgesPositionY, 24, 12);
 

@@ -1,5 +1,5 @@
 class Vrynn extends Boss {
-    ATTACK_COOLDOWN_MILLISECONDS = 3000;
+    ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(500, 2000);
 
     constructor(positionX, positionY, targetEntity) {
         const stats = new Stats(100, 30, 5, 20, 150, 200);

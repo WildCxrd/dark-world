@@ -1,5 +1,5 @@
 class SkeletonArcher extends RangedAttackEnemy {
-    ATTACK_COOLDOWN_MILLISECONDS = 3000;
+    ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(1500, 2000);
     aggroRange = 400;
 
     constructor(name, positionX, positionY, targetEntity, droppableItems = []) {

@@ -1,5 +1,5 @@
 class SkeletonSpearman extends Enemy {
-    ATTACK_COOLDOWN_MILLISECONDS = 3000;
+    ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(1000, 1500);
 
     constructor(name, positionX, positionY, targetEntity, droppableItems = []) {
         const stats = new Stats(20, 13, 7, 50, 100, 300);

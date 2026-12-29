@@ -1,5 +1,5 @@
 class SpriteSheetEntity extends MovableObject {
-    ATTACK_COOLDOWN_MILLISECONDS;
+    ATTACK_COOLDOWN_MILLISECONDS_RANGE;
 
     animationPool = [];
     currentAnimation;
@@ -86,12 +86,12 @@ class SpriteSheetEntity extends MovableObject {
 
     meleeAttack() {
         this.setNewAnimation(ANIMATION_TYPES.ATTACK);
-        this.attackCooldownRemaining = this.ATTACK_COOLDOWN_MILLISECONDS;
+        this.attackCooldownRemaining = this.calculateAttackCooldown();
     }
 
     runMeleeAttack() {
         this.setNewAnimation(ANIMATION_TYPES.RUN_ATTACK);
-        this.attackCooldownRemaining = this.ATTACK_COOLDOWN_MILLISECONDS;
+        this.attackCooldownRemaining = this.calculateAttackCooldown();
     }
 
     block() {
@@ -108,7 +108,7 @@ class SpriteSheetEntity extends MovableObject {
 
     rangedAttack() {
         this.setNewAnimation(ANIMATION_TYPES.RANGED_ATTACK);
-        this.attackCooldownRemaining = this.ATTACK_COOLDOWN_MILLISECONDS;
+        this.attackCooldownRemaining = this.calculateAttackCooldown();
     }
 
     takeDamage(damageValue = 0) {
@@ -175,6 +175,14 @@ class SpriteSheetEntity extends MovableObject {
 
         if (this.attackCooldownRemaining > 0) {
             this.attackCooldownRemaining -= elapsedMilliseconds;
+        }
+    }
+
+    calculateAttackCooldown() {
+        if (this.ATTACK_COOLDOWN_MILLISECONDS_RANGE.from == this.ATTACK_COOLDOWN_MILLISECONDS_RANGE.to) {
+            return this.ATTACK_COOLDOWN_MILLISECONDS_RANGE.from;
+        } else {
+            return Math.floor(Math.random() * this.ATTACK_COOLDOWN_MILLISECONDS_RANGE.to) + this.ATTACK_COOLDOWN_MILLISECONDS_RANGE.from;
         }
     }
 
@@ -252,7 +260,7 @@ class SpriteSheetEntity extends MovableObject {
                 this.currentAnimation.type != ANIMATION_TYPES.HURT &&
                 this.currentAnimation.type != ANIMATION_TYPES.JUMP &&
                 this.currentAnimation.type != ANIMATION_TYPES.ATTACK &&
-                this.currentAnimation.type != ANIMATION_TYPES.BLOCK && 
+                this.currentAnimation.type != ANIMATION_TYPES.BLOCK &&
                 this.currentAnimation.type != ANIMATION_TYPES.HURT;
         }
         return true;

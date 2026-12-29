@@ -213,6 +213,8 @@ a {
 }
 
 .overlay_heading {
+    color: darkred;
+
     height: fit-content;
 
     display: none;

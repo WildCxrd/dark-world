@@ -9,6 +9,7 @@ isFullScreen = false;
 
 function init() {
     KEYBOARD.bindTouchButtonsEvents();
+    this.bindGameSettingsButtonTouchEvents();
     Config.loadFromLocalStorage();
     this.setSoundToggleButtonImage();
     gameCanvas = document.getElementById("gameCanvas");
@@ -21,6 +22,18 @@ function init() {
 
     world = new World(gameCanvas, uiCanvas, fadeCanvas, KEYBOARD);
     world.toggleGlobalDebugBoxes();
+}
+
+function bindGameSettingsButtonTouchEvents() {
+    document.getElementById("soundToggleButton").addEventListener("touchstart", (event) => {
+        event.preventDefault();
+        toggleSound();
+    });
+
+    document.getElementById("fullscreenToggleButton").addEventListener("touchstart", (event) => {
+        event.preventDefault();
+        toggleFullscreen();
+    });
 }
 
 function setSoundToggleButtonImage() {

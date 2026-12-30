@@ -240,13 +240,17 @@ a {
 .page_footer {
     width: 100%;
 
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
+    color: white;
 }
 
 .page_footer a {
     color: white;
+}
+
+.page_footer ul {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 @media only screen and (max-width: 1060px),

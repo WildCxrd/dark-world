@@ -19,9 +19,8 @@ class RangedAttackEnemyBase extends EnemyBase {
         if (!this.checkIsDead()) {
             if (this.checkTargetIsWithinAggroRange()) {
                 if (this.checkTargetIsWithinMeleeAttackRange()) {
-                    this.currentDirection = this.getDirectionToTarget();
-                    
                     if (!this.targetEntity.checkIsDead() && this.checkCanAttack()) {
+                        this.currentDirection = this.getDirectionToTarget();
                         this.meleeAttack();
                     }
                     else {
@@ -30,6 +29,7 @@ class RangedAttackEnemyBase extends EnemyBase {
                 }
                 else {
                     if (!this.targetEntity.checkIsDead() && this.checkCanAttack()) {
+                        this.currentDirection = this.getDirectionToTarget();
                         this.rangedAttack();
                     } else {
                         this.idle();

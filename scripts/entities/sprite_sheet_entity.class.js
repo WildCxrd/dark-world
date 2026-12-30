@@ -120,7 +120,6 @@ class SpriteSheetEntity extends MovableObject {
                 this.die();
             } else {
                 this.setNewAnimation(ANIMATION_TYPES.HURT);
-                console.log(`${this.name} took ${damageToTake} damage.`);
             }
         }
     }
@@ -128,7 +127,6 @@ class SpriteSheetEntity extends MovableObject {
     die() {
         this.stats.currentHealth = 0;
         this.setNewAnimation(ANIMATION_TYPES.DEAD);
-        console.log(`${this.name} has died.`);
     }
 
     setNewAnimation(newAnimationType) {

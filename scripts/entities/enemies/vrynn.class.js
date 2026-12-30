@@ -1,7 +1,21 @@
+/**
+ * @fileoverview Defines Vrynn boss combat, intro jump sequence, melee behavior, animations, and attack cooldowns.
+ */
+
+/**
+ * Vrynn boss with 100 health, 30 attack, 5 defense, jump intro, and mobile melee combat.
+ */
+
 class Vrynn extends BossBase {
     ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(500, 2000);
 
-    constructor(positionX, positionY, targetEntity) {
+        /**
+         * Creates Vrynn stats, animation pool, 500?2000 ms cooldown range, and idle state.
+         * @param {number} positionX - Initial horizontal world coordinate.
+         * @param {number} positionY - Initial vertical world coordinate.
+         * @param {SpriteSheetEntity} targetEntity - Entity this enemy targets.
+         */
+        constructor(positionX, positionY, targetEntity) {
         const stats = new Stats(100, 30, 5, 20, 150, 200);
         super("Vrynn, Terror of the Eternal Night", positionX, positionY, 80, 80, stats, targetEntity);
 
@@ -40,7 +54,14 @@ class Vrynn extends BossBase {
         this.idle();
     }
 
-    update(elapsedMilliseconds, groundLinePositionY, gravityAcceleration) {
+        /**
+         * Updates Vrynn; before intro ends it plays the intro, afterward it executes mobile melee behavior.
+         * @param {number} elapsedMilliseconds - Milliseconds elapsed since the previous update.
+         * @param {number} groundLinePositionY - Y coordinate where landing occurs.
+         * @param {number} gravityAcceleration - Gravity acceleration applied during jump.
+         * @returns {void} No return value.
+         */
+        update(elapsedMilliseconds, groundLinePositionY, gravityAcceleration) {
         super.update(elapsedMilliseconds);
 
         if (!this.introAnimationHasEnded) {
@@ -51,7 +72,14 @@ class Vrynn extends BossBase {
         }
     }
 
-    playIntroAnimation(elapsedMilliseconds, groundLinePositionY, gravityAcceleration) {
+        /**
+         * Starts a left-facing jump, continues it until landing, then idles for two seconds before ending intro.
+         * @param {number} elapsedMilliseconds - Milliseconds elapsed since the previous update.
+         * @param {number} groundLinePositionY - Y coordinate where landing occurs.
+         * @param {number} gravityAcceleration - Gravity acceleration applied during jump.
+         * @returns {void} No return value.
+         */
+        playIntroAnimation(elapsedMilliseconds, groundLinePositionY, gravityAcceleration) {
         if (!this.introAnimationHasStarted) {
             this.currentDirection = DIRECTIONS.LEFT;
             this.jump(elapsedMilliseconds, true, groundLinePositionY, gravityAcceleration);

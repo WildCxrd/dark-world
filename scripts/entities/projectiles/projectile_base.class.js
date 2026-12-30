@@ -1,3 +1,11 @@
+/**
+ * @fileoverview Defines directional projectile movement, blocked-projectile falling, image flipping, hitbox geometry, and damage data.
+ */
+
+/**
+ * Directional projectile that moves, flips, falls when blocked, and exposes projectile hitbox geometry.
+ */
+
 class ProjectileBase extends SingleImageEntity {
     DAMAGE = 0;
 
@@ -8,7 +16,20 @@ class ProjectileBase extends SingleImageEntity {
 
     wasBlocked = false;
 
-    constructor(positionX, positionY, imagePath, imageWidth, imageHeight, projectileWidth, projectileHeight, speedInPixelsPerSecond, direction, showDebugBoxes) {
+        /**
+         * Stores projectile dimensions, speed, direction, debug setting, and loads the source image.
+         * @param {number} positionX - Initial horizontal world coordinate.
+         * @param {number} positionY - Initial vertical world coordinate.
+         * @param {string} imagePath - URL of the image to load.
+         * @param {number} imageWidth - Source image display width.
+         * @param {number} imageHeight - Source image display height.
+         * @param {number} projectileWidth - Projectile hitbox width.
+         * @param {number} projectileHeight - Projectile hitbox height.
+         * @param {number} speedInPixelsPerSecond - Projectile speed in pixels per second.
+         * @param {string} direction - Horizontal direction constant.
+         * @param {boolean} showDebugBoxes - Whether debug bounds are drawn.
+         */
+        constructor(positionX, positionY, imagePath, imageWidth, imageHeight, projectileWidth, projectileHeight, speedInPixelsPerSecond, direction, showDebugBoxes) {
         super(positionX, positionY, imagePath, imageWidth, imageHeight);
         this.projectileWidth = projectileWidth;
         this.projectileHeight = projectileHeight;
@@ -17,7 +38,12 @@ class ProjectileBase extends SingleImageEntity {
         this.showDebugBoxes = showDebugBoxes;
     }
 
-    update(elapsedMilliseconds) {
+        /**
+         * Recalculates hitbox; if blocked, reverses horizontally and falls, otherwise moves in its direction.
+         * @param {number} elapsedMilliseconds - Milliseconds elapsed since the previous update.
+         * @returns {void} No return value.
+         */
+        update(elapsedMilliseconds) {
         super.update();
 
         if (this.wasBlocked) {
@@ -34,7 +60,12 @@ class ProjectileBase extends SingleImageEntity {
         }
     }
 
-    drawImage(ctx) {
+        /**
+         * Flips the canvas horizontally for leftward projectiles before drawing the source image.
+         * @param {CanvasRenderingContext2D} ctx - Canvas drawing context for rendering.
+         * @returns {void} No return value.
+         */
+        drawImage(ctx) {
         if (this.direction == DIRECTIONS.LEFT) {
             ctx.save();
             ctx.translate(2 * this.positionX, 0);
@@ -47,7 +78,11 @@ class ProjectileBase extends SingleImageEntity {
         }
     }
 
-    calculateHitbox() {
+        /**
+         * Builds a narrow projectile hitbox centered vertically on the source image for the current direction.
+         * @returns {void} No return value.
+         */
+        calculateHitbox() {
         const halfImageHeight = this.height / 2;
         const halfProjectileHeight = this.projectileHeight / 2;
 

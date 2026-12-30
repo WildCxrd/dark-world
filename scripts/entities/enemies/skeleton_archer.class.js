@@ -1,8 +1,24 @@
+/**
+ * @fileoverview Defines the ranged skeleton archer with its combat stats, animation pool, arrow shooting, and immobile ranged behavior.
+ */
+
+/**
+ * Ranged skeleton archer with 20 health, 10 attack, 5 defense, and a 400-pixel aggro range.
+ */
+
 class SkeletonArcher extends RangedAttackEnemyBase {
     ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(1500, 2000);
     aggroRange = 400;
 
-    constructor(name, positionX, positionY, targetEntity, droppableItems = []) {
+        /**
+         * Creates stats, animations, droppable items, and an idle archer at the supplied position.
+         * @param {string} name - Entity display name.
+         * @param {number} positionX - Initial horizontal world coordinate.
+         * @param {number} positionY - Initial vertical world coordinate.
+         * @param {SpriteSheetEntity} targetEntity - Entity this enemy targets.
+         * @param {ItemBase[]} droppableItems - Items this enemy can drop.
+         */
+        constructor(name, positionX, positionY, targetEntity, droppableItems = []) {
         const stats = new Stats(20, 10, 5, 20, 100, 300);
         super(name, positionX, positionY, 65, 30, stats, targetEntity);
 
@@ -47,12 +63,21 @@ class SkeletonArcher extends RangedAttackEnemyBase {
         this.idle();
     }
 
-    update(elapsedMilliseconds) {
+        /**
+         * Updates the archer and executes its immobile ranged-or-melee behavior.
+         * @param {number} elapsedMilliseconds - Milliseconds elapsed since the previous update.
+         * @returns {void} No return value.
+         */
+        update(elapsedMilliseconds) {
         super.update(elapsedMilliseconds);
         this.executeImmobileRangedBehaviour();
     }
 
-    shootArrow() {
+        /**
+         * Calculates arrow start height and adds a directed Arrow to the tracked projectiles.
+         * @returns {void} No return value.
+         */
+        shootArrow() {
         const startHeight = this.hitbox.bottomLeftPoint.y - 72;
         super.shootProjectile(new Arrow(this.positionX, startHeight, this.currentDirection, this.showDebugBoxes));
     }

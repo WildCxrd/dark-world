@@ -1,3 +1,10 @@
+/**
+ * @fileoverview Defines animated sprite-sheet entities with movement, jumping, attacks, damage, hitbox, animation, cooldown, and debug behavior.
+ */
+
+/**
+ * Animated sprite-sheet entity with movement, jumping, combat, damage, hitbox, cooldown, and debug behavior.
+ */
 class SpriteSheetEntity extends MovableObject {
     ATTACK_COOLDOWN_MILLISECONDS_RANGE;
 
@@ -22,6 +29,15 @@ class SpriteSheetEntity extends MovableObject {
 
     showDebugBoxes = false;
 
+    /**
+     * Stores name, dimensions, and stats after initializing the movable base position.
+     * @param {string} name - Entity display name.
+     * @param {number} positionX - Initial horizontal world coordinate.
+     * @param {number} positionY - Initial vertical world coordinate.
+     * @param {number} height - Display height in pixels.
+     * @param {number} width - Display width in pixels.
+     * @param {Stats} stats - Combat and movement attributes.
+     */
     constructor(name, positionX, positionY, height, width, stats) {
         super(positionX, positionY);
 
@@ -31,34 +47,67 @@ class SpriteSheetEntity extends MovableObject {
         this.stats = stats;
     }
 
+    /**
+     * Starts walking animation, faces left, and moves left at walk speed for elapsed time.
+     * @param {number} elapsedMilliseconds - Milliseconds elapsed since the previous update.
+     * @returns {void} No return value.
+
+     */
     walkLeft(elapsedMilliseconds) {
         this.setNewAnimation(ANIMATION_TYPES.WALK);
         this.currentDirection = DIRECTIONS.LEFT;
         super.moveLeft(this.calcaulateDistanceInPixels(this.stats.walkSpeedInPixelsPerSecond, elapsedMilliseconds));
     }
 
+    /**
+     * Starts walking animation, faces right, and moves right at walk speed for elapsed time.
+     * @param {number} elapsedMilliseconds - Milliseconds elapsed since the previous update.
+     * @returns {void} No return value.
+     */
     walkRight(elapsedMilliseconds) {
         this.setNewAnimation(ANIMATION_TYPES.WALK);
         this.currentDirection = DIRECTIONS.RIGHT;
         super.moveRight(this.calcaulateDistanceInPixels(this.stats.walkSpeedInPixelsPerSecond, elapsedMilliseconds));
     }
 
+    /**
+     * Starts running animation, faces left, and moves left at run speed for elapsed time.
+     * @param {number} elapsedMilliseconds - Milliseconds elapsed since the previous update.
+     * @returns {void} No return value.
+     */
     runLeft(elapsedMilliseconds) {
         this.setNewAnimation(ANIMATION_TYPES.RUN);
         this.currentDirection = DIRECTIONS.LEFT;
         super.moveLeft(this.calcaulateDistanceInPixels(this.stats.runSpeedInPixelsPerSecond, elapsedMilliseconds));
     }
 
+    /**
+     * Starts running animation, faces right, and moves right at run speed for elapsed time.
+     * @param {number} elapsedMilliseconds - Milliseconds elapsed since the previous update.
+     * @returns {void} No return value.
+     */
     runRight(elapsedMilliseconds) {
         this.setNewAnimation(ANIMATION_TYPES.RUN);
         this.currentDirection = DIRECTIONS.RIGHT;
         super.moveRight(this.calcaulateDistanceInPixels(this.stats.runSpeedInPixelsPerSecond, elapsedMilliseconds));
     }
 
+    /**
+     * Switches to idle animation.
+     * @returns {void} No return value.
+     */
     idle() {
         this.setNewAnimation(ANIMATION_TYPES.IDLE);
     }
 
+    /**
+     * Starts or continues a jump, applies vertical acceleration and horizontal speed, and lands at the ground line.
+     * @param {number} elapsedMilliseconds - Milliseconds elapsed since the previous update.
+     * @param {boolean} isRunning - Whether jump movement uses run speed.
+     * @param {number} groundLinePositionY - Y coordinate where landing occurs.
+     * @param {number} acceleration - Gravity acceleration in pixels per second squared.
+     * @returns {void} No return value.
+     */
     jump(elapsedMilliseconds, isRunning, groundLinePositionY, acceleration) {
         if (!this.isJumping) {
             this.isJumping = true;
@@ -84,33 +133,62 @@ class SpriteSheetEntity extends MovableObject {
         }
     }
 
+    /**
+     * Starts melee attack animation and sets a randomized attack cooldown.
+     * @returns {void} No return value.
+     */
     meleeAttack() {
         this.setNewAnimation(ANIMATION_TYPES.ATTACK);
         this.attackCooldownRemaining = this.calculateAttackCooldown();
     }
 
+    /**
+     * Starts running melee attack animation and sets a randomized attack cooldown.
+     * @returns {void} No return value.
+     */
     runMeleeAttack() {
         this.setNewAnimation(ANIMATION_TYPES.RUN_ATTACK);
         this.attackCooldownRemaining = this.calculateAttackCooldown();
     }
 
+    /**
+     * Starts block animation.
+     * @returns {void} No return value.
+     */
     block() {
         this.setNewAnimation(ANIMATION_TYPES.BLOCK);
     }
 
+    /**
+     * Starts defended animation.
+     * @returns {void} No return value.
+     */
     defended() {
         this.setNewAnimation(ANIMATION_TYPES.DEFENDED);
     }
 
+    /**
+     * Starts repelled animation.
+     * @returns {void} No return value.
+     */
     repelled() {
         this.setNewAnimation(ANIMATION_TYPES.REPELLED);
     }
 
+    /**
+     * Starts ranged attack animation and sets a randomized attack cooldown.
+     * @returns {void} No return value.
+     */
     rangedAttack() {
         this.setNewAnimation(ANIMATION_TYPES.RANGED_ATTACK);
         this.attackCooldownRemaining = this.calculateAttackCooldown();
     }
 
+    /**
+     * If damage exceeds defense, subtracts net damage, then dies or switches to hurt animation.
+     * @param {number} damageValue - Incoming damage before defense reduction.
+     * @returns {void} No return value.
+     */
     takeDamage(damageValue = 0) {
         if (damageValue > this.stats.defense) {
             const damageToTake = damageValue - this.stats.defense;
@@ -124,11 +202,20 @@ class SpriteSheetEntity extends MovableObject {
         }
     }
 
+    /**
+     * Sets health to zero and starts dead animation.
+     * @returns {void} No return value.
+     */
     die() {
         this.stats.currentHealth = 0;
         this.setNewAnimation(ANIMATION_TYPES.DEAD);
     }
 
+    /**
+     * Selects pooled animation and transitions only when current state permits, resetting attack handling when needed.
+     * @param {string} newAnimationType - Animation type to transition to.
+     * @returns {void} No return value.
+     */
     setNewAnimation(newAnimationType) {
         const newAnimation = this.getAnimationFromPool(newAnimationType);
 
@@ -166,6 +253,11 @@ class SpriteSheetEntity extends MovableObject {
         }
     }
 
+    /**
+     * Advances current animation, recalculates hitbox, and decrements attack cooldown.
+     * @param {number} elapsedMilliseconds - Milliseconds elapsed since the previous update.
+     * @returns {void} No return value.
+     */
     update(elapsedMilliseconds) {
         if (this.currentAnimation != null) {
             this.currentAnimation.update(elapsedMilliseconds);
@@ -178,6 +270,10 @@ class SpriteSheetEntity extends MovableObject {
         }
     }
 
+    /**
+     * Returns fixed range value or a random integer from the configured cooldown range.
+     * @returns {number} Fixed cooldown in milliseconds, or a random value from the configured inclusive range.
+     */
     calculateAttackCooldown() {
         if (this.ATTACK_COOLDOWN_MILLISECONDS_RANGE.from == this.ATTACK_COOLDOWN_MILLISECONDS_RANGE.to) {
             return this.ATTACK_COOLDOWN_MILLISECONDS_RANGE.from;
@@ -186,6 +282,10 @@ class SpriteSheetEntity extends MovableObject {
         }
     }
 
+    /**
+     * Builds hitbox corners from position, current frame height, and configured entity dimensions.
+     * @returns {void} No return value.
+     */
     calculateHitbox() {
         if (this.currentAnimation == null) {
             return;
@@ -199,6 +299,11 @@ class SpriteSheetEntity extends MovableObject {
         this.hitbox.bottomRightPoint = new Point(this.positionX + (this.width / 2), this.positionY + frameHeight);
     }
 
+    /**
+     * Draws current frame with direction scaling and optional frame/hitbox debug outlines.
+     * @param {CanvasRenderingContext2D} ctx - Canvas drawing context for rendering.
+     * @returns {void} No return value.
+     */
     draw(ctx) {
         if (this.currentAnimation != null) {
             const frameWidth = this.currentAnimation.getFrameWidth();
@@ -221,6 +326,13 @@ class SpriteSheetEntity extends MovableObject {
         }
     }
 
+    /**
+     * Draws the current sprite-sheet frame at the configured anchor and dimensions.
+     * @param {CanvasRenderingContext2D} ctx - Canvas drawing context for rendering.
+     * @param {number} frameWidth - Current frame width.
+     * @param {number} frameHeight - Current frame height.
+     * @returns {void} No return value.
+     */
     drawSpriteSheetImage(ctx, frameWidth, frameHeight) {
         ctx.drawImage(
             this.currentAnimation.spriteSheet,
@@ -230,6 +342,11 @@ class SpriteSheetEntity extends MovableObject {
             frameWidth, frameHeight);
     }
 
+    /**
+     * Draws green melee range and red entity hitbox outlines.
+     * @param {CanvasRenderingContext2D} ctx - Canvas drawing context for rendering.
+     * @returns {void} No return value.
+     */
     drawDebugBoxes(ctx) {
         ctx.strokeStyle = "green";
         if (this.currentDirection == DIRECTIONS.LEFT) {
@@ -247,6 +364,11 @@ class SpriteSheetEntity extends MovableObject {
             this.width, this.height);
     }
 
+    /**
+     * Returns whether this hitbox overlaps another hitbox on both axes.
+     * @param {Hitbox} hitbox - Hitbox to test for overlap.
+     * @returns {boolean} True when the queried condition is satisfied; otherwise false.
+     */
     collidesWith(hitbox) {
         return this.hitbox.bottomLeftPoint.x < hitbox.bottomRightPoint.x &&
             this.hitbox.bottomRightPoint.x > hitbox.bottomLeftPoint.x &&
@@ -254,6 +376,10 @@ class SpriteSheetEntity extends MovableObject {
             this.hitbox.bottomLeftPoint.y > hitbox.upperLeftPoint.y;
     }
 
+    /**
+     * Returns whether alive and current animation does not prohibit movement.
+     * @returns {boolean} True when the queried condition is satisfied; otherwise false.
+     */
     checkCanMove() {
         if (this.currentAnimation != null) {
             return !this.checkIsDead() &&
@@ -266,6 +392,10 @@ class SpriteSheetEntity extends MovableObject {
         return true;
     }
 
+    /**
+     * Returns whether alive and current animation is neither hurt nor dead.
+     * @returns {boolean} True when the queried condition is satisfied; otherwise false.
+     */
     checkCanTakeDamage() {
         if (this.currentAnimation != null) {
             return !this.checkIsDead() &&
@@ -275,6 +405,10 @@ class SpriteSheetEntity extends MovableObject {
         return false;
     }
 
+    /**
+     * Returns whether cooldown is inactive, animation exists, alive, and in idle/walk/run.
+     * @returns {boolean} True when the queried condition is satisfied; otherwise false.
+     */
     checkCanAttack() {
         if (this.checkHasAttackCooldown()) {
             return false;
@@ -288,20 +422,37 @@ class SpriteSheetEntity extends MovableObject {
                 this.currentAnimation.type == ANIMATION_TYPES.RUN);
     }
 
+    /**
+     * Returns whether attack cooldown remains above zero.
+     * @returns {boolean} True when the queried condition is satisfied; otherwise false.
+     */
     checkHasAttackCooldown() {
         return this.attackCooldownRemaining > 0;
     }
 
+    /**
+     * Returns whether an active hit frame is attacking and has not yet been handled.
+     * @returns {boolean} True when the queried condition is satisfied; otherwise false.
+     */
     checkCanCountAttack() {
         return this.checkIsAttacking() &&
             this.currentAnimation.checkIsInHitFrames() &&
             !this.currentAttackHandled;
     }
 
+    /**
+     * Returns whether current animation is melee attack, run attack, or shoot.
+     * @returns {boolean} True when the queried condition is satisfied; otherwise false.
+     */
     checkIsAttacking() {
         return this.currentAnimation?.type == ANIMATION_TYPES.ATTACK || this.currentAnimation?.type == ANIMATION_TYPES.RUN_ATTACK || this.currentAnimation?.type == ANIMATION_TYPES.SHOOT;
     }
 
+    /**
+     * Checks active melee animation, opponent vertical placement, and directional range for a hit.
+     * @param {SpriteSheetEntity} opponent - Opponent entity to test for melee contact.
+     * @returns {boolean} True when the queried condition is satisfied; otherwise false.
+     */
     checkMeleeAttackHits(opponent) {
         if (this.currentAnimation?.type == ANIMATION_TYPES.ATTACK ||
             this.currentAnimation?.type == ANIMATION_TYPES.RUN_ATTACK) {
@@ -323,18 +474,36 @@ class SpriteSheetEntity extends MovableObject {
         return false;
     }
 
+    /**
+     * Returns whether current animation is block.
+     * @returns {boolean} True when the queried condition is satisfied; otherwise false.
+     */
     checkBlocks() {
         return this.currentAnimation?.type == ANIMATION_TYPES.BLOCK;
     }
 
+    /**
+     * Returns whether current health is zero or below.
+     * @returns {boolean} True when the queried condition is satisfied; otherwise false.
+     */
     checkIsDead() {
         return this.stats.currentHealth <= 0;
     }
 
+    /**
+     * Returns the first pooled animation matching the supplied type.
+     * @param {string} animationType - Animation type to find in the pool.
+     * @returns {SpriteSheetAnimation|null} The matching pooled animation, or null when none exists.
+     */
     getAnimationFromPool(animationType) {
         return this.animationPool.find(a => a.type == animationType);
     }
 
+    /**
+     * Returns left when entity is left of or aligned with this position, otherwise right.
+     * @param {SpriteSheetEntity} entity - Entity whose horizontal direction is measured.
+     * @returns {string} The horizontal direction constant.
+     */
     getDirectionToEntity(entity) {
         if (entity.positionX <= this.positionX) {
             return DIRECTIONS.LEFT;
@@ -343,6 +512,10 @@ class SpriteSheetEntity extends MovableObject {
         }
     }
 
+    /**
+     * Inverts sprite debug-box visibility.
+     * @returns {void} No return value.
+     */
     toggleDebugBoxes() {
         this.showDebugBoxes = !this.showDebugBoxes;
     }

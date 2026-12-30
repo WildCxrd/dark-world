@@ -1,7 +1,23 @@
+/**
+ * @fileoverview Defines the mobile skeleton spearman with its combat stats, animations, droppable items, and melee pursuit behavior.
+ */
+
+/**
+ * Mobile skeleton spearman with 20 health, 13 attack, 7 defense, and 50-pixel melee range.
+ */
+
 class SkeletonSpearman extends EnemyBase {
     ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(1000, 1500);
 
-    constructor(name, positionX, positionY, targetEntity, droppableItems = []) {
+        /**
+         * Creates stats, animations, droppable items, and an idle spearman at the supplied position.
+         * @param {string} name - Entity display name.
+         * @param {number} positionX - Initial horizontal world coordinate.
+         * @param {number} positionY - Initial vertical world coordinate.
+         * @param {SpriteSheetEntity} targetEntity - Entity this enemy targets.
+         * @param {ItemBase[]} droppableItems - Items this enemy can drop.
+         */
+        constructor(name, positionX, positionY, targetEntity, droppableItems = []) {
         const stats = new Stats(20, 13, 7, 50, 100, 300);
         super(name, positionX, positionY, 65, 30, stats, targetEntity);
 
@@ -45,7 +61,12 @@ class SkeletonSpearman extends EnemyBase {
         this.idle();
     }
 
-    update(elapsedMilliseconds) {
+        /**
+         * Updates the spearman and executes mobile melee pursuit or attack behavior.
+         * @param {number} elapsedMilliseconds - Milliseconds elapsed since the previous update.
+         * @returns {void} No return value.
+         */
+        update(elapsedMilliseconds) {
         super.update(elapsedMilliseconds);
         this.executeMobileMeleeBehaviour(elapsedMilliseconds);
     }

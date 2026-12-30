@@ -1,3 +1,14 @@
+/**
+ * @fileoverview Centralizes persistent sound settings and volume lookup for the
+ * Dark World game. It owns the mute flag, category volumes, local-storage keys,
+ * and conversion from animation types to the volume category used by sound
+ * playback.
+ */
+
+/**
+ * Stores runtime audio configuration and persists it through browser local
+ * storage. All members are static because the game uses one shared configuration.
+ */
 class Config {
     static isMuted = false;
     static effectsVolume = 0.2;
@@ -11,7 +22,14 @@ class Config {
     static voiceVolumeKey = "dw_config_voiceVolume";
     static musicVolumeKey = "dw_config_musicVolume";
 
-    static getVolumeForAnimationSound(animationType) {
+        /**
+        * Selects the volume category associated with an animation sound.
+        * Walking and running use footsteps volume, hurt and dead use speech
+        * volume, and every other animation type uses effects volume.
+        * @param {number} animationType - One of the ANIMATION_TYPES numeric values.
+        * @returns {number} The configured volume between zero and one.
+        */
+        static getVolumeForAnimationSound(animationType) {
         switch (animationType) {
             case ANIMATION_TYPES.WALK:
                 return this.footstepsVolume;
@@ -26,7 +44,13 @@ class Config {
         }
     }
 
-    static loadFromLocalStorage() {
+        /**
+        * Loads saved audio settings from local storage and replaces each runtime
+        * value with its saved value. Missing entries restore the built-in defaults.
+        * @returns {void}
+        * @sideeffect Updates Config's static mute and volume fields.
+        */
+        static loadFromLocalStorage() {
         const isMuted = this.loadItemFromLocalStorage(this.isMutedKey);
         const effectsVolume = this.loadItemFromLocalStorage(this.effectsVolumeKey);
         const footstepsVolume = this.loadItemFromLocalStorage(this.footstepsVolumeKey);
@@ -40,7 +64,13 @@ class Config {
         this.musicVolume = musicVolume == null ? 0.1 : musicVolume;
     }
 
-    static saveInLocalStorage() {
+        /**
+        * Serializes the current mute flag and volume fields into local storage.
+        * The speech volume is stored under the voice-volume key for compatibility.
+        * @returns {void}
+        * @sideeffect Writes five entries to browser localStorage.
+        */
+        static saveInLocalStorage() {
         localStorage.setItem(this.isMutedKey, this.isMuted);
         localStorage.setItem(this.effectsVolumeKey, this.effectsVolume);
         localStorage.setItem(this.footstepsVolumeKey, this.footstepsVolume);
@@ -48,7 +78,14 @@ class Config {
         localStorage.setItem(this.musicVolumeKey, this.musicVolume);
     }
 
-    static loadItemFromLocalStorage(key) {
+        /**
+        * Reads and JSON-decodes one local-storage entry.
+        * @param {string} key - The local-storage key to read.
+        * @returns {boolean|number|null} The decoded stored value, or null when the
+        * key is absent or its stored JSON is null.
+        * @throws {SyntaxError} If the stored text is not valid JSON.
+        */
+        static loadItemFromLocalStorage(key) {
         return JSON.parse(localStorage.getItem(key));
     }
 }

@@ -18,9 +18,9 @@ class RangedAttackEnemyBase extends EnemyBase {
     executeImmobileRangedBehaviour() {
         if (!this.checkIsDead()) {
             if (this.checkTargetIsWithinAggroRange()) {
-                this.currentDirection = this.getDirectionToTarget();
-
                 if (this.checkTargetIsWithinMeleeAttackRange()) {
+                    this.currentDirection = this.getDirectionToTarget();
+                    
                     if (!this.targetEntity.checkIsDead() && this.checkCanAttack()) {
                         this.meleeAttack();
                     }

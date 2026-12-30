@@ -102,7 +102,9 @@ class World {
         /**
         * Runs one frame of the game loop. It clamps elapsed time, handles boss
         * spawning, updates entities/collisions/camera/rendering, detects ending
-        * state, and schedules the next frame unless stopped.
+        * state, and schedules the next frame unless stopped. The active level
+        * update receives elapsed milliseconds, keyboard state, ending-state
+        * handling, gravity acceleration, and current camera x as five arguments.
         * @returns {void}
         * @sideeffect Mutates level/entity state, canvas pixels, camera, ending
         * properties, DOM overlays, and requestAnimationFrame scheduling.
@@ -110,11 +112,11 @@ class World {
         runGameLoop() {
         if (!this.isStopped) {
             const now = performance.now();
-            let elapsed = now - this.lastTime;
+            let elapsedMilliseconds = now - this.lastTime;
             this.lastTime = now;
 
-            if (elapsed > 100) { // delta clamping
-                elapsed = 100;
+            if (elapsedMilliseconds > 100) { // delta clamping
+                elapsedMilliseconds = 100;
             }
 
             if (this.gameEndingIsHandled && this.playerWon && this.currentLevel.boss.currentAnimation.hasFinished && this.currentLevel.boss.currentAnimation.audioPlayer?.currentlyPlayingAudio.paused ||
@@ -126,7 +128,7 @@ class World {
                     this.currentLevel.spawnBoss();
                 }
 
-                this.currentLevel.update(elapsed, this.keyboard, this.gameEndingIsHandled, this.GRAVITY_ACCELERATION, this.currentCameraPositionX);
+                this.currentLevel.update(elapsedMilliseconds, this.keyboard, this.gameEndingIsHandled, this.GRAVITY_ACCELERATION, this.currentCameraPositionX);
                 this.checkCollision();
                 this.ensureEntitesDoNotLeaveLevelBoundaries();
                 this.setCamera();

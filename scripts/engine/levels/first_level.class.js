@@ -82,26 +82,20 @@ class FirstLevel extends LevelBase {
         /**
         * Updates base level entities and decorative bats. Bats that move left
         * of the viewport are removed; others advance by elapsed time.
-        * This method declares six parameters, but World calls it with five.
-        * Consequently, the fourth argument receives World.GRAVITY_ACCELERATION,
-        * the fifth receives currentCameraPositionX, and currentCameraPositionX
-        * is undefined. The super call then passes the fourth/fifth values to
-        * LevelBase.update as gravity/current-camera arguments; base update uses
-        * its own GROUND_LINE_POSITION_Y and the fourth argument as gravity.
+        * The five parameters match the LevelBase.update contract, so the super
+        * call forwards gravity acceleration and camera position correctly.
         * @param {number} elapsedMilliseconds - Clamped elapsed frame time.
         * @param {Keyboard} keyboard - Shared input state.
         * @param {boolean} gameEndingIsHandled - Whether ending handling started.
-        * @param {number} GROUND_LINE_POSITION_Y - Declared fourth parameter;
-        * in the normal five-argument World call this receives gravity acceleration.
-        * @param {number} GRAVITY_ACCELERATION - Declared fifth parameter;
-        * in the normal call this receives camera x.
-        * @param {number|undefined} currentCameraPositionX - Declared sixth parameter;
-        * undefined in the normal five-argument World call.
+        * @param {number} gravityAcceleration - Gravity acceleration passed to
+        * player and boss updates.
+        * @param {number} currentCameraPositionX - Current camera x stored by
+        * LevelBase and used for level-relative rendering.
         * @returns {void}
         * @sideeffect Mutates base entities/decorative bats.
         */
-        update(elapsedMilliseconds, keyboard, gameEndingIsHandled, GROUND_LINE_POSITION_Y, GRAVITY_ACCELERATION, currentCameraPositionX) {
-        super.update(elapsedMilliseconds, keyboard, gameEndingIsHandled, GROUND_LINE_POSITION_Y, GRAVITY_ACCELERATION, currentCameraPositionX);
+        update(elapsedMilliseconds, keyboard, gameEndingIsHandled, gravityAcceleration, currentCameraPositionX) {
+        super.update(elapsedMilliseconds, keyboard, gameEndingIsHandled, gravityAcceleration, currentCameraPositionX);
         this.flyingDecoEntities.forEach(entity => {
             if (entity.positionX < 0) {
                 const entityIndex = this.flyingDecoEntities.indexOf(entity);

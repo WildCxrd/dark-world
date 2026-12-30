@@ -55,7 +55,7 @@ class World {
         this.currentLevel = this.levels.find(level => !level.isCleared);
 
         if (this.currentLevel != null) {
-            this.currentLevel.start();
+            this.currentLevel.start(this.currentCameraPositionX);
             this.runGameLoop();
         }
     }
@@ -85,7 +85,7 @@ class World {
                     this.currentLevel.spawnBoss();
                 }
 
-                this.currentLevel.update(elapsed, this.keyboard, this.gameEndingIsHandled, this.GRAVITY_ACCELERATION);
+                this.currentLevel.update(elapsed, this.keyboard, this.gameEndingIsHandled, this.GRAVITY_ACCELERATION, this.currentCameraPositionX);
                 this.checkCollision();
                 this.ensureEntitesDoNotLeaveLevelBoundaries();
                 this.setCamera();

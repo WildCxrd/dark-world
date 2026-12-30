@@ -40,7 +40,8 @@ class FirstLevel extends LevelBase {
         this.items = [new SwordItem(650, this.GROUND_LINE_POSITION_Y)];
     }
 
-    start() {
+    start(currentCameraPositionX) {
+        super.start(currentCameraPositionX);
         this.setSpawnFlyingDecoEntitiesInterval();
         this.bgmPlayer.play("assets/sounds/bgm/leberch-eerie-580863.mp3", Config.musicVolume, true);
     }
@@ -50,8 +51,8 @@ class FirstLevel extends LevelBase {
         clearInterval(this.spawnFlyingDecoEntitiesInterval);
     }
 
-    update(elapsedMilliseconds, keyboard, gameEndingIsHandled, GROUND_LINE_POSITION_Y, GRAVITY_ACCELERATION) {
-        super.update(elapsedMilliseconds, keyboard, gameEndingIsHandled, GROUND_LINE_POSITION_Y, GRAVITY_ACCELERATION);
+    update(elapsedMilliseconds, keyboard, gameEndingIsHandled, GROUND_LINE_POSITION_Y, GRAVITY_ACCELERATION, currentCameraPositionX) {
+        super.update(elapsedMilliseconds, keyboard, gameEndingIsHandled, GROUND_LINE_POSITION_Y, GRAVITY_ACCELERATION, currentCameraPositionX);
         this.flyingDecoEntities.forEach(entity => {
             if (entity.positionX < 0) {
                 const entityIndex = this.flyingDecoEntities.indexOf(entity);

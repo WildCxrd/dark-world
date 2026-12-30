@@ -19,21 +19,24 @@ class LevelBase {
     bossSpawnTimeout = 6000;
     bossSpawnHandled = false;
 
+    currentCameraPositionX;
+
     constructor(width, height, gameCanvasWidth) {
         this.width = width;
         this.height = height;
         this.gameCanvasWidth = gameCanvasWidth;
     }
 
-    start() {
-
+    start(currentCameraPositionX) {
+        this.currentCameraPositionX = currentCameraPositionX;
     }
 
     destroy() {
         this.bgmPlayer.stop();
     }
 
-    update(elapsedMilliseconds, keyboard, gameEndingIsHandled, gravityAcceleration) {
+    update(elapsedMilliseconds, keyboard, gameEndingIsHandled, gravityAcceleration, currentCameraPositionX) {
+        this.currentCameraPositionX = currentCameraPositionX;
         this.playerCharacter.update(elapsedMilliseconds, keyboard, gameEndingIsHandled, this.GROUND_LINE_POSITION_Y, gravityAcceleration);
         this.enemies.forEach(enemy => this.updateEnemy(enemy, elapsedMilliseconds));
         this.boss?.update(elapsedMilliseconds, this.GROUND_LINE_POSITION_Y, gravityAcceleration);

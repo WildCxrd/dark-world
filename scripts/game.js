@@ -21,7 +21,6 @@ function init() {
     }
 
     world = new World(gameCanvas, uiCanvas, fadeCanvas, KEYBOARD);
-    world.toggleGlobalDebugBoxes();
 }
 
 function bindGameSettingsButtonTouchEvents() {
@@ -72,6 +71,7 @@ function startGame() {
     const menuOverlay = document.getElementById("menuOverlay");
     menuOverlay.style.display = "none";
     world.start();
+    world.toggleGlobalDebugBoxes();
 }
 
 function toggleFullscreen() {

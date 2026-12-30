@@ -2,12 +2,8 @@ class World {
     GAME_CANVAS_HEIGHT = 300;
     GAME_CANVAS_WIDTH = 480;
     UI_CANVAS_SCALE_FACTOR = 4;
-
-    GROUND_LINE_POSITION_Y = 100;
     GRAVITY_ACCELERATION = 500;
-
     CAMERA_SIDE_PIXELS_THRESHOLD = this.GAME_CANVAS_WIDTH / 2;
-    LEVEL_WIDTH = this.GAME_CANVAS_WIDTH * 3;
 
     uiCanvas;
     uiCanvasContext;
@@ -21,52 +17,6 @@ class World {
     currentCameraPositionX = 0;
     cameraSpeedInPixelsPerFrame = 4;
 
-    playerCharacter = new PlayerCharacter("The Forgotten One", 15, this.GROUND_LINE_POSITION_Y, 65, 30);
-    enemies = [new SkeletonWarrior("Skeleton warrior #1", 300, this.GROUND_LINE_POSITION_Y, this.playerCharacter),
-    new SkeletonSpearman("Skeleton spearman #1", 650, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HelmetItem(0, 0)]),
-    new SkeletonArcher("Skeleton archer #1", 750, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new SwordItem(0, 0)]),
-    new SkeletonWarrior("Skeleton warrior #2", 1200, this.GROUND_LINE_POSITION_Y, this.playerCharacter),
-    new SkeletonSpearman("Skeleton spearman #2", 1250, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HelmetItem(0, 0)]),
-    new SkeletonArcher("Skeleton archer #2", 1350, this.GROUND_LINE_POSITION_Y, this.playerCharacter)];
-    boss;
-
-    backgroundObjects = [new SingleImageEntity(0, 0, "assets/img/background/Battleground1/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/graves.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/wall.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/ground.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH, 0, "assets/img/background/Battleground1/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH, 0, "assets/img/background/Battleground4/Pale/graves.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(250, 0, "assets/img/background/Battleground1/Pale/statue.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH, 0, "assets/img/background/Battleground4/Pale/wall.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH, 0, "assets/img/background/Battleground4/Pale/ground.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH + 150, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
-
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground1/Pale/sky.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground4/Pale/graves.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground4/Pale/crypt.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground4/Pale/wall.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground4/Pale/ground.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2, 0, "assets/img/background/Battleground4/Pale/tree.png", this.GAME_CANVAS_WIDTH, this.GAME_CANVAS_HEIGHT),
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 20, this.GROUND_LINE_POSITION_Y, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200),
-    new SingleImageEntity(this.GAME_CANVAS_WIDTH * 2 + 200, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.GAME_CANVAS_WIDTH - 200, this.GAME_CANVAS_HEIGHT - 200)];
-
-    items = [new SwordItem(650, this.GROUND_LINE_POSITION_Y)];
-
-    flyingDecoEntities = [];
-    spawnFlyingDecoEntitiesInterval;
-    spawnFlyingDecoEntitiesIntervalTimeout = 5000;
-
-    bgmPlayer = new AudioPlayer();
-
-    canSpawnBoss = false;
-    bossSpawnTimeout = 6000;
-    bossSpawnHandled = false;
-
-
     playerLost = false;
     playerWon = false;
     gameEndingIsHandled = false;
@@ -76,6 +26,9 @@ class World {
     gameEndingFadeComplete = false;
 
     isStopped = false;
+
+    levels = [new FirstLevel(this.GAME_CANVAS_WIDTH * 3, this.GAME_CANVAS_HEIGHT, this.GAME_CANVAS_WIDTH)];
+    currentLevel;
 
     constructor(gameCanvas, uiCanvas, fadeCanvas, keyboard) {
         this.gameCanvas = gameCanvas;
@@ -99,28 +52,18 @@ class World {
 
     start() {
         this.lastTime = performance.now();
-        this.setSpawnFlyingDecoEntitiesInterval();
-        this.bgmPlayer.play("assets/sounds/bgm/leberch-eerie-580863.mp3", Config.musicVolume, true);
-        this.runGameLoop();
+        this.currentLevel = this.levels.find(level => !level.isCleared);
+
+        if (this.currentLevel != null) {
+            this.currentLevel.start();
+            this.runGameLoop();
+        }
     }
 
     destroy() {
         this.isStopped = true;
-        clearInterval(this.spawnFlyingDecoEntitiesInterval);
-        this.bgmPlayer.stop();
-    }
-
-    setSpawnFlyingDecoEntitiesInterval() {
-        clearInterval(this.spawnFlyingDecoEntitiesInterval);
-        this.spawnFlyingDecoEntitiesInterval = setInterval(() => {
-            const canSpawn = (Math.floor(Math.random() * 100) + 1) % 2 == 0;
-            if (canSpawn) {
-                const seenPixels = this.currentCameraPositionX + this.gameCanvas.width;
-                const randomPositionX = Math.floor(Math.random() * this.LEVEL_WIDTH) + seenPixels;
-                const randomPositionY = Math.floor(Math.random() * 50);
-                this.flyingDecoEntities.push(new Bat(randomPositionX, randomPositionY, 10, 10));
-            }
-        }, this.spawnFlyingDecoEntitiesIntervalTimeout);
+        this.currentLevel?.destroy();
+        this.currentLevel = null;
     }
 
     runGameLoop() {
@@ -133,20 +76,20 @@ class World {
                 elapsed = 100;
             }
 
-            if (this.gameEndingIsHandled && this.playerWon && this.boss.currentAnimation.hasFinished && this.boss.currentAnimation.audioPlayer?.currentlyPlayingAudio.paused ||
-                this.gameEndingIsHandled && this.playerLost && this.playerCharacter.currentAnimation.hasFinished) {
+            if (this.gameEndingIsHandled && this.playerWon && this.currentLevel.boss.currentAnimation.hasFinished && this.currentLevel.boss.currentAnimation.audioPlayer?.currentlyPlayingAudio.paused ||
+                this.gameEndingIsHandled && this.playerLost && this.currentLevel.playerCharacter.currentAnimation.hasFinished) {
                 this.executeGameEndingFades();
             } else {
-                this.canSpawnBoss = this.enemies.every(enemy => enemy.checkIsDead());
-                if (this.canSpawnBoss && !this.bossSpawnHandled) {
-                    this.spawnBoss();
+                this.currentLevel.canSpawnBoss = this.currentLevel.enemies.every(enemy => enemy.checkIsDead());
+                if (this.currentLevel.canSpawnBoss && !this.currentLevel.bossSpawnHandled) {
+                    this.currentLevel.spawnBoss();
                 }
 
-                this.update(elapsed);
+                this.currentLevel.update(elapsed, this.keyboard, this.gameEndingIsHandled, this.GRAVITY_ACCELERATION);
+                this.checkCollision();
                 this.ensureEntitesDoNotLeaveLevelBoundaries();
                 this.setCamera();
                 this.renderGame();
-                this.renderEntitiesStatus();
                 this.setGameEndingProperties();
 
                 if (this.playerWon) {
@@ -160,90 +103,22 @@ class World {
         }
     }
 
-    spawnBoss() {
-        const bossSpawnAudioPlayer = new AudioPlayer();
-        bossSpawnAudioPlayer.play("assets/sounds/atmosphere/wolf_howl.mp3", Config.speechVolume, false);
-        this.showBossSpawnMessage();
-
-        this.spawnFlyingDecoEntitiesIntervalTimeout = 1;
-        this.setSpawnFlyingDecoEntitiesInterval();
-        this.bgmPlayer.stop(true);
-
-        const bossSpawnTimeout = setTimeout(() => {
-            this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3", Config.musicVolume, true);
-            this.boss = new Vrynn(this.LEVEL_WIDTH + 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
-            this.boss.showDebugBoxes = this.playerCharacter.showDebugBoxes;
-            clearTimeout(bossSpawnTimeout);
-        }, this.bossSpawnTimeout);
-
-        this.bossSpawnHandled = true;
-    }
-
-    showBossSpawnMessage() {
-        const gameMessageText = document.getElementById("gameMessageText");
-        gameMessageText.innerHTML = "You sense a sinister presence from the east...";
-        gameMessageText.style.display = "flex";
-
-        let hideGameMessageTimeout = setTimeout(() => {
-            gameMessageText.innerHTML = null;
-            gameMessageText.style.display = null;
-            clearTimeout(hideGameMessageTimeout);
-        }, this.bossSpawnTimeout);
-    }
-
-    update(elapsedMilliseconds) {
-        this.playerCharacter.update(elapsedMilliseconds, this.keyboard, this.gameEndingIsHandled, this.GROUND_LINE_POSITION_Y, this.GRAVITY_ACCELERATION);
-        this.enemies.forEach(enemy => this.updateEnemy(enemy, elapsedMilliseconds));
-        this.boss?.update(elapsedMilliseconds, this.GROUND_LINE_POSITION_Y, this.GRAVITY_ACCELERATION);
-        this.flyingDecoEntities.forEach(entity => {
-            if (entity.positionX < 0) {
-                const entityIndex = this.flyingDecoEntities.indexOf(entity);
-                this.flyingDecoEntities.splice(entityIndex, 1);
-            }
-            else {
-                entity.update(elapsedMilliseconds);
-            }
-
-        });
-        this.items.forEach(item => item.update(elapsedMilliseconds));
-
-        this.checkCollision();
-    }
-
-    updateEnemy(enemy, elapsedMilliseconds) {
-        enemy.update(elapsedMilliseconds)
-
-        if (enemy instanceof (RangedAttackEnemyBase)) {
-            this.cleanUpEnemyProjectiles(enemy);
-        }
-    }
-
-    cleanUpEnemyProjectiles(enemy) {
-        for (const projectile of enemy.shotProjectiles) {
-            if (projectile.direction == DIRECTIONS.LEFT && projectile.hitbox.bottomRightPoint.x < 0 ||
-                projectile.direction == DIRECTIONS.RIGHT && projectile.hitbox.bottomLeftPoint.x > this.LEVEL_WIDTH ||
-                projectile.positionY > this.GAME_CANVAS_HEIGHT) {
-                enemy.deleteProjectile(projectile);
-            }
-        }
-    }
-
     checkCollision() {
-        this.enemies.forEach(enemy => this.checkEnemyCollision(enemy));
-        this.items.forEach(item => this.checkItemCollision(item));
-        this.checkEnemyCollision(this.boss);
+        this.currentLevel.enemies.forEach(enemy => this.checkEnemyCollision(enemy));
+        this.currentLevel.items.forEach(item => this.checkItemCollision(item));
+        this.checkEnemyCollision(this.currentLevel.boss);
     }
 
     checkEnemyCollision(enemy) {
         if (enemy != null && enemy instanceof (EnemyBase)) {
             if (!enemy.checkIsDead()) {
-                if (enemy.collidesWith(this.playerCharacter.hitbox) && this.playerCharacter.checkCanTakeDamage()) {
-                    this.playerCharacterCollisionTimer = 0;
-                    this.playerCharacter.takeDamage(enemy.stats.attack);
+                if (enemy.collidesWith(this.currentLevel.playerCharacter.hitbox) && this.currentLevel.playerCharacter.checkCanTakeDamage()) {
+                    this.currentLevel.playerCharacterCollisionTimer = 0;
+                    this.currentLevel.playerCharacter.takeDamage(enemy.stats.attack);
                 }
 
-                this.handleAttack(this.playerCharacter, enemy);
-                this.handleAttack(enemy, this.playerCharacter);
+                this.handleAttack(this.currentLevel.playerCharacter, enemy);
+                this.handleAttack(enemy, this.currentLevel.playerCharacter);
             }
 
             this.checkProjectilesCollision(enemy);
@@ -251,32 +126,32 @@ class World {
     }
 
     checkItemCollision(item) {
-        if (this.playerCharacter.collidesWith(item.hitbox)) {
+        if (this.currentLevel.playerCharacter.collidesWith(item.hitbox)) {
             if (item instanceof (HelmetItem)) {
-                this.playerCharacter.stats.defense += item.DEFENSE_VALUE;
+                this.currentLevel.playerCharacter.stats.defense += item.DEFENSE_VALUE;
             }
             else if (item instanceof (SwordItem)) {
-                this.playerCharacter.stats.attack += item.ATTACK_VALUE;
+                this.currentLevel.playerCharacter.stats.attack += item.ATTACK_VALUE;
             }
 
             const itemObtainedAudioPlayer = new AudioPlayer();
             itemObtainedAudioPlayer.play("assets/sounds/items/item_pickup.mp3", Config.effectsVolume, false);
 
-            const itemIndex = this.items.indexOf(item);
-            this.items.splice(itemIndex, 1);
+            const itemIndex = this.currentLevel.items.indexOf(item);
+            this.currentLevel.items.splice(itemIndex, 1);
         }
     }
 
     checkProjectilesCollision(enemy) {
         if (enemy != null && enemy instanceof (RangedAttackEnemyBase)) {
             for (const projectile of enemy.shotProjectiles) {
-                if (!projectile.wasBlocked && this.playerCharacter.collidesWith(projectile.hitbox)) {
-                    if (this.playerCharacter.checkBlocks() && this.playerCharacter.currentDirection != projectile.direction) {
+                if (!projectile.wasBlocked && this.currentLevel.playerCharacter.collidesWith(projectile.hitbox)) {
+                    if (this.currentLevel.playerCharacter.checkBlocks() && this.currentLevel.playerCharacter.currentDirection != projectile.direction) {
                         this.blockProjectile(projectile);
                     }
                     else {
                         this.projectileHits();
-                        this.playerCharacter.takeDamage(projectile.DAMAGE);
+                        this.currentLevel.playerCharacter.takeDamage(projectile.DAMAGE);
                         enemy.deleteProjectile(projectile);
                     }
                 }
@@ -328,15 +203,15 @@ class World {
                 const dropPoint = new Point(entityCenterPoint.x - item.width / 2, entityCenterPoint.y - item.height / 2);
                 item.positionX = dropPoint.x;
                 item.positionY = dropPoint.y;
-                this.items.push(item);
+                this.currentLevel.items.push(item);
             });
         }
     }
 
     ensureEntitesDoNotLeaveLevelBoundaries() {
-        this.ensureEntityDoesNotLeaveLevelBoundaries(this.playerCharacter);
-        this.enemies.forEach(enemy => this.ensureEntityDoesNotLeaveLevelBoundaries(enemy));
-        this.ensureEntityDoesNotLeaveLevelBoundaries(this.boss);
+        this.ensureEntityDoesNotLeaveLevelBoundaries(this.currentLevel.playerCharacter);
+        this.currentLevel.enemies.forEach(enemy => this.ensureEntityDoesNotLeaveLevelBoundaries(enemy));
+        this.ensureEntityDoesNotLeaveLevelBoundaries(this.currentLevel.boss);
     }
 
     ensureEntityDoesNotLeaveLevelBoundaries(entity) {
@@ -344,14 +219,14 @@ class World {
             if (entity.currentDirection == DIRECTIONS.LEFT && entity.hitbox.bottomLeftPoint.x <= 0) {
                 entity.positionX = (entity.width / 2);
             }
-            else if (entity.currentDirection == DIRECTIONS.RIGHT && entity.hitbox.bottomRightPoint.x >= this.LEVEL_WIDTH) {
-                entity.positionX = this.LEVEL_WIDTH - (entity.width / 2);
+            else if (entity.currentDirection == DIRECTIONS.RIGHT && entity.hitbox.bottomRightPoint.x >= this.currentLevel.width) {
+                entity.positionX = this.currentLevel.width - (entity.width / 2);
             }
         }
     }
 
     setCamera() {
-        const cameraTargetPositionX = this.playerCharacter.positionX - this.CAMERA_SIDE_PIXELS_THRESHOLD;
+        const cameraTargetPositionX = this.currentLevel.playerCharacter.positionX - this.CAMERA_SIDE_PIXELS_THRESHOLD;
         const distance = cameraTargetPositionX - this.currentCameraPositionX;
 
         if (Math.abs(distance) <= this.cameraSpeedInPixelsPerFrame) {
@@ -363,49 +238,28 @@ class World {
         if (this.currentCameraPositionX < 0) {
             this.currentCameraPositionX = 0;
         }
-        else if (this.currentCameraPositionX > this.LEVEL_WIDTH - this.gameCanvas.width) {
-            this.currentCameraPositionX = this.LEVEL_WIDTH - this.gameCanvas.width;
+        else if (this.currentCameraPositionX > this.currentLevel.width - this.gameCanvas.width) {
+            this.currentCameraPositionX = this.currentLevel.width - this.gameCanvas.width;
         }
     }
 
     renderGame() {
         this.gameCanvasContext.clearRect(0, 0, this.gameCanvas.width, this.gameCanvas.height);
-
         this.gameCanvasContext.save();
         this.gameCanvasContext.translate(Math.round(-this.currentCameraPositionX), 0)
-
-        this.backgroundObjects.forEach(backgroundObject => {
-            backgroundObject.draw(this.gameCanvasContext);
-        });
-        this.items.forEach(item => item.draw(this.gameCanvasContext));
-        this.playerCharacter.draw(this.gameCanvasContext);
-        this.enemies.forEach(enemy => enemy.draw(this.gameCanvasContext));
-        this.boss?.draw(this.gameCanvasContext);
-        this.flyingDecoEntities.forEach(entity => entity.draw(this.gameCanvasContext));
-
+        this.currentLevel.render(this.gameCanvasContext);
         this.gameCanvasContext.restore();
-    }
 
-    renderEntitiesStatus() {
-        this.uiCanvasContext.clearRect(0, 0, this.uiCanvas.width, this.uiCanvas.height);
-
-        this.playerCharacter.drawStatus(this.uiCanvasContext);
-
-        this.uiCanvasContext.save();
-        this.uiCanvasContext.translate(Math.round(-this.currentCameraPositionX), 0)
-        this.enemies.forEach(enemy => enemy.drawStatus(this.uiCanvasContext));
-        this.boss?.drawStatus(this.uiCanvasContext);
-        this.uiCanvasContext.restore();
+        this.currentLevel.renderEntitiesStatus(this.uiCanvasContext, this.uiCanvas.width, this.uiCanvas.height, this.currentCameraPositionX);
     }
 
     setGameEndingProperties() {
-        this.playerLost = this.playerCharacter.checkIsDead();
-        this.playerWon = this.boss?.checkIsDead();
+        this.playerLost = this.currentLevel.playerCharacter.checkIsDead();
+        this.playerWon = this.currentLevel.boss?.checkIsDead();
     }
 
     handleGameOver() {
-        this.bgmPlayer.stop();
-        this.bgmPlayer.play("assets/sounds/bgm/cartoon_music-game-over-fantasy-game-impact-504453.mp3", Config.musicVolume, false);
+        this.currentLevel.handleGameOver();
 
         const gameOverWrapper = document.getElementById("gameOverWrapper");
         gameOverWrapper.style.display = "flex";
@@ -415,11 +269,7 @@ class World {
     }
 
     handlePlayerWon() {
-        this.spawnFlyingDecoEntitiesIntervalTimeout = 10000;
-        this.setSpawnFlyingDecoEntitiesInterval();
-
-        this.bgmPlayer.stop();
-        this.bgmPlayer.play("assets/sounds/bgm/samuelfjohanns-intense-fantasy-soundtrack-201079.mp3", Config.musicVolume, false);
+        this.currentLevel.handlePlayerWon();
 
         const wonWrapper = document.getElementById("wonWrapper");
         wonWrapper.style.display = "flex";
@@ -464,9 +314,11 @@ class World {
     toggleGlobalDebugBoxes() {
         this.globallyShowDebugBoxes = !this.globallyShowDebugBoxes;
 
-        world.playerCharacter.toggleDebugBoxes();
-        world.enemies.forEach(enemy => enemy.toggleDebugBoxes());
-        world.items.forEach(item => item.toggleDebugBoxes());
-        world.boss?.toggleDebugBoxes();
+        if (world.currentLevel != null) {
+            world.currentLevel.playerCharacter.toggleDebugBoxes();
+            world.currentLevel.enemies.forEach(enemy => enemy.toggleDebugBoxes());
+            world.currentLevel.items.forEach(item => item.toggleDebugBoxes());
+            world.currentLevel.boss?.toggleDebugBoxes();
+        }
     }
 }

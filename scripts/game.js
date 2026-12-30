@@ -107,7 +107,6 @@ function startGame() {
     const menuOverlay = document.getElementById("menuOverlay");
     menuOverlay.style.display = "none";
     world.start();
-    world.toggleGlobalDebugBoxes();
 }
 
 /**

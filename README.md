@@ -2,7 +2,7 @@
 
 **Dark World** is a browser-based 2D dark-fantasy action game built with vanilla JavaScript, HTML Canvas, CSS, sprite sheets, and Web Audio.
 
-You play as **The Forgotten One**, a knight trapped in a hostile graveyard world. Explore a side-scrolling level, defeat skeleton warriors, spearmen, and archers, collect swords and helmets, and survive until the Beast's minions are gone. Once every ordinary enemy has fallen, **Vrynn, Terror of the Eternal Night** emerges as the final boss.
+You play as **The Forgotten One**, a knight trapped in a hostile graveyard world. Explore a side-scrolling level, defeat skeleton warriors, spearmen, and archers, collect swords and helmets, and survive until the Beast's minions are gone. Once every ordinary enemy has fallen, **Vrynn, Terror of the Eternal Twilight** emerges as the final boss.
 
 The project currently contains one complete playable level and is designed for desktop browsers as well as touch devices in landscape orientation.
 

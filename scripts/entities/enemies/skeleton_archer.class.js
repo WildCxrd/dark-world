@@ -3,9 +3,8 @@
  */
 
 /**
- * Ranged skeleton archer with 20 health, 10 attack, 5 defense, and a 400-pixel aggro range.
+ * Defines a ranged, immobile skeleton archer.
  */
-
 class SkeletonArcher extends RangedAttackEnemyBase {
     ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(1500, 2000);
     aggroRange = 400;

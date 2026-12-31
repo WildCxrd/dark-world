@@ -3,9 +3,8 @@
  */
 
 /**
- * Mobile skeleton warrior with 20 health, 10 attack, 5 defense, and 20-pixel melee range.
+ * Defines a mobile skeleton warrior.
  */
-
 class SkeletonWarrior extends EnemyBase {
     ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(500, 1500);
 

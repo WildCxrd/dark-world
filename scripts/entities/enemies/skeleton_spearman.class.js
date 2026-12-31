@@ -3,9 +3,8 @@
  */
 
 /**
- * Mobile skeleton spearman with 20 health, 13 attack, 7 defense, and 50-pixel melee range.
+ * Defines a mobile skeleton spearman.
  */
-
 class SkeletonSpearman extends EnemyBase {
     ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(1000, 1500);
 

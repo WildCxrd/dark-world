@@ -51,7 +51,7 @@ class FirstLevel extends LevelBase {
 
             new BackgroundObject(250, 0, "assets/img/background/Battleground1/Pale/statue.png", this.gameCanvasWidth, this.height, this.STATUE_PARALLAX_FACTOR),
             new BackgroundObject(this.gameCanvasWidth, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.gameCanvasWidth, this.height, this.STATUE_PARALLAX_FACTOR),
-            new BackgroundObject(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/crypt.png", this.gameCanvasWidth, this.height, 0.95),
+            new BackgroundObject(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/crypt.png", this.gameCanvasWidth, this.height, this.STATUE_PARALLAX_FACTOR),
 
             new BackgroundObject(0, 0, "assets/img/background/Battleground4/Pale/wall.png", this.gameCanvasWidth, this.height),
             new BackgroundObject(this.gameCanvasWidth, 0, "assets/img/background/Battleground4/Pale/wall.png", this.gameCanvasWidth, this.height),

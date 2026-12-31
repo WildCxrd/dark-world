@@ -40,10 +40,12 @@ class FirstLevel extends LevelBase {
             new BackgroundObject(0, 0, "assets/img/background/Battleground1/Pale/sky.png", this.gameCanvasWidth, this.height, this.SKY_PARALLAX_FACTOR),
             new BackgroundObject(this.gameCanvasWidth, 0, "assets/img/background/Battleground1/Pale/sky.png", this.gameCanvasWidth, this.height, this.SKY_PARALLAX_FACTOR),
             new BackgroundObject(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground1/Pale/sky.png", this.gameCanvasWidth, this.height, this.SKY_PARALLAX_FACTOR),
+            new AnimatedBackgroundObject(0, -85, "assets/img/background/fog.png", this.gameCanvasWidth, 180, this.SKY_PARALLAX_FACTOR, this.gameCanvasWidth, 320, 180, 360, 15, 24000, 1),
 
             new BackgroundObject(0, 0, "assets/img/background/Battleground4/Pale/graves.png", this.gameCanvasWidth, this.height, this.GRAVES_PARALLAX_FACTOR),
             new BackgroundObject(this.gameCanvasWidth, 0, "assets/img/background/Battleground4/Pale/graves.png", this.gameCanvasWidth, this.height, this.GRAVES_PARALLAX_FACTOR),
             new BackgroundObject(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/graves.png", this.gameCanvasWidth, this.height, this.GRAVES_PARALLAX_FACTOR),
+
 
             new BackgroundObject(0, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.gameCanvasWidth, this.height, this.BACK_TREES_PARALLAX_FACTOR),
             new BackgroundObject(this.gameCanvasWidth, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.gameCanvasWidth, this.height, this.BACK_TREES_PARALLAX_FACTOR),

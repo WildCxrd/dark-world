@@ -63,17 +63,19 @@ class LevelBase {
     }
 
     /**
-     * Updates the camera reference, player, enemies, boss, and items for one frame.
+     * Updates the camera reference, background objects, player, enemies, boss,
+     * and items for one frame.
      * @param {number} elapsedMilliseconds - Clamped elapsed frame time.
      * @param {Keyboard} keyboard - Shared input state.
      * @param {boolean} gameEndingIsHandled - Whether ending handling has begun.
      * @param {number} gravityAcceleration - Gravity pixels/second².
      * @param {number} currentCameraPositionX - Current camera x.
      * @returns {void}
-     * @sideeffect Mutates player/enemy/boss/item state.
+     * @sideeffect Mutates background/player/enemy/boss/item state.
      */
     update(elapsedMilliseconds, keyboard, gameEndingIsHandled, gravityAcceleration, currentCameraPositionX) {
         this.currentCameraPositionX = currentCameraPositionX;
+        this.backgroundObjects.forEach(backgroundObject => backgroundObject.update(elapsedMilliseconds));
         this.playerCharacter.update(elapsedMilliseconds, keyboard, gameEndingIsHandled, this.GROUND_LINE_POSITION_Y, gravityAcceleration);
         this.enemies.forEach(enemy => this.updateEnemy(enemy, elapsedMilliseconds));
         this.boss?.update(elapsedMilliseconds, this.GROUND_LINE_POSITION_Y, gravityAcceleration);

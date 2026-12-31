@@ -28,7 +28,7 @@ class FirstLevel extends LevelBase {
         new SkeletonArcher("Skeleton archer #1", 750, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new SwordItem(0, 0)]),
         new SkeletonWarrior("Skeleton warrior #2", 1200, this.GROUND_LINE_POSITION_Y, this.playerCharacter),
         new SkeletonSpearman("Skeleton spearman #2", 1250, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HelmetItem(0, 0)]),
-        new SkeletonArcher("Skeleton archer #2", 1350, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HeartItem(0,0)])];
+        new SkeletonArcher("Skeleton archer #2", 1350, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HeartItem(0, 0)])];
 
         this.backgroundObjects = [new SingleImageEntity(0, 0, "assets/img/background/Battleground1/Pale/sky.png", this.gameCanvasWidth, this.height),
         new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/graves.png", this.gameCanvasWidth, this.height),
@@ -96,7 +96,18 @@ class FirstLevel extends LevelBase {
     */
     update(elapsedMilliseconds, keyboard, gameEndingIsHandled, gravityAcceleration, currentCameraPositionX) {
         super.update(elapsedMilliseconds, keyboard, gameEndingIsHandled, gravityAcceleration, currentCameraPositionX);
+        this.updateFlyingDecoEntities(elapsedMilliseconds);
+    }
 
+    updateFlyingDecoEntities(elapsedMilliseconds) {
+        this.flyingDecoEntities.forEach(entity => {
+            if (entity.positionX < 0) {
+                const entityIndex = this.flyingDecoEntities.indexOf(entity);
+                this.flyingDecoEntities.splice(entityIndex, 1);
+            } else {
+                entity.update(elapsedMilliseconds);
+            }
+        });
     }
 
     /**
@@ -122,7 +133,7 @@ class FirstLevel extends LevelBase {
             const canSpawn = (Math.floor(Math.random() * 100) + 1) % 2 == 0;
             if (canSpawn) {
                 const seenPixels = this.currentCameraPositionX + this.gameCanvasWidth;
-                const randomPositionX = Math.floor(Math.random() * this.width) + seenPixels;
+                const randomPositionX = Math.floor(Math.random() * this.gameCanvasWidth) + seenPixels;
                 const randomPositionY = Math.floor(Math.random() * 50);
                 this.flyingDecoEntities.push(new Bat(randomPositionX, randomPositionY, 10, 10));
             }

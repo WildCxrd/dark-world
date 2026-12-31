@@ -80,8 +80,9 @@ class FirstLevel extends LevelBase {
     }
 
     /**
-    * Updates base level entities and decorative bats. Bats that move left
-    * of the viewport are removed; others advance by elapsed time.
+    * Updates base level entities and delegates decorative flying-entity
+    * updates/removal to updateFlyingDecoEntities. Decorative entities with
+    * positionX below zero are removed; remaining entities advance by elapsed time.
     * The five parameters match the LevelBase.update contract, so the super
     * call forwards gravity acceleration and camera position correctly.
     * @param {number} elapsedMilliseconds - Clamped elapsed frame time.
@@ -99,6 +100,13 @@ class FirstLevel extends LevelBase {
         this.updateFlyingDecoEntities(elapsedMilliseconds);
     }
 
+    /**
+    * Updates all decorative flying entities. Entities whose x-position is
+    * left of the viewport are removed; remaining entities advance by elapsed time.
+    * @param {number} elapsedMilliseconds - Clamped elapsed frame time.
+    * @returns {void}
+    * @sideeffect Removes decorative flying entities and updates remaining entities.
+    */
     updateFlyingDecoEntities(elapsedMilliseconds) {
         this.flyingDecoEntities.forEach(entity => {
             if (entity.positionX < 0) {

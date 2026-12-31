@@ -475,11 +475,11 @@ class SpriteSheetEntity extends MovableObject {
     }
 
     /**
-     * Returns whether current animation is block.
+     * Returns whether current animation is block or defended.
      * @returns {boolean} True when the queried condition is satisfied; otherwise false.
      */
     checkBlocks() {
-        return this.currentAnimation?.type == ANIMATION_TYPES.BLOCK;
+        return this.currentAnimation?.type == ANIMATION_TYPES.BLOCK || this.currentAnimation?.type == ANIMATION_TYPES.DEFENDED;
     }
 
     /**

@@ -223,7 +223,7 @@ class World {
     checkProjectilesCollision(enemy) {
         if (enemy != null && enemy instanceof (RangedAttackEnemyBase)) {
             for (const projectile of enemy.shotProjectiles) {
-                if (!projectile.wasBlocked && this.currentLevel.playerCharacter.collidesWith(projectile.hitbox)) {
+                if (!projectile.wasBlocked && this.currentLevel.playerCharacter.collidesWith(projectile.hitbox) && this.currentLevel.playerCharacter.checkCanTakeDamage()) {
                     if (this.currentLevel.playerCharacter.checkBlocks() && this.currentLevel.playerCharacter.currentDirection != projectile.direction) {
                         this.blockProjectile(projectile);
                     }

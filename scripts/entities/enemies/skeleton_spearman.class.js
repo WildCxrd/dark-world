@@ -17,7 +17,7 @@ class SkeletonSpearman extends EnemyBase {
      * @param {ItemBase[]} droppableItems - Items this enemy can drop.
      */
     constructor(name, positionX, positionY, targetEntity, droppableItems = []) {
-        const stats = new Stats(20, 20, 8, 50, 100, 300);
+        const stats = new Stats(20, 20, 5, 50, 100, 300);
         super(name, positionX, positionY, 65, 30, stats, targetEntity);
 
         this.droppableItems = droppableItems;

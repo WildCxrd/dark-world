@@ -7,7 +7,7 @@
  */
 
 class Arrow extends ProjectileBase {
-    DAMAGE = 5;
+    DAMAGE = 15;
 
     /**
      * Creates an arrow at the supplied position and direction, using the configured 40-pixel image and 300-pixel speed.

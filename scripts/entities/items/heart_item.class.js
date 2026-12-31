@@ -6,7 +6,7 @@
  * Heart pickup that grants a health bonus when collected.
  */
 class HeartItem extends ItemBase {
-    HEALTH_VALUE = 50;
+    HEALTH_VALUE = 75;
 
     /**
      * Loads the heart image at the supplied position with an 18-pixel square display size.

@@ -169,29 +169,34 @@ class FirstLevel extends LevelBase {
     }
 
     /**
-    * Represents the boss-spawn sequence. The sequence is currently disabled,
-    * so this method performs no action until its audio, message, bat interval,
-    * BGM, Vrynn creation, and handled-state statements are re-enabled.
+    * Starts the first-level boss-spawn sequence. Plays the wolf howl, shows
+    * the sinister-presence warning, accelerates decorative-bat spawning,
+    * stops the level BGM, and marks the boss spawn as handled.
+    * After bossSpawnTimeout milliseconds, the boss BGM starts and Vrynn is
+    * created beyond the level's right edge at the ground line. The boss
+    * inherits the player's debug-box visibility.
     * @returns {void}
-    * @sideeffect Currently no sideeffects.
+    * @sideeffect Plays audio/BGM, changes the game-message DOM element,
+    * replaces the decorative-bat interval, creates Vrynn after a timeout,
+    * and sets bossSpawnHandled.
     */
     spawnBoss() {
-        // const bossSpawnAudioPlayer = new AudioPlayer();
-        // bossSpawnAudioPlayer.play("assets/sounds/atmosphere/wolf_howl.mp3", Config.speechVolume, false);
-        // this.showBossSpawnMessage();
+        const bossSpawnAudioPlayer = new AudioPlayer();
+        bossSpawnAudioPlayer.play("assets/sounds/atmosphere/wolf_howl.mp3", Config.speechVolume, false);
+        this.showBossSpawnMessage();
 
-        // this.spawnFlyingDecoEntitiesIntervalTimeout = 1;
-        // this.setSpawnFlyingDecoEntitiesInterval();
-        // this.bgmPlayer.stop(true);
+        this.spawnFlyingDecoEntitiesIntervalTimeout = 1;
+        this.setSpawnFlyingDecoEntitiesInterval();
+        this.bgmPlayer.stop(true);
 
-        // const bossSpawnTimeout = setTimeout(() => {
-        //     this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3", Config.musicVolume, true);
-        //     this.boss = new Vrynn(this.width + 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
-        //     this.boss.showDebugBoxes = this.playerCharacter.showDebugBoxes;
-        //     clearTimeout(bossSpawnTimeout);
-        // }, this.bossSpawnTimeout);
+        const bossSpawnTimeout = setTimeout(() => {
+            this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3", Config.musicVolume, true);
+            this.boss = new Vrynn(this.width + 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
+            this.boss.showDebugBoxes = this.playerCharacter.showDebugBoxes;
+            clearTimeout(bossSpawnTimeout);
+        }, this.bossSpawnTimeout);
 
-        // this.bossSpawnHandled = true;
+        this.bossSpawnHandled = true;
     }
 
     /**

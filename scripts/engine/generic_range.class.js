@@ -10,12 +10,12 @@ class GenericRange {
     from = 0;
     to = 0;
 
-        /**
-        * Creates a range and stores its two endpoints.
-        * @param {number} from - Inclusive lower endpoint.
-        * @param {number} to - Inclusive upper endpoint.
-        */
-        constructor(from = 0, to = 0) {
+    /**
+    * Creates a range and stores its two endpoints.
+    * @param {number} from - Inclusive lower endpoint.
+    * @param {number} to - Inclusive upper endpoint.
+    */
+    constructor(from = 0, to = 0) {
         this.from = from;
         this.to = to;
     }

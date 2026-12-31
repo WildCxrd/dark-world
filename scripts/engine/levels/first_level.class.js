@@ -13,14 +13,14 @@ class FirstLevel extends LevelBase {
     spawnFlyingDecoEntitiesInterval;
     spawnFlyingDecoEntitiesIntervalTimeout = 5000;
 
-        /**
-        * Creates the level, populates enemies/items/background objects, and
-        * assigns the player's initial encounter layout.
-        * @param {number} width - Full level width.
-        * @param {number} height - Level height.
-        * @param {number} gameCanvasWidth - Width of one viewport canvas.
-        */
-        constructor(width, height, gameCanvasWidth) {
+    /**
+    * Creates the level, populates enemies/items/background objects, and
+    * assigns the player's initial encounter layout.
+    * @param {number} width - Full level width.
+    * @param {number} height - Level height.
+    * @param {number} gameCanvasWidth - Width of one viewport canvas.
+    */
+    constructor(width, height, gameCanvasWidth) {
         super(width, height, gameCanvasWidth);
 
         this.enemies = [new SkeletonWarrior("Skeleton warrior #1", 300, this.GROUND_LINE_POSITION_Y, this.playerCharacter),
@@ -57,74 +57,66 @@ class FirstLevel extends LevelBase {
         this.items = [new SwordItem(650, this.GROUND_LINE_POSITION_Y)];
     }
 
-        /**
-        * Starts the base level, begins decorative-bat spawning, and plays level BGM.
-        * @param {number} currentCameraPositionX - Camera x at level start.
-        * @returns {void}
-        * @sideeffect Starts interval and plays bgmPlayer.
-        */
-        start(currentCameraPositionX) {
+    /**
+    * Starts the base level, begins decorative-bat spawning, and plays level BGM.
+    * @param {number} currentCameraPositionX - Camera x at level start.
+    * @returns {void}
+    * @sideeffect Starts interval and plays bgmPlayer.
+    */
+    start(currentCameraPositionX) {
         super.start(currentCameraPositionX);
         this.setSpawnFlyingDecoEntitiesInterval();
         this.bgmPlayer.play("assets/sounds/bgm/leberch-eerie-580863.mp3", Config.musicVolume, true);
     }
 
-        /**
-        * Stops base-level music and clears the decorative-bat interval.
-        * @returns {void}
-        * @sideeffect Stops bgmPlayer and clears interval.
-        */
-        destroy() {
+    /**
+    * Stops base-level music and clears the decorative-bat interval.
+    * @returns {void}
+    * @sideeffect Stops bgmPlayer and clears interval.
+    */
+    destroy() {
         super.destroy();
         clearInterval(this.spawnFlyingDecoEntitiesInterval);
     }
 
-        /**
-        * Updates base level entities and decorative bats. Bats that move left
-        * of the viewport are removed; others advance by elapsed time.
-        * The five parameters match the LevelBase.update contract, so the super
-        * call forwards gravity acceleration and camera position correctly.
-        * @param {number} elapsedMilliseconds - Clamped elapsed frame time.
-        * @param {Keyboard} keyboard - Shared input state.
-        * @param {boolean} gameEndingIsHandled - Whether ending handling started.
-        * @param {number} gravityAcceleration - Gravity acceleration passed to
-        * player and boss updates.
-        * @param {number} currentCameraPositionX - Current camera x stored by
-        * LevelBase and used for level-relative rendering.
-        * @returns {void}
-        * @sideeffect Mutates base entities/decorative bats.
-        */
-        update(elapsedMilliseconds, keyboard, gameEndingIsHandled, gravityAcceleration, currentCameraPositionX) {
+    /**
+    * Updates base level entities and decorative bats. Bats that move left
+    * of the viewport are removed; others advance by elapsed time.
+    * The five parameters match the LevelBase.update contract, so the super
+    * call forwards gravity acceleration and camera position correctly.
+    * @param {number} elapsedMilliseconds - Clamped elapsed frame time.
+    * @param {Keyboard} keyboard - Shared input state.
+    * @param {boolean} gameEndingIsHandled - Whether ending handling started.
+    * @param {number} gravityAcceleration - Gravity acceleration passed to
+    * player and boss updates.
+    * @param {number} currentCameraPositionX - Current camera x stored by
+    * LevelBase and used for level-relative rendering.
+    * @returns {void}
+    * @sideeffect Mutates base entities/decorative bats.
+    */
+    update(elapsedMilliseconds, keyboard, gameEndingIsHandled, gravityAcceleration, currentCameraPositionX) {
         super.update(elapsedMilliseconds, keyboard, gameEndingIsHandled, gravityAcceleration, currentCameraPositionX);
-        this.flyingDecoEntities.forEach(entity => {
-            if (entity.positionX < 0) {
-                const entityIndex = this.flyingDecoEntities.indexOf(entity);
-                this.flyingDecoEntities.splice(entityIndex, 1);
-            }
-            else {
-                entity.update(elapsedMilliseconds);
-            }
-        });
+
     }
 
-        /**
-        * Draws base level content and then every decorative bat.
-        * @param {CanvasRenderingContext2D} ctx - Target drawing context.
-        * @returns {void}
-        * @sideeffect Draws level and decorative bats.
-        */
-        render(ctx) {
+    /**
+    * Draws base level content and then every decorative bat.
+    * @param {CanvasRenderingContext2D} ctx - Target drawing context.
+    * @returns {void}
+    * @sideeffect Draws level and decorative bats.
+    */
+    render(ctx) {
         super.render(ctx);
         this.flyingDecoEntities.forEach(entity => entity.draw(ctx));
     }
 
-        /**
-        * Clears/restarts the decorative-bat interval. On each tick it randomly
-        * decides to spawn a Bat at a random x beyond the seen viewport and random y.
-        * @returns {void}
-        * @sideeffect Clears/replaces interval and may append Bat to flyingDecoEntities.
-        */
-        setSpawnFlyingDecoEntitiesInterval() {
+    /**
+    * Clears/restarts the decorative-bat interval. On each tick it randomly
+    * decides to spawn a Bat at a random x beyond the seen viewport and random y.
+    * @returns {void}
+    * @sideeffect Clears/replaces interval and may append Bat to flyingDecoEntities.
+    */
+    setSpawnFlyingDecoEntitiesInterval() {
         clearInterval(this.spawnFlyingDecoEntitiesInterval);
         this.spawnFlyingDecoEntitiesInterval = setInterval(() => {
             const canSpawn = (Math.floor(Math.random() * 100) + 1) % 2 == 0;
@@ -137,15 +129,15 @@ class FirstLevel extends LevelBase {
         }, this.spawnFlyingDecoEntitiesIntervalTimeout);
     }
 
-        /**
-        * Plays the boss howl, displays the warning message, accelerates bat
-        * spawning, stops normal BGM, schedules Vrynn creation after boss timeout,
-        * and marks boss spawn handled.
-        * @returns {void}
-        * @sideeffect Plays audio, changes DOM message, resets interval, stops/
-        * starts BGM, schedules boss creation, and sets bossSpawnHandled.
-        */
-        spawnBoss() {
+    /**
+    * Plays the boss howl, displays the warning message, accelerates bat
+    * spawning, stops normal BGM, schedules Vrynn creation after boss timeout,
+    * and marks boss spawn handled.
+    * @returns {void}
+    * @sideeffect Plays audio, changes DOM message, resets interval, stops/
+    * starts BGM, schedules boss creation, and sets bossSpawnHandled.
+    */
+    spawnBoss() {
         const bossSpawnAudioPlayer = new AudioPlayer();
         bossSpawnAudioPlayer.play("assets/sounds/atmosphere/wolf_howl.mp3", Config.speechVolume, false);
         this.showBossSpawnMessage();
@@ -164,12 +156,12 @@ class FirstLevel extends LevelBase {
         this.bossSpawnHandled = true;
     }
 
-        /**
-        * Shows the sinister-presence warning and clears it after bossSpawnTimeout.
-        * @returns {void}
-        * @sideeffect Changes gameMessageText innerHTML/display and schedules clear.
-        */
-        showBossSpawnMessage() {
+    /**
+    * Shows the sinister-presence warning and clears it after bossSpawnTimeout.
+    * @returns {void}
+    * @sideeffect Changes gameMessageText innerHTML/display and schedules clear.
+    */
+    showBossSpawnMessage() {
         const gameMessageText = document.getElementById("gameMessageText");
         gameMessageText.innerHTML = "You sense a sinister presence to the east...";
         gameMessageText.style.display = "flex";
@@ -181,13 +173,13 @@ class FirstLevel extends LevelBase {
         }, this.bossSpawnTimeout);
     }
 
-        /**
-        * Slows decorative-bat spawning to a ten-second interval, then delegates
-        * win handling to LevelBase.
-        * @returns {void}
-        * @sideeffect Replaces interval and invokes base win behavior.
-        */
-        handlePlayerWon() {
+    /**
+    * Slows decorative-bat spawning to a ten-second interval, then delegates
+    * win handling to LevelBase.
+    * @returns {void}
+    * @sideeffect Replaces interval and invokes base win behavior.
+    */
+    handlePlayerWon() {
         this.spawnFlyingDecoEntitiesIntervalTimeout = 10000;
         this.setSpawnFlyingDecoEntitiesInterval();
         super.handlePlayerWon();

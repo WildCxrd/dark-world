@@ -24,15 +24,15 @@ class StatusElementBase {
 
     radius = 2;
 
-        /**
-         * Initializes the element's canvas dimensions, position, and displayed value.
-         * @param {number} height - Element height in canvas pixels.
-         * @param {number} width - Element width in canvas pixels.
-         * @param {number} positionX - X coordinate of the element's top-left corner.
-         * @param {number} positionY - Y coordinate of the element's top-left corner.
-         * @param {number|string} currentValue - Value displayed or represented by the element.
-         */
-        constructor(height, width, positionX, positionY, currentValue) {
+    /**
+     * Initializes the element's canvas dimensions, position, and displayed value.
+     * @param {number} height - Element height in canvas pixels.
+     * @param {number} width - Element width in canvas pixels.
+     * @param {number} positionX - X coordinate of the element's top-left corner.
+     * @param {number} positionY - Y coordinate of the element's top-left corner.
+     * @param {number|string} currentValue - Value displayed or represented by the element.
+     */
+    constructor(height, width, positionX, positionY, currentValue) {
         this.height = height;
         this.width = width;
         this.positionX = positionX;
@@ -40,12 +40,12 @@ class StatusElementBase {
         this.currentValue = currentValue;
     }
 
-        /**
-         * Builds the canvas font shorthand from the configured weight, size, and
-         * family. The result is suitable for assigning to CanvasRenderingContext2D.font.
-         * @returns {string} Font shorthand such as "bold 6px system-ui".
-         */
-        getFont() {
+    /**
+     * Builds the canvas font shorthand from the configured weight, size, and
+     * family. The result is suitable for assigning to CanvasRenderingContext2D.font.
+     * @returns {string} Font shorthand such as "bold 6px system-ui".
+     */
+    getFont() {
         return `${this.fontWeight} ${this.fontSize}px ${this.fontFamily}`;
     }
 }

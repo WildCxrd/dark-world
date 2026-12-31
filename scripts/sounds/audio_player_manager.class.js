@@ -11,25 +11,25 @@
 class AudioPlayerManager {
     static #audioPlayers = [];
 
-        /**
-         * Adds an AudioPlayer instance to the private registry. Other object types
-         * are ignored.
-         * @param {AudioPlayer} audioPlayer - Player instance to register.
-         * @returns {void}
-         */
-        static register(audioPlayer) {
+    /**
+     * Adds an AudioPlayer instance to the private registry. Other object types
+     * are ignored.
+     * @param {AudioPlayer} audioPlayer - Player instance to register.
+     * @returns {void}
+     */
+    static register(audioPlayer) {
         if (audioPlayer instanceof (AudioPlayer)) {
             this.#audioPlayers.push(audioPlayer);
         }
     }
 
-        /**
-         * Applies the current Config.isMuted state to every registered player's
-         * active audio. Muted players receive zero volume; unmuted players restore
-         * the volume captured when their audio was created.
-         * @returns {void}
-         */
-        static toggleMute() {
+    /**
+     * Applies the current Config.isMuted state to every registered player's
+     * active audio. Muted players receive zero volume; unmuted players restore
+     * the volume captured when their audio was created.
+     * @returns {void}
+     */
+    static toggleMute() {
         this.#audioPlayers.forEach(audioPlayer => {
             if (audioPlayer.currentlyPlayingAudio != null) {
                 audioPlayer.currentlyPlayingAudio.volume = Config.isMuted ? 0 : audioPlayer.initialVolume;

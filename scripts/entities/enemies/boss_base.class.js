@@ -12,17 +12,17 @@ class BossBase extends EnemyBase {
 
     aggroRange = 2000;
 
-        /**
-         * Creates the enemy and a wide bordered, labeled health bar with a 2000-pixel aggro range.
-         * @param {string} name - Entity display name.
-         * @param {number} positionX - Initial horizontal world coordinate.
-         * @param {number} positionY - Initial vertical world coordinate.
-         * @param {number} height - Display height in pixels.
-         * @param {number} width - Display width in pixels.
-         * @param {Stats} stats - Combat and movement attributes.
-         * @param {SpriteSheetEntity} targetEntity - Entity this enemy targets.
-         */
-        constructor(name, positionX, positionY, height, width, stats, targetEntity) {
+    /**
+     * Creates the enemy and a wide bordered, labeled health bar with a 2000-pixel aggro range.
+     * @param {string} name - Entity display name.
+     * @param {number} positionX - Initial horizontal world coordinate.
+     * @param {number} positionY - Initial vertical world coordinate.
+     * @param {number} height - Display height in pixels.
+     * @param {number} width - Display width in pixels.
+     * @param {Stats} stats - Combat and movement attributes.
+     * @param {SpriteSheetEntity} targetEntity - Entity this enemy targets.
+     */
+    constructor(name, positionX, positionY, height, width, stats, targetEntity) {
         super(name, positionX, positionY, height, width, stats, targetEntity);
 
         this.healthBar = new StatusBar(this.stats.maxHealth, 10, width, this.positionX, this.positionY, "darkRed", name);
@@ -31,11 +31,11 @@ class BossBase extends EnemyBase {
         this.healthBar.labelTextAlign = "center";
     }
 
-        /**
-         * Placeholder hook for subclass-specific boss introduction behavior.
-         * @returns {void} No return value.
-         */
-        playIntroAnimation() {
+    /**
+     * Placeholder hook for subclass-specific boss introduction behavior.
+     * @returns {void} No return value.
+     */
+    playIntroAnimation() {
 
     }
 }

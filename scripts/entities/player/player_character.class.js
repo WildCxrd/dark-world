@@ -18,15 +18,15 @@ class PlayerCharacter extends SpriteSheetEntity {
     invincibilityTimer = this.invincibilityMillisecondsBeforePlayerCanTakeNewDamage;
     invincibilityBlinkIntervalMilliseconds = 100;
 
-        /**
-         * Creates player stats, HUD, status badges, full animation pool, and idle state.
-         * @param {string} name - Entity display name.
-         * @param {number} positionX - Initial horizontal world coordinate.
-         * @param {number} positionY - Initial vertical world coordinate.
-         * @param {number} entityHeight - Entity height used for hitbox geometry.
-         * @param {number} entityWidth - Entity width used for hitbox geometry.
-         */
-        constructor(name, positionX, positionY, entityHeight, entityWidth) {
+    /**
+     * Creates player stats, HUD, status badges, full animation pool, and idle state.
+     * @param {string} name - Entity display name.
+     * @param {number} positionX - Initial horizontal world coordinate.
+     * @param {number} positionY - Initial vertical world coordinate.
+     * @param {number} entityHeight - Entity height used for hitbox geometry.
+     * @param {number} entityWidth - Entity width used for hitbox geometry.
+     */
+    constructor(name, positionX, positionY, entityHeight, entityWidth) {
         const stats = new Stats(100, 10, 2, 50, 130, 290);
         super(name, positionX, positionY, entityHeight, entityWidth, stats);
 
@@ -91,16 +91,16 @@ class PlayerCharacter extends SpriteSheetEntity {
         this.idle();
     }
 
-        /**
-         * Advances invulnerability and animation, refreshes HUD values, then handles game-end, block, jump, movement, and attack input.
-         * @param {number} elapsedMilliseconds - Milliseconds elapsed since the previous update.
-         * @param {Keyboard} keyboard - Keyboard state with movement, jump, block, shift, and attack flags.
-         * @param {boolean} gameEndingIsHandled - Whether the game-ending sequence has already been handled.
-         * @param {number} groundLinePositionY - Y coordinate where landing occurs.
-         * @param {number} gravityAcceleration - Gravity acceleration applied during jump.
-         * @returns {void} No return value.
-         */
-        update(elapsedMilliseconds, keyboard, gameEndingIsHandled, groundLinePositionY, gravityAcceleration) {
+    /**
+     * Advances invulnerability and animation, refreshes HUD values, then handles game-end, block, jump, movement, and attack input.
+     * @param {number} elapsedMilliseconds - Milliseconds elapsed since the previous update.
+     * @param {Keyboard} keyboard - Keyboard state with movement, jump, block, shift, and attack flags.
+     * @param {boolean} gameEndingIsHandled - Whether the game-ending sequence has already been handled.
+     * @param {number} groundLinePositionY - Y coordinate where landing occurs.
+     * @param {number} gravityAcceleration - Gravity acceleration applied during jump.
+     * @returns {void} No return value.
+     */
+    update(elapsedMilliseconds, keyboard, gameEndingIsHandled, groundLinePositionY, gravityAcceleration) {
         this.invincibilityTimer += elapsedMilliseconds;
         super.update(elapsedMilliseconds);
 
@@ -138,45 +138,45 @@ class PlayerCharacter extends SpriteSheetEntity {
         }
     }
 
-        /**
-         * Draws health, attack, and defense HUD elements.
-         * @param {CanvasRenderingContext2D} context - Canvas drawing context for HUD/status rendering.
-         * @returns {void} No return value.
-         */
-        drawStatus(context) {
+    /**
+     * Draws health, attack, and defense HUD elements.
+     * @param {CanvasRenderingContext2D} context - Canvas drawing context for HUD/status rendering.
+     * @returns {void} No return value.
+     */
+    drawStatus(context) {
         this.healthBar.draw(context);
         this.attackBadge.draw(context);
         this.defenseBadge.draw(context);
     }
 
-        /**
-         * Allows damage only when base rules permit and the invulnerability interval has expired.
-         * @returns {boolean} True when the queried condition is satisfied; otherwise false.
-         */
-        checkCanTakeDamage() {
+    /**
+     * Allows damage only when base rules permit and the invulnerability interval has expired.
+     * @returns {boolean} True when the queried condition is satisfied; otherwise false.
+     */
+    checkCanTakeDamage() {
         return super.checkCanTakeDamage() && this.invincibilityTimer > this.invincibilityMillisecondsBeforePlayerCanTakeNewDamage;
     }
 
-        /**
-         * Resets invulnerability timer and applies damage only after the invulnerability interval expires.
-         * @param {number} damageValue - Incoming damage before defense reduction.
-         * @returns {void} No return value.
-         */
-        takeDamage(damageValue) {
+    /**
+     * Resets invulnerability timer and applies damage only after the invulnerability interval expires.
+     * @param {number} damageValue - Incoming damage before defense reduction.
+     * @returns {void} No return value.
+     */
+    takeDamage(damageValue) {
         if (this.invincibilityTimer > this.invincibilityMillisecondsBeforePlayerCanTakeNewDamage) {
             this.invincibilityTimer = 0;
             super.takeDamage(damageValue);
         }
     }
 
-        /**
-         * Draws the current frame, adding a pale overlay during invulnerability blink intervals.
-         * @param {CanvasRenderingContext2D} ctx - Canvas drawing context for rendering.
-         * @param {number} frameWidth - Current frame width.
-         * @param {number} frameHeight - Current frame height.
-         * @returns {void} No return value.
-         */
-        drawSpriteSheetImage(ctx, frameWidth, frameHeight) {
+    /**
+     * Draws the current frame, adding a pale overlay during invulnerability blink intervals.
+     * @param {CanvasRenderingContext2D} ctx - Canvas drawing context for rendering.
+     * @param {number} frameWidth - Current frame width.
+     * @param {number} frameHeight - Current frame height.
+     * @returns {void} No return value.
+     */
+    drawSpriteSheetImage(ctx, frameWidth, frameHeight) {
         const sx = this.currentAnimation.calculateCurrentFrameX();
         const dx = -this.currentAnimation.anchorX;
         const isInvincible = this.invincibilityTimer <= this.invincibilityMillisecondsBeforePlayerCanTakeNewDamage;

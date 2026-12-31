@@ -10,12 +10,12 @@ class Point {
     x;
     y;
 
-        /**
-        * Creates a point at the supplied coordinates.
-        * @param {number} x - Horizontal coordinate.
-        * @param {number} y - Vertical coordinate.
-        */
-        constructor(x, y){
+    /**
+    * Creates a point at the supplied coordinates.
+    * @param {number} x - Horizontal coordinate.
+    * @param {number} y - Vertical coordinate.
+    */
+    constructor(x, y) {
         this.x = x;
         this.y = y;
     }

@@ -42,6 +42,11 @@
 
 .menu_overlay {
     color: white;
+    text-shadow:
+        1px 1px black,
+        -1px -1px black,
+        1px -1px black,
+        -1px 1px black;
 
     background-color: #05070a;
     background-image: url("../assets/img/menu/menu_bg.jpg");
@@ -72,6 +77,12 @@
 .scrollable_category {
     width: 100%;
     overflow-y: auto;
+
+    padding: 0px 1em;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
 }
 
 .menu_button {

@@ -3,9 +3,8 @@
  */
 
 /**
- * Vrynn boss with 100 health, 30 attack, 5 defense, jump intro, and mobile melee combat.
+ * Defines the mobile Vrynn boss.
  */
-
 class Vrynn extends BossBase {
     ATTACK_COOLDOWN_MILLISECONDS_RANGE = new GenericRange(500, 2000);
 

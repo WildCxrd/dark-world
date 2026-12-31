@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark World</title>
+
+    <link rel="shortcut icon" href="assets/img/menu/skull.png" type="image/x-icon">
+
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/standard.css">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/fonts.css">
+    <link rel="stylesheet" href="styles/menu.css">
+    <link rel="stylesheet" href="styles/scrollbar.css">
+
+    <script src="scripts/enums/animation_types.enum.js"></script>
+    <script src="scripts/enums/directions.enum.js"></script>
+
+    <script src="scripts/sounds/audio_player_manager.class.js"></script>
+    <script src="scripts/sounds/audio_player.class.js"></script>
+    <script src="scripts/sounds/animation_audio_player.class.js"></script>
+    <script src="scripts/sounds/start_frame_animation_audio_player.class.js"></script>
+    <script src="scripts/sounds/specific_frame_animation_audio_player.class.js"></script>
+
+    <script src="scripts/engine/point.class.js"></script>
+    <script src="scripts/engine/hitbox.class.js"></script>
+    <script src="scripts/engine/generic_range.class.js"></script>
+    <script src="scripts/engine/slider.class.js"></script>
+    <script src="scripts/engine/keyboard.class.js"></script>
+    <script src="scripts/engine/levels/level_base.class.js"></script>
+    <script src="scripts/engine/levels/first_level.class.js"></script>
+    <script src="scripts/engine/world.class.js"></script>
+
+    <script src="scripts/animations/sprite_sheet_animation.class.js"></script>
+
+    <script src="scripts/entities/movable_object.class.js"></script>
+    <script src="scripts/entities/stats.class.js"></script>
+    <script src="scripts/entities/sprite_sheet_entity.class.js"></script>
+    <script src="scripts/entities/single_image_entity.js"></script>
+    <script src="scripts/entities/background_object.class.js"></script>
+    <script src="scripts/entities/animated_background_object.class.js"></script>
+    <script src="scripts/entities/player/player_character.class.js"></script>
+    <script src="scripts/entities/enemies/enemy_base.class.js"></script>
+    <script src="scripts/entities/enemies/ranged_attack_enemy_base.class.js"></script>
+    <script src="scripts/entities/enemies/bat.class.js"></script>
+    <script src="scripts/entities/enemies/skeleton_warrior.class.js"></script>
+    <script src="scripts/entities/enemies/skeleton_spearman.class.js"></script>
+    <script src="scripts/entities/enemies/skeleton_archer.class.js"></script>
+    <script src="scripts/entities/enemies/boss_base.class.js"></script>
+    <script src="scripts/entities/enemies/vrynn.class.js"></script>
+    <script src="scripts/entities/projectiles/projectile_base.class.js"></script>
+    <script src="scripts/entities/projectiles/arrow.class.js"></script>
+    <script src="scripts/entities/items/item_base.class.js"></script>
+    <script src="scripts/entities/items/helmet_item.class.js"></script>
+    <script src="scripts/entities/items/sword_item.class.js"></script>
+    <script src="scripts/entities/items/heart_item.class.js"></script>
+
+    <script src="scripts/status/status_element_base.class.js"></script>
+    <script src="scripts/status/status_bar.class.js"></script>
+    <script src="scripts/status/status_badge.class.js"></script>
+    <script src="scripts/status/cooldown_status_badge.class.js"></script>
+
+    <script src="scripts/config.class.js"></script>
+    <script src="scripts/options.js"></script>
+    <script src="scripts/game.js"></script>
+</head>
+
+<body onload="init()">
+    <main class="content_wrapper">
+        <header class="title_header">
+            <h1>Dark World</h1>
+        </header>
+
+        <div class="mobile_devices_orientation_message">
+            <h2>Please rotate your device</h2>
+            <p>This game must be played in landscape orientation. Turn your device sideways to continue.</p>
+        </div>
+
+        <section id="gameSection" class="game_section">
+            <div class="game_wrapper">
+                <canvas id="gameCanvas" class="game_canvas">
+                </canvas>
+                <canvas id="uiCanvas" class="ui_canvas">
+                </canvas>
+                <canvas id="invincibilityFrameCanvas" style="display: none;">
+                </canvas>
+                <canvas id="fadeCanvas" class="fade_canvas">
+                </canvas>
+
+                <div class="touch_buttons_panel">
+                    <div class="touch_buttons_wrapper">
+                        <button id="leftButton" class="game_setting_button touch_button">
+                            <img src="assets/img/menu/SimpleKeys/Classic/Dark/single/ARROWLEFT.png"
+                                alt="A pixelated arrow left key.">
+                        </button>
+                        <button id="upButton" class="game_setting_button touch_button">
+                            <img src="assets/img/menu/SimpleKeys/Classic/Dark/single/ARROWUP.png"
+                                alt="A pixelated arrow up key.">
+                        </button>
+                        <button id="rightButton" class="game_setting_button touch_button">
+                            <img src="assets/img/menu/SimpleKeys/Classic/Dark/single/ARROWRIGHT.png"
+                                alt="A pixelated arrow right key.">
+                        </button>
+                    </div>
+
+                    <div class="touch_buttons_wrapper">
+                        <button id="attackButton" class="game_setting_button touch_button">
+                            <img src="assets/img/items/sword.png" alt="A pixelated sword.">
+                        </button>
+                        <button id="blockButton" class="game_setting_button touch_button">
+                            <img src="assets/icons/shield.png" alt="A pixelated wooden shield.">
+                        </button>
+                    </div>
+                </div>
+
+                <p id="gameMessageText">You shouldn't have read this...</p>
+
+                <div id="menuOverlay" class="menu_overlay">
+                    <div id="mainMenu">
+                        <button class="menu_button" onclick="startGame()">
+                            <h2>START</h2>
+                        </button>
+                        <button class="menu_button" onclick="toggleOptions()">
+                            <h2>SETTINGS</h2>
+                        </button>
+                        <button id="controlsMenuButton" class="menu_button" onclick="toggleControls()">
+                            <h2>CONTROLS</h2>
+                        </button>
+                        <button class="menu_button" onclick="toggleHowToPlay()">
+                            <h2>HOW TO PLAY</h2>
+                        </button>
+                    </div>
+
+                    <div id="optionsMenu">
+                        <div class="menu_category">
+                            <h2>AUDIO</h2>
+                            <div class="slider_wrapper">
+                                <label id="effectsVolumeLabel" for="effectsVolumeSlider"></label>
+                                <input id="effectsVolumeSlider" type="range" min="0" max="100" value="50"
+                                    class="slider">
+                                <p id="effectsVolumeText"></p>
+                            </div>
+
+                            <div class="slider_wrapper">
+                                <label id="footstepsVolumeLabel" for="footstepsVolumeSlider"></label>
+                                <input id="footstepsVolumeSlider" type="range" min="0" max="100" value="50"
+                                    class="slider">
+                                <p id="footstepsVolumeText"></p>
+                            </div>
+
+                            <div class="slider_wrapper">
+                                <label id="voiceVolumeLabel" for="voiceVolumeSlider"></label>
+                                <input id="voiceVolumeSlider" type="range" min="0" max="100" value="50" class="slider">
+                                <p id="voiceVolumeText"></p>
+                            </div>
+
+                            <div class="slider_wrapper">
+                                <label id="musicVolumeLabel" for="musicVolumeSlider"></label>
+                                <input id="musicVolumeSlider" type="range" min="0" max="100" value="50" class="slider">
+                                <p id="musicVolumeText"></p>
+                            </div>
+                        </div>
+
+                        <div class="menu_category">
+                            <button class="menu_button" onclick="saveOptions()">
+                                <h2>SAVE</h2>
+                            </button>
+                            <button class="menu_button" onclick="toggleOptions()">
+                                <h2>RETURN</h2>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="controlsMenu">
+                        <div class="scrollable_category">
+                            <div class="menu_category">
+                                <h2>CONTROLS</h2>
+
+                                <div id="desktopControls">
+                                    <div class="explanation">
+                                        <div class="images_wrapper">
+                                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/A.png"
+                                                alt="A pixelated A key.">
+                                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/D.png"
+                                                alt="A pixelated D key.">
+                                            <p>/</p>
+                                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/ARROWLEFT.png"
+                                                alt="A pixelated arrow left key.">
+                                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/ARROWRIGHT.png"
+                                                alt="A pixelated arrow right key.">
+                                        </div>
+                                        <p>Walk</p>
+                                    </div>
+
+                                    <div class="explanation">
+                                        <div class="images_wrapper">
+                                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/W.png"
+                                                alt="A pixelated W key.">
+                                            <p>/</p>
+                                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/ARROWUP.png"
+                                                alt="A pixelated arrow up key.">
+                                        </div>
+                                        <p>Jump forward</p>
+                                    </div>
+
+                                    <div class="explanation">
+                                        <div class="images_wrapper">
+                                            <p>(hold)</p>
+                                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/SHIFT.png"
+                                                alt="A pixelated shift key.">
+                                        </div>
+                                        <p>Run</p>
+                                    </div>
+
+                                    <div class="explanation">
+                                        <div class="images_wrapper">
+                                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/SPACE.png"
+                                                alt="A pixelated space key.">
+                                        </div>
+                                        <p>Attack (possible while running)</p>
+                                    </div>
+
+                                    <div class="explanation">
+                                        <div class="images_wrapper">
+                                            <p>(hold)</p>
+                                            <img src="assets/img/menu/SimpleKeys/Jumbo/Dark/single/Q.png"
+                                                alt="A pixelated Q key.">
+                                        </div>
+                                        <p>Block</p>
+                                    </div>
+                                </div>
+
+                                <div id="mobileControls">
+                                    <div class="explanation">
+                                        <div class="images_wrapper">
+                                            <img src="assets/img/menu/SimpleKeys/Classic/Dark/single/ARROWLEFT.png"
+                                                alt="A pixelated arrow left key.">
+                                            <img src="assets/img/menu/SimpleKeys/Classic/Dark/single/ARROWRIGHT.png"
+                                                alt="A pixelated arrow right key.">
+                                        </div>
+                                        <p>Walk</p>
+                                    </div>
+
+                                    <div class="explanation">
+                                        <div class="images_wrapper">
+                                            <img src="assets/img/menu/SimpleKeys/Classic/Dark/single/ARROWUP.png"
+                                                alt="A pixelated arrow up key.">
+                                        </div>
+                                        <p>Jump forward</p>
+                                    </div>
+
+                                    <div class="explanation">
+                                        <div class="images_wrapper">
+                                            <p>(double tap and hold)</p>
+                                            <img src="assets/img/menu/SimpleKeys/Classic/Dark/single/ARROWLEFT.png"
+                                                alt="A pixelated arrow left key.">
+                                            <img src="assets/img/menu/SimpleKeys/Classic/Dark/single/ARROWRIGHT.png"
+                                                alt="A pixelated arrow right key.">
+                                        </div>
+                                        <p>Run</p>
+                                    </div>
+
+                                    <div class="explanation">
+                                        <div class="images_wrapper">
+                                            <img src="assets/img/items/sword.png" alt="A pixelated sword.">
+                                        </div>
+                                        <p>Attack (possible while running)</p>
+                                    </div>
+
+                                    <div class="explanation">
+                                        <div class="images_wrapper">
+                                            <p>(hold)</p>
+                                            <img src="assets/icons/shield.png" alt="A pixelated shield.">
+                                        </div>
+                                        <p>Block</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="menu_category">
+                            <button class="menu_button" onclick="toggleControls()">
+                                <h2>RETURN</h2>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="howToPlayMenu">
+                        <div class="scrollable_category">
+                            <div class="menu_category">
+                                <h2>LORE</h2>
+                                <p>You are The Forgotten One, a nameless knight trapped in a cruel world of graveyards
+                                    and endless twilight. A grim beast lurks in the darkness and has
+                                    sent his servants among the graves to destroy every intruder.</p>
+                            </div>
+
+                            <div class="menu_category">
+                                <h2>GOAL</h2>
+                                <p>Cross the graveyard and defeat every enemy: skeleton warriors,
+                                    spearmen, and archers. Only when none of them remain will the beast be lured from
+                                    his
+                                    hiding place. Then, defeat it, if you can...</p>
+                            </div>
+
+                            <div class="menu_category">
+                                <h2>STATS</h2>
+                                <div class="explanation ui_explanation">
+                                    <div class="images_wrapper ui_images_wrapper">
+                                        <img src="assets/img/items/sword.png" alt="A pixelated sword.">
+                                        <p>10</p>
+                                    </div>
+                                    <p>The sword icon in the top left corner indicates the amount of damage you deal per
+                                        attack.
+                                        After each attack, you must wait for the cooldown to end before you can attack
+                                        again.
+                                        Look for the white border around the icon.</p>
+                                </div>
+                                <div class="explanation ui_explanation">
+                                    <div class="images_wrapper ui_images_wrapper">
+                                        <img src="assets/img/items/helmet.png" alt="A pixelated helmet.">
+                                        <p>2</p>
+                                    </div>
+                                    <p>The helmet icon in the top left corner indicates the amount of defense you
+                                        subtract
+                                        from every damage you take.</p>
+                                </div>
+                                <div class="explanation ui_explanation">
+                                    <p><strong>Collect the corresponsing items to increase your stats.</strong> Some
+                                        items
+                                        are located within the world, some are dropped by defeated enemies.</p>
+                                </div>
+                            </div>
+
+                            <div class="menu_category">
+                                <h2>TIPS</h2>
+                                <p>You don't just take damage from enemy attacks. Even touching enemies deals damage to
+                                    you.
+                                </p>
+                                <p>After taking damage, you are invincible for a short time, indicated by your flashing
+                                    character.
+                                </p>
+                                <p>Use your block to repell enemy attacks and projectiles.</p>
+                                <p>Blocking melee attacks or hitting an enemy stuns the enemy for a short time.</p>
+                                <p>Enemies have different ranges in which they spot and pursuit you. Use this to your
+                                    advantage...</p>
+                            </div>
+                        </div>
+
+                        <div class="menu_category">
+                            <button class="menu_button" onclick="toggleHowToPlay()">
+                                <h2>RETURN</h2>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="game_setting_buttons_list">
+                    <li>
+                        <button id="soundToggleButton" class="game_setting_button" onclick="toggleSound()">
+                            <img id="soundToggleImg" src="assets/icons/sound_on.svg"
+                                alt="A speaker icon with sound coming out of it.">
+                        </button>
+                    </li>
+                    <li>
+                        <button id="fullscreenToggleButton" class="game_setting_button" onclick="toggleFullscreen()">
+                            <img src="assets/icons/frame.png" alt="A wooden frame.">
+                        </button>
+                    </li>
+                </ul>
+
+                <div id="wonWrapper" class="overlay_heading">
+                    <h2>You have survived</h2>
+                    <button class="game_ending_button" onclick="init()">
+                        <p>BACK TO MENU</p>
+                    </button>
+                </div>
+
+                <div id="gameOverWrapper" class="overlay_heading">
+                    <h2>You have died</h2>
+                    <button class="game_ending_button" onclick="init(), startGame()">
+                        <p>RETRY</p>
+                    </button>
+                    <button class="game_ending_button" onclick="init()">
+                        <p>BACK TO MENU</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="page_footer">
+            <ul>
+                <li>
+                    <p>Version: 1.2.0</p>
+                </li>
+
+                <li>
+                    <a href="impressum.html" target="_blank">Impressum</a>
+                </li>
+            </ul>
+        </footer>
+    </main>
+</body>
+
+</html>

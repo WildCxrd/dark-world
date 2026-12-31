@@ -1,0 +1,5 @@
+- Wenn Skelette verletzt werden verursachen sie ein Knochenknacken. Dieses läuft unter "voiceVolume", weil die Animation vorgibt, das es "gesagt" wird. Ändern? Lieber Schrei abspielen und das Knochenknacken on hit?
+
+- LevelBase.GROUND_LINE_POSITION_Y sollte wirklich den Punkt angeben, auf dem die entities im Level stehen. Momentan gibt er an, ab wo die frames von dort aus nach unten gezeichnet werden.
+
+- Angriffe auf mehrere Gegner treffen immer den Gegner, der im enemies-Array zuerst kommt.

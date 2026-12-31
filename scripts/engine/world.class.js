@@ -368,8 +368,9 @@ class World {
     }
 
     /**
-    * Clears the game canvas, translates by the camera, renders the active
-    * level, restores context, and renders entity status on the UI canvas.
+    * Clears the game canvas, translates by the camera, renders the active level
+    * with the current camera position for parallax calculations, restores
+    * context, and renders entity status on the UI canvas.
     * @returns {void}
     * @sideeffect Clears and draws both canvases and temporarily modifies context.
     */
@@ -377,7 +378,7 @@ class World {
         this.gameCanvasContext.clearRect(0, 0, this.gameCanvas.width, this.gameCanvas.height);
         this.gameCanvasContext.save();
         this.gameCanvasContext.translate(Math.round(-this.currentCameraPositionX), 0)
-        this.currentLevel.render(this.gameCanvasContext);
+        this.currentLevel.render(this.gameCanvasContext, this.currentCameraPositionX);
         this.gameCanvasContext.restore();
 
         this.currentLevel.renderEntitiesStatus(this.uiCanvasContext, this.uiCanvas.width, this.uiCanvas.height, this.currentCameraPositionX);

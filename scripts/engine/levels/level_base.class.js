@@ -115,15 +115,25 @@ class LevelBase {
     }
 
     /**
-     * Draws background objects, items, player, enemies, and boss to a context.
+     * Draws background objects with camera-aware parallax factors, then draws
+     * items, player, enemies, and boss to a context.
      * @param {CanvasRenderingContext2D} ctx - Target drawing context.
+     * @param {number} currentCameraPositionX - Current horizontal camera position.
      * @returns {void}
-     * @sideeffect Draws all level entities/background onto ctx.
+     * @sideeffect Stores the camera position and draws all level entities/background
+     * onto ctx.
      */
-    render(ctx) {
+    render(ctx, currentCameraPositionX) {
+        this.currentCameraPositionX = currentCameraPositionX;
+
         this.backgroundObjects.forEach(backgroundObject => {
+            const factor = backgroundObject.parallaxFactor ?? 1;
+            ctx.save();
+            ctx.translate(Math.round(currentCameraPositionX * (1 - factor)), 0);
             backgroundObject.draw(ctx);
+            ctx.restore();
         });
+
         this.items.forEach(item => item.draw(ctx));
         this.playerCharacter.draw(ctx);
         this.enemies.forEach(enemy => enemy.draw(ctx));

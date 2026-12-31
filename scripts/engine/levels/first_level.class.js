@@ -9,13 +9,19 @@
  * transitions.
  */
 class FirstLevel extends LevelBase {
+    SKY_PARALLAX_FACTOR = 0.05;
+    GRAVES_PARALLAX_FACTOR = 0.15;
+    BACK_TRESS_PARALLAX_FACTOR = 0.30;
+    STATUE_PARALLAX_FACTOR = 0.95;
+
     flyingDecoEntities = [];
     spawnFlyingDecoEntitiesInterval;
     spawnFlyingDecoEntitiesIntervalTimeout = 5000;
 
     /**
-    * Creates the level, populates enemies/items/background objects, and
-    * assigns the player's initial encounter layout.
+    * Creates the level, populates enemies/items/background objects, groups
+    * background objects by depth, uses configured per-layer parallax factors,
+    * and assigns the player's initial encounter layout.
     * @param {number} width - Full level width.
     * @param {number} height - Level height.
     * @param {number} gameCanvasWidth - Width of one viewport canvas.
@@ -30,31 +36,40 @@ class FirstLevel extends LevelBase {
         new SkeletonSpearman("Skeleton spearman #2", 1250, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HelmetItem(0, 0)]),
         new SkeletonArcher("Skeleton archer #2", 1350, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HeartItem(0, 0)])];
 
-        this.backgroundObjects = [new SingleImageEntity(0, 0, "assets/img/background/Battleground1/Pale/sky.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/graves.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/wall.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/ground.png", this.gameCanvasWidth, this.height),
+        this.backgroundObjects = [
+            new BackgroundObject(0, 0, "assets/img/background/Battleground1/Pale/sky.png", this.gameCanvasWidth, this.height, this.SKY_PARALLAX_FACTOR),
+            new BackgroundObject(this.gameCanvasWidth, 0, "assets/img/background/Battleground1/Pale/sky.png", this.gameCanvasWidth, this.height, this.SKY_PARALLAX_FACTOR),
+            new BackgroundObject(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground1/Pale/sky.png", this.gameCanvasWidth, this.height, this.SKY_PARALLAX_FACTOR),
 
-        new SingleImageEntity(this.gameCanvasWidth, 0, "assets/img/background/Battleground1/Pale/sky.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(this.gameCanvasWidth, 0, "assets/img/background/Battleground4/Pale/graves.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(this.gameCanvasWidth, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(250, 0, "assets/img/background/Battleground1/Pale/statue.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(this.gameCanvasWidth, 0, "assets/img/background/Battleground4/Pale/wall.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(this.gameCanvasWidth, 0, "assets/img/background/Battleground4/Pale/ground.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(this.gameCanvasWidth + 150, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.gameCanvasWidth - 200, this.height - 200),
+            new BackgroundObject(0, 0, "assets/img/background/Battleground4/Pale/graves.png", this.gameCanvasWidth, this.height, this.GRAVES_PARALLAX_FACTOR),
+            new BackgroundObject(this.gameCanvasWidth, 0, "assets/img/background/Battleground4/Pale/graves.png", this.gameCanvasWidth, this.height, this.GRAVES_PARALLAX_FACTOR),
+            new BackgroundObject(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/graves.png", this.gameCanvasWidth, this.height, this.GRAVES_PARALLAX_FACTOR),
 
-        new SingleImageEntity(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground1/Pale/sky.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/graves.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/crypt.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/wall.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/ground.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/tree.png", this.gameCanvasWidth, this.height),
-        new SingleImageEntity(this.gameCanvasWidth * 2 + 20, this.GROUND_LINE_POSITION_Y, "assets/img/background/Battleground4/Pale/bones.png", this.gameCanvasWidth - 200, this.height - 200),
-        new SingleImageEntity(this.gameCanvasWidth * 2 + 200, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.gameCanvasWidth - 200, this.height - 200)];
+            new BackgroundObject(0, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.gameCanvasWidth, this.height, this.BACK_TRESS_PARALLAX_FACTOR),
+            new BackgroundObject(this.gameCanvasWidth, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.gameCanvasWidth, this.height, this.BACK_TREES_PARALLAX_FACTOR),
+            new BackgroundObject(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/back_trees.png", this.gameCanvasWidth, this.height, this.BACK_TREES_PARALLAX_FACTOR),
 
-        this.items = [new SwordItem(650, this.GROUND_LINE_POSITION_Y)];
+            new BackgroundObject(250, 0, "assets/img/background/Battleground1/Pale/statue.png", this.gameCanvasWidth, this.height, this.STATUE_PARALLAX_FACTOR),
+            new BackgroundObject(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/crypt.png", this.gameCanvasWidth, this.height, 0.95),
+
+            new BackgroundObject(0, 0, "assets/img/background/Battleground4/Pale/wall.png", this.gameCanvasWidth, this.height),
+            new BackgroundObject(this.gameCanvasWidth, 0, "assets/img/background/Battleground4/Pale/wall.png", this.gameCanvasWidth, this.height),
+            new BackgroundObject(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/wall.png", this.gameCanvasWidth, this.height),
+
+            new BackgroundObject(0, 0, "assets/img/background/Battleground4/Pale/ground.png", this.gameCanvasWidth, this.height),
+            new BackgroundObject(this.gameCanvasWidth, 0, "assets/img/background/Battleground4/Pale/ground.png", this.gameCanvasWidth, this.height),
+            new BackgroundObject(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/ground.png", this.gameCanvasWidth, this.height),
+
+            new BackgroundObject(this.gameCanvasWidth + 150, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.gameCanvasWidth - 200, this.height - 200),
+            new BackgroundObject(this.gameCanvasWidth * 2 + 20, this.GROUND_LINE_POSITION_Y, "assets/img/background/Battleground4/Pale/bones.png", this.gameCanvasWidth - 200, this.height - 200),
+            new BackgroundObject(this.gameCanvasWidth * 2 + 200, this.GROUND_LINE_POSITION_Y + 80, "assets/img/background/Battleground4/Pale/bones.png", this.gameCanvasWidth - 200, this.height - 200),
+
+            new BackgroundObject(this.gameCanvasWidth * 2, 0, "assets/img/background/Battleground4/Pale/tree.png", this.gameCanvasWidth, this.height)
+        ];
+
+        this.items = [
+            new SwordItem(650, this.GROUND_LINE_POSITION_Y)
+        ];
     }
 
     /**
@@ -119,13 +134,15 @@ class FirstLevel extends LevelBase {
     }
 
     /**
-    * Draws base level content and then every decorative bat.
+    * Draws base level content with camera-aware parallax and then every
+    * decorative bat.
     * @param {CanvasRenderingContext2D} ctx - Target drawing context.
+    * @param {number} currentCameraPositionX - Current horizontal camera position.
     * @returns {void}
     * @sideeffect Draws level and decorative bats.
     */
-    render(ctx) {
-        super.render(ctx);
+    render(ctx, currentCameraPositionX) {
+        super.render(ctx, currentCameraPositionX);
         this.flyingDecoEntities.forEach(entity => entity.draw(ctx));
     }
 
@@ -149,30 +166,29 @@ class FirstLevel extends LevelBase {
     }
 
     /**
-    * Plays the boss howl, displays the warning message, accelerates bat
-    * spawning, stops normal BGM, schedules Vrynn creation after boss timeout,
-    * and marks boss spawn handled.
+    * Represents the boss-spawn sequence. The sequence is currently disabled,
+    * so this method performs no action until its audio, message, bat interval,
+    * BGM, Vrynn creation, and handled-state statements are re-enabled.
     * @returns {void}
-    * @sideeffect Plays audio, changes DOM message, resets interval, stops/
-    * starts BGM, schedules boss creation, and sets bossSpawnHandled.
+    * @sideeffect Currently no sideeffects.
     */
     spawnBoss() {
-        const bossSpawnAudioPlayer = new AudioPlayer();
-        bossSpawnAudioPlayer.play("assets/sounds/atmosphere/wolf_howl.mp3", Config.speechVolume, false);
-        this.showBossSpawnMessage();
+        // const bossSpawnAudioPlayer = new AudioPlayer();
+        // bossSpawnAudioPlayer.play("assets/sounds/atmosphere/wolf_howl.mp3", Config.speechVolume, false);
+        // this.showBossSpawnMessage();
 
-        this.spawnFlyingDecoEntitiesIntervalTimeout = 1;
-        this.setSpawnFlyingDecoEntitiesInterval();
-        this.bgmPlayer.stop(true);
+        // this.spawnFlyingDecoEntitiesIntervalTimeout = 1;
+        // this.setSpawnFlyingDecoEntitiesInterval();
+        // this.bgmPlayer.stop(true);
 
-        const bossSpawnTimeout = setTimeout(() => {
-            this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3", Config.musicVolume, true);
-            this.boss = new Vrynn(this.width + 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
-            this.boss.showDebugBoxes = this.playerCharacter.showDebugBoxes;
-            clearTimeout(bossSpawnTimeout);
-        }, this.bossSpawnTimeout);
+        // const bossSpawnTimeout = setTimeout(() => {
+        //     this.bgmPlayer.play("assets/sounds/bgm/nastelbom-dark-epic-487720.mp3", Config.musicVolume, true);
+        //     this.boss = new Vrynn(this.width + 100, this.GROUND_LINE_POSITION_Y, this.playerCharacter);
+        //     this.boss.showDebugBoxes = this.playerCharacter.showDebugBoxes;
+        //     clearTimeout(bossSpawnTimeout);
+        // }, this.bossSpawnTimeout);
 
-        this.bossSpawnHandled = true;
+        // this.bossSpawnHandled = true;
     }
 
     /**

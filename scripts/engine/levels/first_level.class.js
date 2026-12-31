@@ -23,7 +23,7 @@ class FirstLevel extends LevelBase {
     constructor(width, height, gameCanvasWidth) {
         super(width, height, gameCanvasWidth);
 
-        this.enemies = [new SkeletonWarrior("Skeleton warrior #1", 300, this.GROUND_LINE_POSITION_Y, this.playerCharacter),
+        this.enemies = [new SkeletonWarrior("Skeleton warrior #1", 300, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HelmetItem(0, 0)]),
         new SkeletonSpearman("Skeleton spearman #1", 650, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HelmetItem(0, 0)]),
         new SkeletonArcher("Skeleton archer #1", 750, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new SwordItem(0, 0)]),
         new SkeletonWarrior("Skeleton warrior #2", 1200, this.GROUND_LINE_POSITION_Y, this.playerCharacter),

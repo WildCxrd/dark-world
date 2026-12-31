@@ -18,7 +18,7 @@ class SkeletonArcher extends RangedAttackEnemyBase {
      * @param {ItemBase[]} droppableItems - Items this enemy can drop.
      */
     constructor(name, positionX, positionY, targetEntity, droppableItems = []) {
-        const stats = new Stats(20, 10, 5, 20, 100, 300);
+        const stats = new Stats(20, 15, 5, 20, 100, 300);
         super(name, positionX, positionY, 65, 30, stats, targetEntity);
 
         this.droppableItems = droppableItems;

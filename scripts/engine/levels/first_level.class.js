@@ -28,7 +28,7 @@ class FirstLevel extends LevelBase {
         new SkeletonArcher("Skeleton archer #1", 750, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new SwordItem(0, 0)]),
         new SkeletonWarrior("Skeleton warrior #2", 1200, this.GROUND_LINE_POSITION_Y, this.playerCharacter),
         new SkeletonSpearman("Skeleton spearman #2", 1250, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HelmetItem(0, 0)]),
-        new SkeletonArcher("Skeleton archer #2", 1350, this.GROUND_LINE_POSITION_Y, this.playerCharacter)];
+        new SkeletonArcher("Skeleton archer #2", 1350, this.GROUND_LINE_POSITION_Y, this.playerCharacter, [new HeartItem(0,0)])];
 
         this.backgroundObjects = [new SingleImageEntity(0, 0, "assets/img/background/Battleground1/Pale/sky.png", this.gameCanvasWidth, this.height),
         new SingleImageEntity(0, 0, "assets/img/background/Battleground4/Pale/graves.png", this.gameCanvasWidth, this.height),

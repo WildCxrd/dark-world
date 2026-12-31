@@ -186,7 +186,7 @@ class World {
 
     /**
     * Collects an item when the player overlaps its hitbox. Helmet/sword items
-    * increase defense/attack, pickup audio plays, and the item is removed.
+    * increase defense/attack, heart item increases health, pickup audio plays, and the item is removed.
     * @param {ItemBase} item - Item to test and potentially collect.
     * @returns {void}
     * @sideeffect Mutates player stats, plays audio, and removes item from level.
@@ -195,9 +195,11 @@ class World {
         if (this.currentLevel.playerCharacter.collidesWith(item.hitbox)) {
             if (item instanceof (HelmetItem)) {
                 this.currentLevel.playerCharacter.stats.defense += item.DEFENSE_VALUE;
-            }
-            else if (item instanceof (SwordItem)) {
+            } else if (item instanceof (SwordItem)) {
                 this.currentLevel.playerCharacter.stats.attack += item.ATTACK_VALUE;
+            } else if (item instanceof (HeartItem)) {
+                const newPlayerCharacterHealth = Math.min(this.currentLevel.playerCharacter.stats.currentHealth + item.HEALTH_VALUE, 100);
+                this.currentLevel.playerCharacter.stats.currentHealth = newPlayerCharacterHealth;
             }
 
             const itemObtainedAudioPlayer = new AudioPlayer();
